@@ -16,10 +16,9 @@ import { PaymentDialogComponent } from './payment-dialog.component';
 interface ActionDef { status: string; label: string; icon: string; color?: 'primary' | 'warn'; needsApprove?: boolean; }
 
 @Component({
-  selector: 'app-order-detail',
-  standalone: true,
-  imports: [DatePipe, RouterLink, MatButtonModule, MatIconModule, MatProgressBarModule, ...SHARED_PIPES],
-  template: `
+    selector: 'app-order-detail',
+    imports: [DatePipe, RouterLink, MatButtonModule, MatIconModule, MatProgressBarModule, ...SHARED_PIPES],
+    template: `
     @if (order(); as o) {
       <div class="page">
         <div class="page-header">
@@ -118,7 +117,7 @@ interface ActionDef { status: string; label: string; icon: string; color?: 'prim
         </div>
       </div>
     }`,
-  styles: [`
+    styles: [`
     .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     dl { display: grid; grid-template-columns: 120px 1fr; gap: 6px 12px; margin: 0; } dt { color: var(--bf-muted); } dd { margin: 0; }
     .items, .card + .card { margin-top: 16px; }

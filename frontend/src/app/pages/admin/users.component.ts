@@ -18,9 +18,8 @@ import { prompt } from '../../shared/dialogs';
 import { TranslatePipe } from '../../core/preferences';
 
 @Component({
-  standalone: true,
-  imports: [TranslatePipe, ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, MatSlideToggleModule],
-  template: `
+    imports: [TranslatePipe, ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, MatSlideToggleModule],
+    template: `
     <h2 mat-dialog-title>{{ data.user ? data.user.fullName : 'Новый пользователь' }}</h2>
     <mat-dialog-content>
       <form [formGroup]="form" class="form-grid">
@@ -71,10 +70,9 @@ export class UserDialogComponent {
 
 /** Администрирование: пользователи, роли и матрица разрешений (RBAC), журнал входов. */
 @Component({
-  selector: 'app-users',
-  standalone: true,
-  imports: [TranslatePipe, FormsModule, DatePipe, MatTableModule, MatButtonModule, MatIconModule, MatCheckboxModule, MatTabsModule],
-  template: `
+    selector: 'app-users',
+    imports: [TranslatePipe, FormsModule, DatePipe, MatTableModule, MatButtonModule, MatIconModule, MatCheckboxModule, MatTabsModule],
+    template: `
     <div class="page">
       <div class="page-header">
         <h1>{{ 'Пользователи и роли' | t }}</h1>
@@ -133,7 +131,7 @@ export class UserDialogComponent {
         </mat-tab>
       </mat-tab-group>
     </div>`,
-  styles: [`
+    styles: [`
     .tb { margin-top: 16px; }
     .matrix table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
     .matrix th, .matrix td { padding: 4px 8px; border-bottom: 1px solid var(--bf-divider); text-align: left; }

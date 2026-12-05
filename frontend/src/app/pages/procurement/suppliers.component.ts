@@ -13,9 +13,8 @@ import { Supplier } from '../../core/models';
 import { TranslatePipe } from '../../core/preferences';
 
 @Component({
-  standalone: true,
-  imports: [TranslatePipe, ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatSlideToggleModule],
-  template: `
+    imports: [TranslatePipe, ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatSlideToggleModule],
+    template: `
     <h2 mat-dialog-title>{{ data ? data.name : 'Новый поставщик' }}</h2>
     <mat-dialog-content>
       <form [formGroup]="form" class="form-grid">
@@ -61,10 +60,9 @@ export class SupplierDialogComponent {
 }
 
 @Component({
-  selector: 'app-suppliers',
-  standalone: true,
-  imports: [TranslatePipe, MatTableModule, MatButtonModule, MatIconModule],
-  template: `
+    selector: 'app-suppliers',
+    imports: [TranslatePipe, MatTableModule, MatButtonModule, MatIconModule],
+    template: `
     <div class="page">
       <div class="page-header">
         <h1>{{ 'Поставщики' | t }}</h1>

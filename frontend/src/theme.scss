@@ -11,7 +11,8 @@ $dark: mat.define-theme((
   color: (theme-type: dark, primary: mat.$azure-palette, tertiary: mat.$blue-palette)
 ));
 
-@include mat.core();
+@include mat.elevation-classes();
+@include mat.app-background();
 
 html {
   @include mat.all-component-themes($light);

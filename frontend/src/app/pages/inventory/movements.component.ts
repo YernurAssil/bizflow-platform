@@ -17,9 +17,8 @@ import { SHARED_PIPES } from '../../shared/pipes';
 import { TranslatePipe } from '../../core/preferences';
 
 @Component({
-  standalone: true,
-  imports: [TranslatePipe, ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
-  template: `
+    imports: [TranslatePipe, ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
+    template: `
     <h2 mat-dialog-title>{{ 'Складская операция' | t }}</h2>
     <mat-dialog-content>
       <form [formGroup]="form" class="form-grid">
@@ -102,11 +101,10 @@ export class MovementDialogComponent implements OnInit {
 }
 
 @Component({
-  selector: 'app-movements',
-  standalone: true,
-  imports: [FormsModule, DatePipe, MatTableModule, MatPaginatorModule, MatFormFieldModule, MatSelectModule, MatButtonModule,
-    MatIconModule, ...SHARED_PIPES],
-  template: `
+    selector: 'app-movements',
+    imports: [FormsModule, DatePipe, MatTableModule, MatPaginatorModule, MatFormFieldModule, MatSelectModule, MatButtonModule,
+        MatIconModule, ...SHARED_PIPES],
+    template: `
     <div class="page">
       <div class="page-header">
         <h1>{{ 'Журнал движения товаров' | t }}</h1>

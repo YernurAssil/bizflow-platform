@@ -33,11 +33,10 @@ const ICONS: Record<string, string> = { EMAIL: 'mail', TELEGRAM: 'send', WEBHOOK
 
 /** Панель управления интеграциями: настройки подключений, тестовая отправка, журнал обмена, фискальные чеки. */
 @Component({
-  selector: 'app-integrations',
-  standalone: true,
-  imports: [FormsModule, DatePipe, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSlideToggleModule,
-    MatTabsModule, MatTableModule, ...SHARED_PIPES],
-  template: `
+    selector: 'app-integrations',
+    imports: [FormsModule, DatePipe, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSlideToggleModule,
+        MatTabsModule, MatTableModule, ...SHARED_PIPES],
+    template: `
     <div class="page">
       <div class="page-header"><h1>{{ 'Интеграции с внешними сервисами' | t }}</h1>
         <button mat-icon-button (click)="loadAll()" aria-label="Обновить"><mat-icon>refresh</mat-icon></button></div>
@@ -123,7 +122,7 @@ const ICONS: Record<string, string> = { EMAIL: 'mail', TELEGRAM: 'send', WEBHOOK
         </mat-tab>
       </mat-tab-group>
     </div>`,
-  styles: [`
+    styles: [`
     .tabbody { margin-top: 16px; }
     .conn .ic { color: var(--bf-primary); } .grow { flex: 1; }
     .actions { margin-top: 8px; } .to { width: 220px; }

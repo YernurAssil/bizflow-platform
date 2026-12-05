@@ -16,11 +16,10 @@ interface Line { productId: number; sku: string; name: string; unit: string; qua
 
 /** Оформление заказа: выбор клиента, подбор товаров с автодополнением, расчёт итогов с НДС. */
 @Component({
-  selector: 'app-order-form',
-  standalone: true,
-  imports: [FormsModule, RouterLink, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule,
-    MatAutocompleteModule, ...SHARED_PIPES],
-  template: `
+    selector: 'app-order-form',
+    imports: [FormsModule, RouterLink, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule,
+        MatAutocompleteModule, ...SHARED_PIPES],
+    template: `
     <div class="page">
       <div class="page-header">
         <button mat-icon-button routerLink="/orders" aria-label="Назад"><mat-icon>arrow_back</mat-icon></button>
@@ -104,7 +103,7 @@ interface Line { productId: number; sku: string; name: string; unit: string; qua
         </div>
       </div>
     </div>`,
-  styles: [`
+    styles: [`
     h2 { font-size: 16px; font-weight: 500; margin: 8px 0; }
     table.lines { width: 100%; border-collapse: collapse; }
     table.lines th { text-align: left; font-weight: 500; color: var(--bf-muted); font-size: 13px; padding: 6px; border-bottom: 1px solid var(--bf-border); }

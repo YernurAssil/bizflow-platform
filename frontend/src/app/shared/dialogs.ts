@@ -11,9 +11,8 @@ export interface PromptData { title: string; message?: string; label?: string; v
 
 /** Универсальный диалог подтверждения / ввода текста (комментарий, причина отмены и т.п.). */
 @Component({
-  standalone: true,
-  imports: [TranslatePipe, MatDialogModule, MatButtonModule, MatFormFieldModule, MatInputModule, FormsModule],
-  template: `
+    imports: [TranslatePipe, MatDialogModule, MatButtonModule, MatFormFieldModule, MatInputModule, FormsModule],
+    template: `
     <h2 mat-dialog-title>{{ data.title }}</h2>
     <mat-dialog-content>
       @if (data.message) { <p>{{ data.message }}</p> }

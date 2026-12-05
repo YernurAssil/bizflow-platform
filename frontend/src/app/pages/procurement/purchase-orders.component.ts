@@ -13,9 +13,8 @@ import { SHARED_PIPES } from '../../shared/pipes';
 
 /** Приёмка товара по заказу поставщику (частичная или полная). */
 @Component({
-  standalone: true,
-  imports: [FormsModule, MatDialogModule, MatButtonModule, ...SHARED_PIPES],
-  template: `
+    imports: [FormsModule, MatDialogModule, MatButtonModule, ...SHARED_PIPES],
+    template: `
     <h2 mat-dialog-title>Приёмка по заказу {{ data.number }}</h2>
     <mat-dialog-content class="dialog-wide">
       <p class="muted">{{ 'Укажите фактически поступившее количество. Товар будет оприходован на склад по цене закупки, себестоимость пересчитается по средневзвешенному методу.' | t }}</p>
@@ -31,7 +30,7 @@ import { SHARED_PIPES } from '../../shared/pipes';
       <button mat-button mat-dialog-close>{{ 'Отмена' | t }}</button>
       <button mat-flat-button color="primary" (click)="save()">{{ 'Оприходовать' | t }}</button>
     </mat-dialog-actions>`,
-  styles: [`table.lines { width: 100%; border-collapse: collapse; } td, th { padding: 6px; border-bottom: 1px solid var(--bf-divider); text-align: left; }
+    styles: [`table.lines { width: 100%; border-collapse: collapse; } td, th { padding: 6px; border-bottom: 1px solid var(--bf-divider); text-align: left; }
     .cell { width: 110px; padding: 6px; border: 1px solid var(--bf-border); border-radius: 6px; font: inherit; }`]
 })
 export class ReceiveDialogComponent {
@@ -57,10 +56,9 @@ export class ReceiveDialogComponent {
 }
 
 @Component({
-  selector: 'app-purchase-orders',
-  standalone: true,
-  imports: [DatePipe, MatButtonModule, MatIconModule, MatExpansionModule, ...SHARED_PIPES],
-  template: `
+    selector: 'app-purchase-orders',
+    imports: [DatePipe, MatButtonModule, MatIconModule, MatExpansionModule, ...SHARED_PIPES],
+    template: `
     <div class="page">
       <div class="page-header"><h1>{{ 'Заказы поставщикам' | t }}</h1></div>
       <mat-accordion>
@@ -95,7 +93,7 @@ export class ReceiveDialogComponent {
         } @empty { <div class="card empty">{{ 'Заказов поставщикам нет. Сформируйте их из согласованных заявок.' | t }}</div> }
       </mat-accordion>
     </div>`,
-  styles: [`
+    styles: [`
     .desc { flex: 1; } mat-panel-description { display: flex; gap: 12px; align-items: center; }
     table.lines { width: 100%; margin: 8px 0; border-collapse: collapse; } table.lines td { padding: 4px 6px; border-bottom: 1px solid var(--bf-divider); }
     .actions { justify-content: flex-end; }

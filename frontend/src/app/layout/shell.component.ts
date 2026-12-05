@@ -19,11 +19,10 @@ interface MenuItem { path: string; label: string; icon: string; permission?: str
 interface MenuGroup { title: string; items: MenuItem[]; }
 
 @Component({
-  selector: 'app-shell',
-  standalone: true,
-  imports: [TranslatePipe, RouterOutlet, RouterLink, RouterLinkActive, MatSidenavModule, MatToolbarModule, MatListModule, MatIconModule,
-    MatButtonModule, MatMenuModule, MatBadgeModule, MatTooltipModule],
-  template: `
+    selector: 'app-shell',
+    imports: [TranslatePipe, RouterOutlet, RouterLink, RouterLinkActive, MatSidenavModule, MatToolbarModule, MatListModule, MatIconModule,
+        MatButtonModule, MatMenuModule, MatBadgeModule, MatTooltipModule],
+    template: `
     <mat-sidenav-container class="container">
       <mat-sidenav [mode]="mobile() ? 'over' : 'side'" [opened]="!mobile() || menuOpen()" (closedStart)="menuOpen.set(false)" class="nav">
         <div class="brand" routerLink="/dashboard">
@@ -72,7 +71,7 @@ interface MenuGroup { title: string; items: MenuItem[]; }
         <router-outlet />
       </mat-sidenav-content>
     </mat-sidenav-container>`,
-  styles: [`
+    styles: [`
     .container { height: 100vh; }
     .nav { width: 268px; border-right: 1px solid var(--bf-border); background: var(--bf-surface); }
     .brand { display: flex; gap: 10px; align-items: center; padding: 16px; cursor: pointer; }

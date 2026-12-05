@@ -15,10 +15,9 @@ import { SHARED_PIPES } from '../../shared/pipes';
 import { PaymentDialogComponent } from './payment-dialog.component';
 
 @Component({
-  selector: 'app-invoices',
-  standalone: true,
-  imports: [FormsModule, DatePipe, RouterLink, MatTableModule, MatButtonModule, MatIconModule, MatButtonToggleModule, ...SHARED_PIPES],
-  template: `
+    selector: 'app-invoices',
+    imports: [FormsModule, DatePipe, RouterLink, MatTableModule, MatButtonModule, MatIconModule, MatButtonToggleModule, ...SHARED_PIPES],
+    template: `
     <div class="page">
       <div class="page-header">
         <h1>{{ 'Счета и оплаты' | t }}</h1>
@@ -77,7 +76,7 @@ import { PaymentDialogComponent } from './payment-dialog.component';
         @if (!visible().length) { <div class="empty">{{ 'Счетов нет' | t }}</div> }
       </div>
     </div>`,
-  styles: [`.sums { margin-bottom: 16px; } .big { font-size: 22px; font-weight: 500; margin-top: 4px; } .good { color: var(--bf-good); } .bad { color: var(--bf-bad); }`]
+    styles: [`.sums { margin-bottom: 16px; } .big { font-size: 22px; font-weight: 500; margin-top: 4px; } .good { color: var(--bf-good); } .bad { color: var(--bf-bad); }`]
 })
 export class InvoicesComponent implements OnInit {
   readonly auth = inject(AuthService);

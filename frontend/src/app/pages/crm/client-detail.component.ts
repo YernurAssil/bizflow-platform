@@ -17,11 +17,10 @@ import { SHARED_PIPES } from '../../shared/pipes';
 import { ClientDialogComponent } from './client-dialog.component';
 
 @Component({
-  selector: 'app-client-detail',
-  standalone: true,
-  imports: [FormsModule, DatePipe, RouterLink, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule,
-    MatSelectModule, MatTabsModule, ...SHARED_PIPES],
-  template: `
+    selector: 'app-client-detail',
+    imports: [FormsModule, DatePipe, RouterLink, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule,
+        MatSelectModule, MatTabsModule, ...SHARED_PIPES],
+    template: `
     @if (client(); as c) {
       <div class="page">
         <div class="page-header">
@@ -108,7 +107,7 @@ import { ClientDialogComponent } from './client-dialog.component';
         </div>
       </div>
     }`,
-  styles: [`
+    styles: [`
     dl { display: grid; grid-template-columns: 130px 1fr; gap: 6px 12px; margin: 0; }
     dt { color: var(--bf-muted); } dd { margin: 0; }
     .add { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: center; padding-top: 12px; }

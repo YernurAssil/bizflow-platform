@@ -18,9 +18,8 @@ import { SHARED_PIPES } from '../../shared/pipes';
 import { TranslatePipe } from '../../core/preferences';
 
 @Component({
-  standalone: true,
-  imports: [TranslatePipe, FormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, MatIconModule],
-  template: `
+    imports: [TranslatePipe, FormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, MatIconModule],
+    template: `
     <h2 mat-dialog-title>{{ 'Заявка на закупку' | t }}</h2>
     <mat-dialog-content class="dialog-wide">
       <mat-form-field class="full"><mat-label>{{ 'Основание' | t }}</mat-label><input matInput [(ngModel)]="reason" maxlength="500" /></mat-form-field>
@@ -43,7 +42,7 @@ import { TranslatePipe } from '../../core/preferences';
       <button mat-stroked-button [disabled]="!valid()" (click)="save(false)">{{ 'Сохранить черновик' | t }}</button>
       <button mat-flat-button color="primary" [disabled]="!valid()" (click)="save(true)">{{ 'Отправить на согласование' | t }}</button>
     </mat-dialog-actions>`,
-  styles: [`.grow { flex: 1; } .qty { width: 120px; }`]
+    styles: [`.grow { flex: 1; } .qty { width: 120px; }`]
 })
 export class RequestDialogComponent implements OnInit {
   private readonly api = inject(ApiService);
@@ -67,9 +66,8 @@ export class RequestDialogComponent implements OnInit {
 }
 
 @Component({
-  standalone: true,
-  imports: [TranslatePipe, FormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
-  template: `
+    imports: [TranslatePipe, FormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
+    template: `
     <h2 mat-dialog-title>Заказ поставщику по заявке {{ data.number }}</h2>
     <mat-dialog-content>
       <mat-form-field class="full">
@@ -114,10 +112,9 @@ export class CreatePoDialogComponent implements OnInit {
 }
 
 @Component({
-  selector: 'app-purchase-requests',
-  standalone: true,
-  imports: [FormsModule, DatePipe, MatButtonModule, MatIconModule, MatFormFieldModule, MatSelectModule, MatExpansionModule, ...SHARED_PIPES],
-  template: `
+    selector: 'app-purchase-requests',
+    imports: [FormsModule, DatePipe, MatButtonModule, MatIconModule, MatFormFieldModule, MatSelectModule, MatExpansionModule, ...SHARED_PIPES],
+    template: `
     <div class="page">
       <div class="page-header">
         <h1>{{ 'Заявки на закупку' | t }}</h1>
@@ -168,7 +165,7 @@ export class CreatePoDialogComponent implements OnInit {
         } @empty { <div class="card empty">{{ 'Заявок нет' | t }}</div> }
       </mat-accordion>
     </div>`,
-  styles: [`
+    styles: [`
     .flt { width: 200px; }
     .desc { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-right: 12px; }
     mat-panel-description { display: flex; gap: 12px; align-items: center; }

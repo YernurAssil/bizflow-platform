@@ -13,11 +13,10 @@ import { SHARED_PIPES } from '../shared/pipes';
 import { PreferencesService } from '../core/preferences';
 
 @Component({
-  selector: 'app-dashboard',
-  standalone: true,
-  imports: [RouterLink, MatIconModule, MatButtonModule, MatButtonToggleModule, MatProgressBarModule,
-    BarChartComponent, LineChartComponent, HBarListComponent, ...SHARED_PIPES],
-  template: `
+    selector: 'app-dashboard',
+    imports: [RouterLink, MatIconModule, MatButtonModule, MatButtonToggleModule, MatProgressBarModule,
+        BarChartComponent, LineChartComponent, HBarListComponent, ...SHARED_PIPES],
+    template: `
     <div class="page">
       <div class="page-header">
         <h1>{{ 'Добрый день' | t }}, {{ firstName() }}</h1>
@@ -97,7 +96,7 @@ import { PreferencesService } from '../core/preferences';
         </div>
       }
     </div>`,
-  styles: [`
+    styles: [`
     .kpis { margin-bottom: 16px; }
     .kpi { border-left: 4px solid var(--bf-border-strong); }
     .kpi.good { border-left-color: var(--bf-good); }

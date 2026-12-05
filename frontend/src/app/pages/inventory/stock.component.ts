@@ -14,11 +14,10 @@ import { StockRow, Warehouse } from '../../core/models';
 import { SHARED_PIPES } from '../../shared/pipes';
 
 @Component({
-  selector: 'app-stock',
-  standalone: true,
-  imports: [FormsModule, MatTableModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule,
-    MatIconModule, MatSlideToggleModule, ...SHARED_PIPES],
-  template: `
+    selector: 'app-stock',
+    imports: [FormsModule, MatTableModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule,
+        MatIconModule, MatSlideToggleModule, ...SHARED_PIPES],
+    template: `
     <div class="page">
       <div class="page-header">
         <h1>{{ 'Остатки на складах' | t }}</h1>

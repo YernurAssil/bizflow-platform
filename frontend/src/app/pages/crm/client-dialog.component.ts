@@ -12,9 +12,8 @@ import { TranslatePipe } from '../../core/preferences';
 
 /** Создание и редактирование клиента. ИИН/БИН и телефон хранятся на сервере в зашифрованном виде. */
 @Component({
-  standalone: true,
-  imports: [TranslatePipe, ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
-  template: `
+    imports: [TranslatePipe, ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
+    template: `
     <h2 mat-dialog-title>{{ data ? 'Клиент: ' + data.name : 'Новый клиент' }}</h2>
     <mat-dialog-content>
       <form [formGroup]="form" class="form-grid">

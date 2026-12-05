@@ -14,11 +14,10 @@ import { INSTANCE_STATUS } from '../../core/labels';
 import { SHARED_PIPES } from '../../shared/pipes';
 
 @Component({
-  selector: 'app-instances',
-  standalone: true,
-  imports: [FormsModule, DatePipe, MatTableModule, MatPaginatorModule, MatFormFieldModule, MatSelectModule, MatButtonModule,
-    MatIconModule, ...SHARED_PIPES],
-  template: `
+    selector: 'app-instances',
+    imports: [FormsModule, DatePipe, MatTableModule, MatPaginatorModule, MatFormFieldModule, MatSelectModule, MatButtonModule,
+        MatIconModule, ...SHARED_PIPES],
+    template: `
     <div class="page">
       <div class="page-header">
         <h1>{{ 'Мониторинг бизнес-процессов' | t }}</h1>
@@ -53,7 +52,7 @@ import { SHARED_PIPES } from '../../shared/pipes';
         <mat-paginator [length]="total()" [pageSize]="30" (page)="onPage($event)" />
       </div>
     </div>`,
-  styles: [`.flt { width: 200px; } .err { color: var(--bf-bad); max-width: 380px; }`]
+    styles: [`.flt { width: 200px; } .err { color: var(--bf-bad); max-width: 380px; }`]
 })
 export class InstancesComponent implements OnInit {
   readonly router = inject(Router);

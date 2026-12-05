@@ -9,10 +9,9 @@ import { PERMISSION, ROLE } from '../../core/labels';
 import { TranslatePipe } from '../../core/preferences';
 
 @Component({
-  selector: 'app-profile',
-  standalone: true,
-  imports: [TranslatePipe, ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule],
-  template: `
+    selector: 'app-profile',
+    imports: [TranslatePipe, ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule],
+    template: `
     <div class="page">
       <div class="page-header"><h1>{{ 'Профиль' | t }}</h1></div>
       <div class="grid grid-2">
@@ -36,7 +35,7 @@ import { TranslatePipe } from '../../core/preferences';
         </div>
       </div>
     </div>`,
-  styles: [`.perms { display: flex; flex-wrap: wrap; gap: 4px; } form button { margin-top: 12px; }`]
+    styles: [`.perms { display: flex; flex-wrap: wrap; gap: 4px; } form button { margin-top: 12px; }`]
 })
 export class ProfileComponent {
   readonly auth = inject(AuthService);

@@ -18,10 +18,9 @@ interface TemplateInfo { code: string; name: string; custom: boolean; uploadedBy
  * печатные формы (счёт, накладная) настраиваются загрузкой собственных шаблонов JasperReports.
  */
 @Component({
-  selector: 'app-reports',
-  standalone: true,
-  imports: [TranslatePipe, FormsModule, DatePipe, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule],
-  template: `
+    selector: 'app-reports',
+    imports: [TranslatePipe, FormsModule, DatePipe, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule],
+    template: `
     <div class="page">
       <div class="page-header"><h1>{{ 'Отчёты' | t }}</h1></div>
       <div class="card params">
@@ -80,7 +79,7 @@ interface TemplateInfo { code: string; name: string; custom: boolean; uploadedBy
         </div>
       }
     </div>`,
-  styles: [`
+    styles: [`
     .params { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
     .quick { display: flex; gap: 4px; flex-wrap: wrap; }
     .rep { display: flex; flex-direction: column; gap: 6px; }

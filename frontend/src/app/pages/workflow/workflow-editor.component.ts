@@ -47,11 +47,10 @@ const SAMPLE: Record<string, any> = {
  * на тестовых данных — без программирования.
  */
 @Component({
-  selector: 'app-workflow-editor',
-  standalone: true,
-  imports: [TranslatePipe, FormsModule, NgTemplateOutlet, RouterLink, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule,
-    MatSlideToggleModule, MatTooltipModule, MatButtonToggleModule, MatDividerModule, ProcessCanvasComponent],
-  template: `
+    selector: 'app-workflow-editor',
+    imports: [TranslatePipe, FormsModule, NgTemplateOutlet, RouterLink, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule,
+        MatSlideToggleModule, MatTooltipModule, MatButtonToggleModule, MatDividerModule, ProcessCanvasComponent],
+    template: `
     <div class="editor">
       <div class="toolbar">
         <button mat-icon-button routerLink="/workflows" aria-label="Назад"><mat-icon>arrow_back</mat-icon></button>
@@ -232,7 +231,7 @@ const SAMPLE: Record<string, any> = {
       <mat-form-field class="full"><mat-label>{{ 'Описание' | t }}</mat-label><textarea matInput rows="2" [(ngModel)]="n.config['description']" [readonly]="!canEdit()"></textarea></mat-form-field>
       <mat-form-field class="full"><mat-label>{{ 'Срок исполнения, часов' | t }}</mat-label><input matInput type="number" [(ngModel)]="n.config['dueHours']" [readonly]="!canEdit()" /></mat-form-field>
     </ng-template>`,
-  styles: [`
+    styles: [`
     .editor { display: flex; flex-direction: column; height: calc(100vh - 56px); }
     .toolbar { display: flex; gap: 10px; align-items: center; padding: 10px 16px 0; background: var(--bf-surface); border-bottom: 1px solid var(--bf-border); flex-wrap: wrap; }
     .toolbar .name { width: 300px; } .toolbar .code { width: 170px; } .toolbar .trigger { width: 260px; }

@@ -19,9 +19,8 @@ import { SHARED_PIPES } from '../../shared/pipes';
 import { TranslatePipe } from '../../core/preferences';
 
 @Component({
-  standalone: true,
-  imports: [TranslatePipe, ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, MatSlideToggleModule],
-  template: `
+    imports: [TranslatePipe, ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, MatSlideToggleModule],
+    template: `
     <h2 mat-dialog-title>{{ data.product ? 'Товар ' + data.product.sku : 'Новый товар' }}</h2>
     <mat-dialog-content>
       <form [formGroup]="form" class="form-grid">
@@ -80,11 +79,10 @@ export class ProductDialogComponent {
 }
 
 @Component({
-  selector: 'app-products',
-  standalone: true,
-  imports: [FormsModule, MatTableModule, MatPaginatorModule, MatFormFieldModule, MatInputModule, MatSelectModule,
-    MatButtonModule, MatIconModule, ...SHARED_PIPES],
-  template: `
+    selector: 'app-products',
+    imports: [FormsModule, MatTableModule, MatPaginatorModule, MatFormFieldModule, MatInputModule, MatSelectModule,
+        MatButtonModule, MatIconModule, ...SHARED_PIPES],
+    template: `
     <div class="page">
       <div class="page-header">
         <h1>{{ 'Номенклатура' | t }}</h1>

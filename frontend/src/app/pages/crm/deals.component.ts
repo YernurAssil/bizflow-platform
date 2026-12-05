@@ -19,9 +19,8 @@ import { TranslatePipe } from '../../core/preferences';
 const STAGES = ['NEW', 'QUALIFIED', 'PROPOSAL', 'NEGOTIATION', 'WON', 'LOST'];
 
 @Component({
-  standalone: true,
-  imports: [TranslatePipe, ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
-  template: `
+    imports: [TranslatePipe, ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
+    template: `
     <h2 mat-dialog-title>{{ 'Новая сделка' | t }}</h2>
     <mat-dialog-content>
       <form [formGroup]="form" class="form-grid">
@@ -75,10 +74,9 @@ export class DealDialogComponent implements OnInit {
 
 /** Канбан воронки продаж: перетаскивание карточек между этапами (Angular CDK Drag&Drop). */
 @Component({
-  selector: 'app-deals',
-  standalone: true,
-  imports: [DragDropModule, RouterLink, MatButtonModule, MatIconModule, ...SHARED_PIPES],
-  template: `
+    selector: 'app-deals',
+    imports: [DragDropModule, RouterLink, MatButtonModule, MatIconModule, ...SHARED_PIPES],
+    template: `
     <div class="page wide">
       <div class="page-header">
         <h1>{{ 'Воронка продаж' | t }}</h1>
@@ -113,7 +111,7 @@ export class DealDialogComponent implements OnInit {
         }
       </div>
     </div>`,
-  styles: [`
+    styles: [`
     .wide { max-width: none; }
     .board { display: grid; grid-template-columns: repeat(6, minmax(220px, 1fr)); gap: 12px; overflow-x: auto; }
     .column { background: var(--bf-column); border-radius: 10px; padding: 8px; min-height: 60vh; }

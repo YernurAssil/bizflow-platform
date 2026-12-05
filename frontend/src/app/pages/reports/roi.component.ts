@@ -13,10 +13,9 @@ interface Field { key: keyof RoiInput; label: string; hint?: string; }
 
 /** Модель оценки экономической эффективности внедрения системы: ROI, срок окупаемости, NPV. */
 @Component({
-  selector: 'app-roi',
-  standalone: true,
-  imports: [FormsModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, LineChartComponent, ...SHARED_PIPES],
-  template: `
+    selector: 'app-roi',
+    imports: [FormsModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, LineChartComponent, ...SHARED_PIPES],
+    template: `
     <div class="page">
       <div class="page-header">
         <h1>{{ 'Калькулятор эффективности внедрения (ROI)' | t }}</h1>
@@ -69,7 +68,7 @@ interface Field { key: keyof RoiInput; label: string; hint?: string; }
         </div>
       </div>
     </div>`,
-  styles: [`
+    styles: [`
     h2 { margin-top: 8px; }
     .big .v { font-size: 24px; font-weight: 500; margin-top: 4px; color: var(--bf-good); } .big .v.neg { color: var(--bf-bad); }
     .res { margin-top: 16px; }

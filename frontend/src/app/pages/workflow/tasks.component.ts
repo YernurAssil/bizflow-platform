@@ -13,10 +13,9 @@ import { SHARED_PIPES } from '../../shared/pipes';
 
 /** «Мои задачи»: согласования и поручения, созданные бизнес-процессами для ролей пользователя. */
 @Component({
-  selector: 'app-tasks',
-  standalone: true,
-  imports: [DatePipe, RouterLink, MatButtonModule, MatIconModule, MatButtonToggleModule, ...SHARED_PIPES],
-  template: `
+    selector: 'app-tasks',
+    imports: [DatePipe, RouterLink, MatButtonModule, MatIconModule, MatButtonToggleModule, ...SHARED_PIPES],
+    template: `
     <div class="page">
       <div class="page-header">
         <h1>{{ 'Мои задачи' | t }}</h1>
@@ -53,7 +52,7 @@ import { SHARED_PIPES } from '../../shared/pipes';
         </div>
       } @empty { <div class="card empty"><mat-icon>task_alt</mat-icon><div>{{ 'Задач нет' | t }}</div></div> }
     </div>`,
-  styles: [`
+    styles: [`
     .task { margin-bottom: 10px; } .task.overdue { border-left: 4px solid var(--bf-bad); }
     .ic { color: var(--bf-primary); } .grow { flex: 1; }
     .task button { margin-left: 4px; }

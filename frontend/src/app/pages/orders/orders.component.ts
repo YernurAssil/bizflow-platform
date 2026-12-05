@@ -18,11 +18,10 @@ import { CHANNEL, ORDER_STATUS, PAYMENT_STATUS } from '../../core/labels';
 import { SHARED_PIPES } from '../../shared/pipes';
 
 @Component({
-  selector: 'app-orders',
-  standalone: true,
-  imports: [FormsModule, DatePipe, RouterLink, MatTableModule, MatPaginatorModule, MatFormFieldModule, MatInputModule,
-    MatSelectModule, MatButtonModule, MatIconModule, MatTooltipModule, ...SHARED_PIPES],
-  template: `
+    selector: 'app-orders',
+    imports: [FormsModule, DatePipe, RouterLink, MatTableModule, MatPaginatorModule, MatFormFieldModule, MatInputModule,
+        MatSelectModule, MatButtonModule, MatIconModule, MatTooltipModule, ...SHARED_PIPES],
+    template: `
     <div class="page">
       <div class="page-header">
         <h1>{{ 'Заказы' | t }}</h1>

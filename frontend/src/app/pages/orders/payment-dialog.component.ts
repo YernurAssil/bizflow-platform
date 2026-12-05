@@ -12,9 +12,8 @@ import { SHARED_PIPES } from '../../shared/pipes';
 
 /** Регистрация оплаты по счёту (частичная или полная). Оплата наличными/картой/Kaspi QR фискализируется онлайн-кассой. */
 @Component({
-  standalone: true,
-  imports: [ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, ...SHARED_PIPES],
-  template: `
+    imports: [ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, ...SHARED_PIPES],
+    template: `
     <h2 mat-dialog-title>Оплата по счёту {{ data.number }}</h2>
     <mat-dialog-content>
       <p>{{ 'К оплате:' | t }} <b>{{ data.outstanding | money }}</b> из {{ data.amount | money }}</p>

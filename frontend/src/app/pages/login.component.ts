@@ -12,11 +12,10 @@ import { AuthService } from '../core/auth.service';
 import { PreferencesService, TranslatePipe } from '../core/preferences';
 
 @Component({
-  selector: 'app-login',
-  standalone: true,
-  imports: [TranslatePipe, ReactiveFormsModule, MatCardModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatIconModule,
-    MatProgressBarModule],
-  template: `
+    selector: 'app-login',
+    imports: [TranslatePipe, ReactiveFormsModule, MatCardModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatIconModule,
+        MatProgressBarModule],
+    template: `
     <div class="wrap">
       <div class="prefs">
         <button type="button" [class.on]="prefs.lang() === 'kk'" (click)="prefs.setLang('kk')">ҚАЗ</button>
@@ -64,7 +63,7 @@ import { PreferencesService, TranslatePipe } from '../core/preferences';
         </mat-card-content>
       </mat-card>
     </div>`,
-  styles: [`
+    styles: [`
     .prefs { position: fixed; top: 16px; right: 16px; display: flex; gap: 4px; z-index: 2; }
     .prefs button { border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff; border-radius: 16px;
       font: 500 12px/28px Roboto, sans-serif; padding: 0 12px; cursor: pointer; display: inline-flex; align-items: center; }

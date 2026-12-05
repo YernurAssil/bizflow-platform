@@ -11,10 +11,9 @@ import { INSTANCE_STATUS } from '../../core/labels';
 import { SHARED_PIPES } from '../../shared/pipes';
 
 @Component({
-  selector: 'app-workflows',
-  standalone: true,
-  imports: [DatePipe, RouterLink, MatButtonModule, MatIconModule, MatSlideToggleModule, ...SHARED_PIPES],
-  template: `
+    selector: 'app-workflows',
+    imports: [DatePipe, RouterLink, MatButtonModule, MatIconModule, MatSlideToggleModule, ...SHARED_PIPES],
+    template: `
     <div class="page">
       <div class="page-header">
         <h1>{{ 'Конструктор бизнес-процессов' | t }}</h1>
@@ -50,7 +49,7 @@ import { SHARED_PIPES } from '../../shared/pipes';
         } @empty { <div class="card empty">{{ 'Процессов нет' | t }}</div> }
       </div>
     </div>`,
-  styles: [`
+    styles: [`
     .stats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .proc { cursor: pointer; transition: box-shadow .15s; } .proc:hover { box-shadow: 0 2px 10px var(--bf-shadow); }
     .ic { color: var(--bf-primary); } .grow { flex: 1; }

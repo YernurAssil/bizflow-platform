@@ -27,9 +27,8 @@ export interface ImportResult {
  * до того как данные попадут в систему.
  */
 @Component({
-  standalone: true,
-  imports: [MatDialogModule, MatButtonModule, MatIconModule, MatProgressBarModule, TranslatePipe],
-  template: `
+    imports: [MatDialogModule, MatButtonModule, MatIconModule, MatProgressBarModule, TranslatePipe],
+    template: `
     <h2 mat-dialog-title>{{ data.title | t }}</h2>
     <mat-dialog-content class="body">
       @if (busy()) { <mat-progress-bar mode="indeterminate" /> }
@@ -84,7 +83,7 @@ export interface ImportResult {
         <mat-icon>upload</mat-icon> {{ 'Импортировать' | t }}
       </button>
     </mat-dialog-actions>`,
-  styles: [`
+    styles: [`
     .body { overflow-x: hidden; }
     .steps { margin: 4px 0 8px; padding-left: 20px; line-height: 1.7; }
     .steps button { margin-left: 4px; }

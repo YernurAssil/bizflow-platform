@@ -38,10 +38,9 @@ const EDGE_TITLES: Record<string, string> = { true: 'Да', false: 'Нет', app
  * Тот же компонент в режиме просмотра показывает путь исполнения экземпляра процесса.
  */
 @Component({
-  selector: 'app-process-canvas',
-  standalone: true,
-  imports: [MatIconModule],
-  template: `
+    selector: 'app-process-canvas',
+    imports: [MatIconModule],
+    template: `
     <div class="scroll" #scroll>
       <div class="canvas" [style.width.px]="size().w" [style.height.px]="size().h"
            (pointermove)="onMove($event)" (click)="background($event)">
@@ -95,7 +94,7 @@ const EDGE_TITLES: Record<string, string> = { true: 'Да', false: 'Нет', app
     @if (connecting) {
       <div class="hint">Выберите узел, к которому ведёт переход «{{ connecting.label ? title(connecting.label) : 'далее' }}» (Esc — отмена)</div>
     }`,
-  styles: [`
+    styles: [`
     :host { display: block; position: relative; }
     .scroll { overflow: auto; height: 100%; background-color: var(--bf-canvas);
       background-image: radial-gradient(var(--bf-canvas-dot) 1px, transparent 1px); background-size: 20px 20px; border-radius: 8px; }

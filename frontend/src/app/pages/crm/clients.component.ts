@@ -19,11 +19,10 @@ import { SHARED_PIPES } from '../../shared/pipes';
 import { ClientDialogComponent } from './client-dialog.component';
 
 @Component({
-  selector: 'app-clients',
-  standalone: true,
-  imports: [FormsModule, MatTableModule, MatPaginatorModule, MatFormFieldModule, MatInputModule, MatSelectModule,
-    MatButtonModule, MatIconModule, ...SHARED_PIPES],
-  template: `
+    selector: 'app-clients',
+    imports: [FormsModule, MatTableModule, MatPaginatorModule, MatFormFieldModule, MatInputModule, MatSelectModule,
+        MatButtonModule, MatIconModule, ...SHARED_PIPES],
+    template: `
     <div class="page">
       <div class="page-header">
         <h1>{{ 'Клиенты' | t }}</h1>

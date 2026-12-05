@@ -12,10 +12,9 @@ import { ProcessCanvasComponent } from './process-canvas.component';
 
 /** Трассировка экземпляра процесса: пройденный путь на схеме, журнал шагов, задачи, переменные контекста. */
 @Component({
-  selector: 'app-instance-detail',
-  standalone: true,
-  imports: [DatePipe, JsonPipe, RouterLink, MatButtonModule, MatIconModule, ProcessCanvasComponent, ...SHARED_PIPES],
-  template: `
+    selector: 'app-instance-detail',
+    imports: [DatePipe, JsonPipe, RouterLink, MatButtonModule, MatIconModule, ProcessCanvasComponent, ...SHARED_PIPES],
+    template: `
     @if (data(); as d) {
       <div class="page">
         <div class="page-header">
@@ -57,7 +56,7 @@ import { ProcessCanvasComponent } from './process-canvas.component';
         </div>
       </div>
     }`,
-  styles: [`
+    styles: [`
     .canvas-card { height: 420px; padding: 0; margin-bottom: 16px; overflow: hidden; }
     .canvas-card app-process-canvas { height: 100%; }
     .log { display: flex; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--bf-divider); font-size: 13px; }

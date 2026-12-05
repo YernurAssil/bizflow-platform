@@ -22,7 +22,7 @@ function save(key: string, value: string): void {
  */
 @Injectable({ providedIn: 'root' })
 export class PreferencesService {
-  private readonly doc = inject(DOCUMENT);
+  private readonly doc: Document = inject(DOCUMENT);
 
   readonly lang = signal<Lang>(load(LANG_KEY) === 'kk' ? 'kk' : 'ru');
   readonly theme = signal<ThemeMode>(PreferencesService.initialTheme());

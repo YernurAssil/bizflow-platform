@@ -17,10 +17,9 @@ interface Metric { code: string; name: string; snapshot: boolean; }
  * и направление «лучше/хуже», формируя дашборд под свою бизнес-модель.
  */
 @Component({
-  selector: 'app-kpi-settings',
-  standalone: true,
-  imports: [TranslatePipe, FormsModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatSlideToggleModule],
-  template: `
+    selector: 'app-kpi-settings',
+    imports: [TranslatePipe, FormsModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatSlideToggleModule],
+    template: `
     <div class="page">
       <div class="page-header">
         <h1>{{ 'Настройка KPI' | t }}</h1>
@@ -54,7 +53,7 @@ interface Metric { code: string; name: string; snapshot: boolean; }
         </div>
       }
     </div>`,
-  styles: [`
+    styles: [`
     .kpi { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: center; margin-bottom: 10px; padding-bottom: 4px; }
     .name { width: 260px; } .code { width: 150px; } .metric { width: 280px; } .period { width: 120px; }
     .target { width: 140px; } .unit { width: 70px; } .order { width: 90px; }

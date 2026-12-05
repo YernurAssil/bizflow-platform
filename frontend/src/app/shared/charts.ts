@@ -106,10 +106,9 @@ export class LineChartComponent {
 }
 
 @Component({
-  selector: 'app-hbar-list',
-  standalone: true,
-  imports: [TranslatePipe, DecimalPipe],
-  template: `
+    selector: 'app-hbar-list',
+    imports: [TranslatePipe, DecimalPipe],
+    template: `
     @for (p of data(); track p.label) {
       <div class="row-h">
         <div class="lbl" [title]="p.label">{{ p.label }}</div>
@@ -117,7 +116,7 @@ export class LineChartComponent {
         <div class="val">{{ p.value | number: '1.0-0' }}{{ suffix() }}</div>
       </div>
     } @empty { <div class="muted small">{{ 'Нет данных' | t }}</div> }`,
-  styles: [`.row-h{display:grid;grid-template-columns:minmax(120px,40%) 1fr auto;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+    styles: [`.row-h{display:grid;grid-template-columns:minmax(120px,40%) 1fr auto;gap:8px;align-items:center;margin:6px 0;font-size:13px}
     .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar-wrap{background:var(--bf-subtle);border-radius:4px;height:10px}
     .bar{height:10px;border-radius:4px}.val{font-variant-numeric:tabular-nums;color:var(--bf-text-2);min-width:80px;text-align:right}`]
 })

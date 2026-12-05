@@ -13,10 +13,9 @@ import { SHARED_PIPES } from '../../shared/pipes';
 
 /** Инвентаризация: создание документа (фиксация учётных остатков), ввод факта, проведение корректировок. */
 @Component({
-  selector: 'app-stocktakes',
-  standalone: true,
-  imports: [FormsModule, DatePipe, MatButtonModule, MatIconModule, MatFormFieldModule, MatSelectModule, MatInputModule, ...SHARED_PIPES],
-  template: `
+    selector: 'app-stocktakes',
+    imports: [FormsModule, DatePipe, MatButtonModule, MatIconModule, MatFormFieldModule, MatSelectModule, MatInputModule, ...SHARED_PIPES],
+    template: `
     <div class="page">
       <div class="page-header">
         <h1>{{ 'Инвентаризация' | t }}</h1>
@@ -79,7 +78,7 @@ import { SHARED_PIPES } from '../../shared/pipes';
         </div>
       </div>
     </div>`,
-  styles: [`
+    styles: [`
     .wh { width: 220px; }
     .layout { display: grid; grid-template-columns: 280px 1fr; gap: 16px; }
     .item { padding: 10px; border-radius: 8px; cursor: pointer; border-bottom: 1px solid var(--bf-divider); }
