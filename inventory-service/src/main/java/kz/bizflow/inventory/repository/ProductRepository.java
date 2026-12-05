@@ -13,6 +13,8 @@ public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpec
 
     boolean existsBySkuIgnoreCaseAndIdNot(String sku, Long id);
 
+    Optional<Product> findByBarcode(String barcode);
+
     static Specification<Product> filter(String q, Long categoryId, Boolean active) {
         Specification<Product> spec = Specification.where(null);
         if (q != null && !q.isBlank()) {

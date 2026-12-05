@@ -17,6 +17,10 @@ spring:
   flyway:
     schemas: inventory
     default-schema: inventory
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 2MB
   rabbitmq:
     host: ${RABBIT_HOST:localhost}
     username: ${RABBIT_USER:guest}
