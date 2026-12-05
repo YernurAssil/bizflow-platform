@@ -41,7 +41,7 @@ import java.util.List;
 public class BizflowSecurityAutoConfiguration {
 
     private static final List<String> DEFAULT_PUBLIC = List.of(
-            "/actuator/health/**", "/actuator/info", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html", "/error");
+            "/actuator/health/**", "/actuator/info", "/actuator/prometheus", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html", "/error");
 
     @Bean
     @ConditionalOnMissingBean

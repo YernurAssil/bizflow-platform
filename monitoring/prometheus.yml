@@ -1,0 +1,22 @@
+# Сбор метрик Micrometer со всех сервисов BizFlow (эндпоинт /actuator/prometheus во внутренней сети Docker)
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: bizflow
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets:
+          - api-gateway:8080
+          - auth-service:8080
+          - crm-service:8080
+          - order-service:8080
+          - inventory-service:8080
+          - procurement-service:8080
+          - workflow-service:8080
+          - integration-service:8080
+          - report-service:8080

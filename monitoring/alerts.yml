@@ -1,0 +1,31 @@
+# Правила оповещений: видны в Prometheus (Alerts); для рассылки подключается Alertmanager
+groups:
+  - name: bizflow
+    rules:
+      - alert: ServiceDown
+        expr: up{job="bizflow"} == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations:
+          summary: "Сервис {{ $labels.instance }} недоступен более 2 минут"
+      - alert: HighErrorRate
+        expr: |
+          sum by (application) (rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+            / sum by (application) (rate(http_server_requests_seconds_count[5m])) > 0.05
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $labels.application }}: более 5 % ответов с ошибкой 5xx"
+      - alert: SlowResponses
+        expr: |
+          histogram_quantile(0.95, sum by (application, le) (rate(http_server_requests_seconds_bucket[5m]))) > 1
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $labels.application }}: 95-й перцентиль времени ответа больше 1 с"
+      - alert: CircuitBreakerOpen
+        expr: resilience4j_circuitbreaker_state{state="open"} == 1
+        for: 1m
+        labels: { severity: warning }
+        annotations:
+          summary: "Открыт Circuit Breaker {{ $labels.name }} в {{ $labels.application }}"

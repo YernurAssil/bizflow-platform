@@ -43,6 +43,9 @@ bizflow:
     allowed-origins: ${ALLOWED_ORIGINS:http://localhost:4200}
 
 management:
+  metrics:
+    tags:
+      application: ${spring.application.name}
   endpoints:
     web:
       exposure:
