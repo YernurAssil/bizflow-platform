@@ -1,6 +1,7 @@
-import { Component, ElementRef, EventEmitter, HostListener, Input, Output, ViewChild } from '@angular/core';
+import { Component, inject, ElementRef, EventEmitter, HostListener, Input, Output, ViewChild } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { GraphEdge, GraphNode, NodeType, ProcessGraph } from '../../core/models';
+import { PreferencesService } from '../../core/preferences';
 import { NODE_TYPE } from '../../core/labels';
 
 export const NODE_W = 176;
@@ -96,18 +97,18 @@ const EDGE_TITLES: Record<string, string> = { true: 'Да', false: 'Нет', app
     }`,
   styles: [`
     :host { display: block; position: relative; }
-    .scroll { overflow: auto; height: 100%; background-color: #fbfcfe;
-      background-image: radial-gradient(#d7dde8 1px, transparent 1px); background-size: 20px 20px; border-radius: 8px; }
+    .scroll { overflow: auto; height: 100%; background-color: var(--bf-canvas);
+      background-image: radial-gradient(var(--bf-canvas-dot) 1px, transparent 1px); background-size: 20px 20px; border-radius: 8px; }
     .canvas { position: relative; }
     .edges { position: absolute; left: 0; top: 0; overflow: visible; }
-    .edge { fill: none; stroke: #8a94a6; stroke-width: 2; pointer-events: none; }
+    .edge { fill: none; stroke: var(--bf-axis); stroke-width: 2; pointer-events: none; }
     .edge.sel { stroke: #c62828; stroke-width: 3; }
     .edge.hl { stroke: #1f5fae; stroke-width: 3; }
     .edge.temp { stroke: #1f5fae; stroke-dasharray: 6 4; }
     .hit { fill: none; stroke: transparent; stroke-width: 14; cursor: pointer; pointer-events: stroke; }
-    .elabel { font-size: 11px; fill: #3b4558; paint-order: stroke; stroke: #fbfcfe; stroke-width: 4px; }
-    .node { position: absolute; width: 176px; height: 66px; background: #fff; border: 2px solid; border-radius: 10px;
-      box-shadow: 0 1px 3px rgba(0,0,0,.12); user-select: none; cursor: grab; box-sizing: border-box; touch-action: none; }
+    .elabel { font-size: 11px; fill: var(--bf-text-2); paint-order: stroke; stroke: var(--bf-canvas); stroke-width: 4px; }
+    .node { position: absolute; width: 176px; height: 66px; background: var(--bf-surface); border: 2px solid; border-radius: 10px;
+      box-shadow: 0 1px 3px var(--bf-shadow); user-select: none; cursor: grab; box-sizing: border-box; touch-action: none; }
     .node.sel { box-shadow: 0 0 0 3px rgba(31,95,174,.35); }
     .node.hl { box-shadow: 0 0 0 3px rgba(31,95,174,.55); }
     .node.current { box-shadow: 0 0 0 4px rgba(199,124,0,.7); }
@@ -116,16 +117,17 @@ const EDGE_TITLES: Record<string, string> = { true: 'Да', false: 'Нет', app
     .head mat-icon { font-size: 16px; width: 16px; height: 16px; }
     .label { padding: 5px 8px; font-size: 12px; line-height: 1.3; overflow: hidden; display: -webkit-box;
       -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-    .port { position: absolute; right: -8px; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #fff;
+    .port { position: absolute; right: -8px; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--bf-surface);
       border: 2px solid #1f5fae; cursor: crosshair; }
     .port:hover, .port.active { background: #1f5fae; }
-    .ptitle { position: absolute; left: 18px; top: -2px; font-size: 10px; color: #3b4558; white-space: nowrap; background: #fff;
+    .ptitle { position: absolute; left: 18px; top: -2px; font-size: 10px; color: var(--bf-text-2); white-space: nowrap; background: var(--bf-surface);
       padding: 0 3px; border-radius: 3px; }
     .hint { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); background: #1f5fae; color: #fff;
       padding: 6px 12px; border-radius: 16px; font-size: 13px; }
   `]
 })
 export class ProcessCanvasComponent {
+  private readonly prefs = inject(PreferencesService);
   @Input({ required: true }) graph!: ProcessGraph;
   @Input() editable = false;
   @Input() highlight: Set<string> = new Set();
@@ -150,7 +152,7 @@ export class ProcessCanvasComponent {
   }
 
   style(n: GraphNode) { return NODE_STYLE[n.type]; }
-  typeName(t: string): string { return NODE_TYPE[t] ?? t; }
+  typeName(t: string): string { return this.prefs.t(NODE_TYPE[t] ?? t); }
   title(when: string): string { return EDGE_TITLES[when] ?? when; }
 
   geometry(e: GraphEdge): { path: string; lx: number; ly: number } | null {

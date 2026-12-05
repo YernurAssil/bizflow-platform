@@ -14,39 +14,40 @@ import { Client, Deal, Page } from '../../core/models';
 import { DEAL_STAGE } from '../../core/labels';
 import { prompt } from '../../shared/dialogs';
 import { SHARED_PIPES } from '../../shared/pipes';
+import { TranslatePipe } from '../../core/preferences';
 
 const STAGES = ['NEW', 'QUALIFIED', 'PROPOSAL', 'NEGOTIATION', 'WON', 'LOST'];
 
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
+  imports: [TranslatePipe, ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
   template: `
-    <h2 mat-dialog-title>Новая сделка</h2>
+    <h2 mat-dialog-title>{{ 'Новая сделка' | t }}</h2>
     <mat-dialog-content>
       <form [formGroup]="form" class="form-grid">
         <mat-form-field style="grid-column: 1 / -1">
-          <mat-label>Клиент</mat-label>
+          <mat-label>{{ 'Клиент' | t }}</mat-label>
           <mat-select formControlName="clientId">
             @for (c of clients(); track c.id) { <mat-option [value]="c.id">{{ c.name }}</mat-option> }
           </mat-select>
         </mat-form-field>
         <mat-form-field style="grid-column: 1 / -1">
-          <mat-label>Название сделки</mat-label>
+          <mat-label>{{ 'Название сделки' | t }}</mat-label>
           <input matInput formControlName="title" />
         </mat-form-field>
         <mat-form-field>
-          <mat-label>Сумма, ₸</mat-label>
+          <mat-label>{{ 'Сумма, ₸' | t }}</mat-label>
           <input matInput type="number" formControlName="amount" min="0" />
         </mat-form-field>
         <mat-form-field>
-          <mat-label>Ожидаемая дата закрытия</mat-label>
+          <mat-label>{{ 'Ожидаемая дата закрытия' | t }}</mat-label>
           <input matInput type="date" formControlName="expectedCloseDate" />
         </mat-form-field>
       </form>
     </mat-dialog-content>
     <mat-dialog-actions align="end">
-      <button mat-button mat-dialog-close>Отмена</button>
-      <button mat-flat-button color="primary" [disabled]="form.invalid" (click)="save()">Создать</button>
+      <button mat-button mat-dialog-close>{{ 'Отмена' | t }}</button>
+      <button mat-flat-button color="primary" [disabled]="form.invalid" (click)="save()">{{ 'Создать' | t }}</button>
     </mat-dialog-actions>`
 })
 export class DealDialogComponent implements OnInit {
@@ -80,10 +81,10 @@ export class DealDialogComponent implements OnInit {
   template: `
     <div class="page wide">
       <div class="page-header">
-        <h1>Воронка продаж</h1>
-        <span class="muted">Взвешенный прогноз: <b>{{ forecast() | money }}</b></span>
+        <h1>{{ 'Воронка продаж' | t }}</h1>
+        <span class="muted">{{ 'Взвешенный прогноз:' | t }} <b>{{ forecast() | money }}</b></span>
         @if (auth.has('CLIENT_WRITE')) {
-          <button mat-flat-button color="primary" (click)="create()"><mat-icon>add</mat-icon> Сделка</button>
+          <button mat-flat-button color="primary" (click)="create()"><mat-icon>add</mat-icon> {{ 'Сделка' | t }}</button>
         }
       </div>
       <div class="board" cdkDropListGroup>
@@ -115,10 +116,10 @@ export class DealDialogComponent implements OnInit {
   styles: [`
     .wide { max-width: none; }
     .board { display: grid; grid-template-columns: repeat(6, minmax(220px, 1fr)); gap: 12px; overflow-x: auto; }
-    .column { background: #eaeef4; border-radius: 10px; padding: 8px; min-height: 60vh; }
+    .column { background: var(--bf-column); border-radius: 10px; padding: 8px; min-height: 60vh; }
     .col-head { display: flex; flex-direction: column; padding: 4px 6px 10px; font-weight: 500; }
     .list { min-height: 50vh; }
-    .deal { background: #fff; border-radius: 8px; padding: 10px; margin-bottom: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.08); cursor: grab; }
+    .deal { background: var(--bf-surface); border-radius: 8px; padding: 10px; margin-bottom: 8px; box-shadow: 0 1px 2px var(--bf-shadow); cursor: grab; }
     .deal .title { font-weight: 500; margin-bottom: 4px; }
     .deal .client { font-size: 13px; color: var(--bf-primary); text-decoration: none; }
     .deal .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }

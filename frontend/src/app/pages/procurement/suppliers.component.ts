@@ -10,29 +10,30 @@ import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angu
 import { ApiService } from '../../core/api.service';
 import { AuthService } from '../../core/auth.service';
 import { Supplier } from '../../core/models';
+import { TranslatePipe } from '../../core/preferences';
 
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatSlideToggleModule],
+  imports: [TranslatePipe, ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatSlideToggleModule],
   template: `
     <h2 mat-dialog-title>{{ data ? data.name : 'Новый поставщик' }}</h2>
     <mat-dialog-content>
       <form [formGroup]="form" class="form-grid">
-        <mat-form-field style="grid-column: 1 / -1"><mat-label>Наименование</mat-label><input matInput formControlName="name" /></mat-form-field>
-        <mat-form-field><mat-label>БИН</mat-label><input matInput formControlName="bin" maxlength="12" /></mat-form-field>
-        <mat-form-field><mat-label>Контактное лицо</mat-label><input matInput formControlName="contactPerson" /></mat-form-field>
-        <mat-form-field><mat-label>Телефон</mat-label><input matInput formControlName="phone" /></mat-form-field>
+        <mat-form-field style="grid-column: 1 / -1"><mat-label>{{ 'Наименование' | t }}</mat-label><input matInput formControlName="name" /></mat-form-field>
+        <mat-form-field><mat-label>{{ 'БИН' | t }}</mat-label><input matInput formControlName="bin" maxlength="12" /></mat-form-field>
+        <mat-form-field><mat-label>{{ 'Контактное лицо' | t }}</mat-label><input matInput formControlName="contactPerson" /></mat-form-field>
+        <mat-form-field><mat-label>{{ 'Телефон' | t }}</mat-label><input matInput formControlName="phone" /></mat-form-field>
         <mat-form-field><mat-label>E-mail</mat-label><input matInput formControlName="email" /></mat-form-field>
-        <mat-form-field style="grid-column: 1 / -1"><mat-label>Адрес</mat-label><input matInput formControlName="address" /></mat-form-field>
-        <mat-form-field><mat-label>Отсрочка платежа, дней</mat-label><input matInput type="number" formControlName="paymentTermsDays" /></mat-form-field>
-        <mat-form-field><mat-label>Срок поставки, дней</mat-label><input matInput type="number" formControlName="leadTimeDays" /></mat-form-field>
-        <mat-form-field><mat-label>Рейтинг (1–5)</mat-label><input matInput type="number" min="1" max="5" formControlName="rating" /></mat-form-field>
-        <mat-slide-toggle formControlName="active">Активен</mat-slide-toggle>
+        <mat-form-field style="grid-column: 1 / -1"><mat-label>{{ 'Адрес' | t }}</mat-label><input matInput formControlName="address" /></mat-form-field>
+        <mat-form-field><mat-label>{{ 'Отсрочка платежа, дней' | t }}</mat-label><input matInput type="number" formControlName="paymentTermsDays" /></mat-form-field>
+        <mat-form-field><mat-label>{{ 'Срок поставки, дней' | t }}</mat-label><input matInput type="number" formControlName="leadTimeDays" /></mat-form-field>
+        <mat-form-field><mat-label>{{ 'Рейтинг (1–5)' | t }}</mat-label><input matInput type="number" min="1" max="5" formControlName="rating" /></mat-form-field>
+        <mat-slide-toggle formControlName="active">{{ 'Активен' | t }}</mat-slide-toggle>
       </form>
     </mat-dialog-content>
     <mat-dialog-actions align="end">
-      <button mat-button mat-dialog-close>Отмена</button>
-      <button mat-flat-button color="primary" [disabled]="form.invalid" (click)="save()">Сохранить</button>
+      <button mat-button mat-dialog-close>{{ 'Отмена' | t }}</button>
+      <button mat-flat-button color="primary" [disabled]="form.invalid" (click)="save()">{{ 'Сохранить' | t }}</button>
     </mat-dialog-actions>`
 })
 export class SupplierDialogComponent {
@@ -62,24 +63,24 @@ export class SupplierDialogComponent {
 @Component({
   selector: 'app-suppliers',
   standalone: true,
-  imports: [MatTableModule, MatButtonModule, MatIconModule],
+  imports: [TranslatePipe, MatTableModule, MatButtonModule, MatIconModule],
   template: `
     <div class="page">
       <div class="page-header">
-        <h1>Поставщики</h1>
+        <h1>{{ 'Поставщики' | t }}</h1>
         @if (auth.has('PURCHASE_WRITE')) {
-          <button mat-flat-button color="primary" (click)="edit(null)"><mat-icon>add</mat-icon> Поставщик</button>
+          <button mat-flat-button color="primary" (click)="edit(null)"><mat-icon>add</mat-icon> {{ 'Поставщик' | t }}</button>
         }
       </div>
       <div class="card">
         <table mat-table [dataSource]="rows()" class="data">
-          <ng-container matColumnDef="name"><th mat-header-cell *matHeaderCellDef>Поставщик</th>
-            <td mat-cell *matCellDef="let s"><b>{{ s.name }}</b> @if (!s.active) { <span class="chip">неактивен</span> }<div class="muted small mono">БИН {{ s.bin || '—' }}</div></td></ng-container>
-          <ng-container matColumnDef="contact"><th mat-header-cell *matHeaderCellDef>Контакт</th>
+          <ng-container matColumnDef="name"><th mat-header-cell *matHeaderCellDef>{{ 'Поставщик' | t }}</th>
+            <td mat-cell *matCellDef="let s"><b>{{ s.name }}</b> @if (!s.active) { <span class="chip">{{ 'неактивен' | t }}</span> }<div class="muted small mono">БИН {{ s.bin || '—' }}</div></td></ng-container>
+          <ng-container matColumnDef="contact"><th mat-header-cell *matHeaderCellDef>{{ 'Контакт' | t }}</th>
             <td mat-cell *matCellDef="let s">{{ s.contactPerson }}<div class="muted small">{{ s.phone }} {{ s.email }}</div></td></ng-container>
-          <ng-container matColumnDef="terms"><th mat-header-cell *matHeaderCellDef>Условия</th>
+          <ng-container matColumnDef="terms"><th mat-header-cell *matHeaderCellDef>{{ 'Условия' | t }}</th>
             <td mat-cell *matCellDef="let s">отсрочка {{ s.paymentTermsDays }} дн., поставка {{ s.leadTimeDays }} дн.</td></ng-container>
-          <ng-container matColumnDef="rating"><th mat-header-cell *matHeaderCellDef>Рейтинг</th>
+          <ng-container matColumnDef="rating"><th mat-header-cell *matHeaderCellDef>{{ 'Рейтинг' | t }}</th>
             <td mat-cell *matCellDef="let s">{{ stars(s.rating) }}</td></ng-container>
           <tr mat-header-row *matHeaderRowDef="cols"></tr>
           <tr mat-row *matRowDef="let row; columns: cols" (click)="auth.has('PURCHASE_WRITE') && edit(row)"></tr>

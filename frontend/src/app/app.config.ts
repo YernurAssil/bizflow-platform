@@ -9,6 +9,7 @@ import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { routes } from './app.routes';
 import { authInterceptor } from './core/auth.interceptor';
 import { AuthService } from './core/auth.service';
+import { PreferencesService } from './core/preferences';
 
 registerLocaleData(localeRu);
 
@@ -28,6 +29,13 @@ export const appConfig: ApplicationConfig = {
       multi: true,
       deps: [AuthService],
       useFactory: (auth: AuthService) => () => auth.restore()
+    },
+    {
+      // тема и язык применяются до первой отрисовки
+      provide: APP_INITIALIZER,
+      multi: true,
+      deps: [PreferencesService],
+      useFactory: () => () => undefined
     }
   ]
 };

@@ -15,32 +15,33 @@ import { Page, Product, PurchaseOrder, PurchaseRequest, Supplier, Warehouse } fr
 import { PR_STATUS } from '../../core/labels';
 import { prompt } from '../../shared/dialogs';
 import { SHARED_PIPES } from '../../shared/pipes';
+import { TranslatePipe } from '../../core/preferences';
 
 @Component({
   standalone: true,
-  imports: [FormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, MatIconModule],
+  imports: [TranslatePipe, FormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, MatIconModule],
   template: `
-    <h2 mat-dialog-title>Заявка на закупку</h2>
+    <h2 mat-dialog-title>{{ 'Заявка на закупку' | t }}</h2>
     <mat-dialog-content class="dialog-wide">
-      <mat-form-field class="full"><mat-label>Основание</mat-label><input matInput [(ngModel)]="reason" maxlength="500" /></mat-form-field>
+      <mat-form-field class="full"><mat-label>{{ 'Основание' | t }}</mat-label><input matInput [(ngModel)]="reason" maxlength="500" /></mat-form-field>
       @for (l of lines; track $index; let i = $index) {
         <div class="row">
           <mat-form-field class="grow">
-            <mat-label>Товар</mat-label>
+            <mat-label>{{ 'Товар' | t }}</mat-label>
             <mat-select [(ngModel)]="l.productId">
               @for (p of products(); track p.id) { <mat-option [value]="p.id">{{ p.sku }} · {{ p.name }} (ост. {{ p.available }})</mat-option> }
             </mat-select>
           </mat-form-field>
-          <mat-form-field class="qty"><mat-label>Кол-во</mat-label><input matInput type="number" min="0.001" [(ngModel)]="l.quantity" /></mat-form-field>
+          <mat-form-field class="qty"><mat-label>{{ 'Кол-во' | t }}</mat-label><input matInput type="number" min="0.001" [(ngModel)]="l.quantity" /></mat-form-field>
           <button mat-icon-button (click)="lines.splice(i, 1)" aria-label="Удалить"><mat-icon>delete</mat-icon></button>
         </div>
       }
-      <button mat-button (click)="lines.push({ productId: null, quantity: 1 })"><mat-icon>add</mat-icon> Позиция</button>
+      <button mat-button (click)="lines.push({ productId: null, quantity: 1 })"><mat-icon>add</mat-icon> {{ 'Позиция' | t }}</button>
     </mat-dialog-content>
     <mat-dialog-actions align="end">
-      <button mat-button mat-dialog-close>Отмена</button>
-      <button mat-stroked-button [disabled]="!valid()" (click)="save(false)">Сохранить черновик</button>
-      <button mat-flat-button color="primary" [disabled]="!valid()" (click)="save(true)">Отправить на согласование</button>
+      <button mat-button mat-dialog-close>{{ 'Отмена' | t }}</button>
+      <button mat-stroked-button [disabled]="!valid()" (click)="save(false)">{{ 'Сохранить черновик' | t }}</button>
+      <button mat-flat-button color="primary" [disabled]="!valid()" (click)="save(true)">{{ 'Отправить на согласование' | t }}</button>
     </mat-dialog-actions>`,
   styles: [`.grow { flex: 1; } .qty { width: 120px; }`]
 })
@@ -67,27 +68,27 @@ export class RequestDialogComponent implements OnInit {
 
 @Component({
   standalone: true,
-  imports: [FormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
+  imports: [TranslatePipe, FormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
   template: `
     <h2 mat-dialog-title>Заказ поставщику по заявке {{ data.number }}</h2>
     <mat-dialog-content>
       <mat-form-field class="full">
-        <mat-label>Поставщик</mat-label>
+        <mat-label>{{ 'Поставщик' | t }}</mat-label>
         <mat-select [(ngModel)]="supplierId">
           @for (s of suppliers(); track s.id) { <mat-option [value]="s.id">{{ s.name }} (поставка {{ s.leadTimeDays }} дн.)</mat-option> }
         </mat-select>
       </mat-form-field>
       <mat-form-field class="full">
-        <mat-label>Склад приёмки</mat-label>
+        <mat-label>{{ 'Склад приёмки' | t }}</mat-label>
         <mat-select [(ngModel)]="warehouseId">
           @for (w of warehouses(); track w.id) { <mat-option [value]="w.id">{{ w.name }}</mat-option> }
         </mat-select>
       </mat-form-field>
-      <mat-form-field class="full"><mat-label>Ожидаемая дата</mat-label><input matInput type="date" [(ngModel)]="expectedDate" /></mat-form-field>
+      <mat-form-field class="full"><mat-label>{{ 'Ожидаемая дата' | t }}</mat-label><input matInput type="date" [(ngModel)]="expectedDate" /></mat-form-field>
     </mat-dialog-content>
     <mat-dialog-actions align="end">
-      <button mat-button mat-dialog-close>Отмена</button>
-      <button mat-flat-button color="primary" [disabled]="!supplierId" (click)="save()">Создать заказ</button>
+      <button mat-button mat-dialog-close>{{ 'Отмена' | t }}</button>
+      <button mat-flat-button color="primary" [disabled]="!supplierId" (click)="save()">{{ 'Создать заказ' | t }}</button>
     </mat-dialog-actions>`
 })
 export class CreatePoDialogComponent implements OnInit {
@@ -119,16 +120,16 @@ export class CreatePoDialogComponent implements OnInit {
   template: `
     <div class="page">
       <div class="page-header">
-        <h1>Заявки на закупку</h1>
+        <h1>{{ 'Заявки на закупку' | t }}</h1>
         <mat-form-field class="flt">
-          <mat-label>Статус</mat-label>
+          <mat-label>{{ 'Статус' | t }}</mat-label>
           <mat-select [(ngModel)]="status" (selectionChange)="load()">
-            <mat-option [value]="null">Все</mat-option>
+            <mat-option [value]="null">{{ 'Все' | t }}</mat-option>
             @for (s of statuses; track s[0]) { <mat-option [value]="s[0]">{{ s[1] }}</mat-option> }
           </mat-select>
         </mat-form-field>
         @if (auth.has('PURCHASE_WRITE')) {
-          <button mat-flat-button color="primary" (click)="create()"><mat-icon>add</mat-icon> Заявка</button>
+          <button mat-flat-button color="primary" (click)="create()"><mat-icon>add</mat-icon> {{ 'Заявка' | t }}</button>
         }
       </div>
       <mat-accordion>
@@ -136,7 +137,7 @@ export class CreatePoDialogComponent implements OnInit {
           <mat-expansion-panel>
             <mat-expansion-panel-header>
               <mat-panel-title><span class="mono">{{ r.number }}</span>
-                @if (r.source === 'AUTO_LOW_STOCK') { <span class="chip info auto">авто</span> }</mat-panel-title>
+                @if (r.source === 'AUTO_LOW_STOCK') { <span class="chip info auto">{{ 'авто' | t }}</span> }</mat-panel-title>
               <mat-panel-description>
                 <span class="desc">{{ r.reason }}</span>
                 <b>{{ r.estimatedTotal | money }}</b>
@@ -153,18 +154,18 @@ export class CreatePoDialogComponent implements OnInit {
             </table>
             <div class="row actions">
               @if (r.status === 'DRAFT' && auth.has('PURCHASE_WRITE')) {
-                <button mat-stroked-button (click)="act(r, 'submit')">Отправить на согласование</button>
+                <button mat-stroked-button (click)="act(r, 'submit')">{{ 'Отправить на согласование' | t }}</button>
               }
               @if (r.status === 'SUBMITTED' && auth.has('PURCHASE_APPROVE')) {
-                <button mat-flat-button color="primary" (click)="decide(r, true)">Согласовать</button>
-                <button mat-stroked-button color="warn" (click)="decide(r, false)">Отклонить</button>
+                <button mat-flat-button color="primary" (click)="decide(r, true)">{{ 'Согласовать' | t }}</button>
+                <button mat-stroked-button color="warn" (click)="decide(r, false)">{{ 'Отклонить' | t }}</button>
               }
               @if (r.status === 'APPROVED' && auth.has('PURCHASE_WRITE')) {
-                <button mat-flat-button color="primary" (click)="order(r)"><mat-icon>shopping_cart</mat-icon> Сформировать заказ поставщику</button>
+                <button mat-flat-button color="primary" (click)="order(r)"><mat-icon>shopping_cart</mat-icon> {{ 'Сформировать заказ поставщику' | t }}</button>
               }
             </div>
           </mat-expansion-panel>
-        } @empty { <div class="card empty">Заявок нет</div> }
+        } @empty { <div class="card empty">{{ 'Заявок нет' | t }}</div> }
       </mat-accordion>
     </div>`,
   styles: [`
@@ -173,7 +174,7 @@ export class CreatePoDialogComponent implements OnInit {
     mat-panel-description { display: flex; gap: 12px; align-items: center; }
     .auto { margin-left: 8px; }
     table.lines { width: 100%; margin: 8px 0; border-collapse: collapse; }
-    table.lines td { padding: 4px 6px; border-bottom: 1px solid #f0f2f6; }
+    table.lines td { padding: 4px 6px; border-bottom: 1px solid var(--bf-divider); }
     .actions { justify-content: flex-end; }
   `]
 })

@@ -14,33 +14,34 @@ import { AuthService } from '../../core/auth.service';
 import { Movement, Page, Product, Warehouse } from '../../core/models';
 import { MOVEMENT_TYPE } from '../../core/labels';
 import { SHARED_PIPES } from '../../shared/pipes';
+import { TranslatePipe } from '../../core/preferences';
 
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
+  imports: [TranslatePipe, ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
   template: `
-    <h2 mat-dialog-title>Складская операция</h2>
+    <h2 mat-dialog-title>{{ 'Складская операция' | t }}</h2>
     <mat-dialog-content>
       <form [formGroup]="form" class="form-grid">
         <mat-form-field>
-          <mat-label>Тип операции</mat-label>
+          <mat-label>{{ 'Тип операции' | t }}</mat-label>
           <mat-select formControlName="type">
-            <mat-option value="RECEIPT">Приход</mat-option>
-            <mat-option value="RETURN">Возврат от покупателя</mat-option>
-            <mat-option value="WRITE_OFF">Списание (брак, порча)</mat-option>
-            <mat-option value="ISSUE">Расход на собственные нужды</mat-option>
-            <mat-option value="TRANSFER">Перемещение между складами</mat-option>
+            <mat-option value="RECEIPT">{{ 'Приход' | t }}</mat-option>
+            <mat-option value="RETURN">{{ 'Возврат от покупателя' | t }}</mat-option>
+            <mat-option value="WRITE_OFF">{{ 'Списание (брак, порча)' | t }}</mat-option>
+            <mat-option value="ISSUE">{{ 'Расход на собственные нужды' | t }}</mat-option>
+            <mat-option value="TRANSFER">{{ 'Перемещение между складами' | t }}</mat-option>
           </mat-select>
         </mat-form-field>
         <mat-form-field>
-          <mat-label>Товар</mat-label>
+          <mat-label>{{ 'Товар' | t }}</mat-label>
           <mat-select formControlName="productId">
             @for (p of products(); track p.id) { <mat-option [value]="p.id">{{ p.sku }} · {{ p.name }}</mat-option> }
           </mat-select>
         </mat-form-field>
         @if (needsFrom()) {
           <mat-form-field>
-            <mat-label>Склад-отправитель</mat-label>
+            <mat-label>{{ 'Склад-отправитель' | t }}</mat-label>
             <mat-select formControlName="warehouseFromId">
               @for (w of warehouses(); track w.id) { <mat-option [value]="w.id">{{ w.name }}</mat-option> }
             </mat-select>
@@ -48,23 +49,23 @@ import { SHARED_PIPES } from '../../shared/pipes';
         }
         @if (needsTo()) {
           <mat-form-field>
-            <mat-label>Склад-получатель</mat-label>
+            <mat-label>{{ 'Склад-получатель' | t }}</mat-label>
             <mat-select formControlName="warehouseToId">
               @for (w of warehouses(); track w.id) { <mat-option [value]="w.id">{{ w.name }}</mat-option> }
             </mat-select>
           </mat-form-field>
         }
-        <mat-form-field><mat-label>Количество</mat-label><input matInput type="number" formControlName="quantity" /></mat-form-field>
+        <mat-form-field><mat-label>{{ 'Количество' | t }}</mat-label><input matInput type="number" formControlName="quantity" /></mat-form-field>
         @if (form.value.type === 'RECEIPT') {
-          <mat-form-field><mat-label>Цена закупки за ед., ₸</mat-label><input matInput type="number" formControlName="unitCost" /></mat-form-field>
+          <mat-form-field><mat-label>{{ 'Цена закупки за ед., ₸' | t }}</mat-label><input matInput type="number" formControlName="unitCost" /></mat-form-field>
         }
-        <mat-form-field><mat-label>Документ-основание</mat-label><input matInput formControlName="documentRef" /></mat-form-field>
-        <mat-form-field style="grid-column: 1 / -1"><mat-label>Комментарий</mat-label><input matInput formControlName="comment" /></mat-form-field>
+        <mat-form-field><mat-label>{{ 'Документ-основание' | t }}</mat-label><input matInput formControlName="documentRef" /></mat-form-field>
+        <mat-form-field style="grid-column: 1 / -1"><mat-label>{{ 'Комментарий' | t }}</mat-label><input matInput formControlName="comment" /></mat-form-field>
       </form>
     </mat-dialog-content>
     <mat-dialog-actions align="end">
-      <button mat-button mat-dialog-close>Отмена</button>
-      <button mat-flat-button color="primary" [disabled]="form.invalid" (click)="save()">Провести</button>
+      <button mat-button mat-dialog-close>{{ 'Отмена' | t }}</button>
+      <button mat-flat-button color="primary" [disabled]="form.invalid" (click)="save()">{{ 'Провести' | t }}</button>
     </mat-dialog-actions>`
 })
 export class MovementDialogComponent implements OnInit {
@@ -108,33 +109,33 @@ export class MovementDialogComponent implements OnInit {
   template: `
     <div class="page">
       <div class="page-header">
-        <h1>Журнал движения товаров</h1>
+        <h1>{{ 'Журнал движения товаров' | t }}</h1>
         @if (auth.has('INVENTORY_WRITE')) {
-          <button mat-flat-button color="primary" (click)="create()"><mat-icon>add</mat-icon> Операция</button>
+          <button mat-flat-button color="primary" (click)="create()"><mat-icon>add</mat-icon> {{ 'Операция' | t }}</button>
         }
       </div>
       <div class="card">
         <div class="filters">
           <mat-form-field>
-            <mat-label>Тип</mat-label>
+            <mat-label>{{ 'Тип' | t }}</mat-label>
             <mat-select [(ngModel)]="type" (selectionChange)="page = 0; load()">
-              <mat-option [value]="null">Все</mat-option>
+              <mat-option [value]="null">{{ 'Все' | t }}</mat-option>
               @for (t of types; track t[0]) { <mat-option [value]="t[0]">{{ t[1] }}</mat-option> }
             </mat-select>
           </mat-form-field>
         </div>
         <table mat-table [dataSource]="rows()" class="data">
-          <ng-container matColumnDef="date"><th mat-header-cell *matHeaderCellDef>Дата</th>
+          <ng-container matColumnDef="date"><th mat-header-cell *matHeaderCellDef>{{ 'Дата' | t }}</th>
             <td mat-cell *matCellDef="let m">{{ m.createdAt | date: 'dd.MM.yyyy HH:mm' }}<div class="muted small">{{ m.createdBy }}</div></td></ng-container>
-          <ng-container matColumnDef="type"><th mat-header-cell *matHeaderCellDef>Операция</th>
+          <ng-container matColumnDef="type"><th mat-header-cell *matHeaderCellDef>{{ 'Операция' | t }}</th>
             <td mat-cell *matCellDef="let m"><span class="chip" [class.good]="m.warehouseToId && !m.warehouseFromId" [class.bad]="m.warehouseFromId && !m.warehouseToId">{{ m.type | label: MOVEMENT_TYPE }}</span></td></ng-container>
-          <ng-container matColumnDef="product"><th mat-header-cell *matHeaderCellDef>Товар</th>
+          <ng-container matColumnDef="product"><th mat-header-cell *matHeaderCellDef>{{ 'Товар' | t }}</th>
             <td mat-cell *matCellDef="let m"><span class="mono small">{{ m.sku }}</span> {{ m.productName }}</td></ng-container>
-          <ng-container matColumnDef="qty"><th mat-header-cell *matHeaderCellDef class="num">Количество</th>
+          <ng-container matColumnDef="qty"><th mat-header-cell *matHeaderCellDef class="num">{{ 'Количество' | t }}</th>
             <td mat-cell *matCellDef="let m" class="num">{{ m.warehouseFromId && !m.warehouseToId ? '−' : '+' }}{{ m.quantity | num }}</td></ng-container>
-          <ng-container matColumnDef="cost"><th mat-header-cell *matHeaderCellDef class="num">Цена ед.</th>
+          <ng-container matColumnDef="cost"><th mat-header-cell *matHeaderCellDef class="num">{{ 'Цена ед.' | t }}</th>
             <td mat-cell *matCellDef="let m" class="num">{{ m.unitCost | money }}</td></ng-container>
-          <ng-container matColumnDef="doc"><th mat-header-cell *matHeaderCellDef>Документ</th>
+          <ng-container matColumnDef="doc"><th mat-header-cell *matHeaderCellDef>{{ 'Документ' | t }}</th>
             <td mat-cell *matCellDef="let m"><span class="mono small">{{ m.documentRef }}</span><div class="muted small">{{ m.comment }}</div></td></ng-container>
           <tr mat-header-row *matHeaderRowDef="cols"></tr>
           <tr mat-row *matRowDef="let row; columns: cols"></tr>

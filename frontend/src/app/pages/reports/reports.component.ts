@@ -9,6 +9,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { ApiService } from '../../core/api.service';
 import { AuthService } from '../../core/auth.service';
 import { ReportInfo, Warehouse } from '../../core/models';
+import { TranslatePipe } from '../../core/preferences';
 
 interface TemplateInfo { code: string; name: string; custom: boolean; uploadedBy?: string; uploadedAt?: string; }
 
@@ -19,25 +20,25 @@ interface TemplateInfo { code: string; name: string; custom: boolean; uploadedBy
 @Component({
   selector: 'app-reports',
   standalone: true,
-  imports: [FormsModule, DatePipe, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule],
+  imports: [TranslatePipe, FormsModule, DatePipe, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule],
   template: `
     <div class="page">
-      <div class="page-header"><h1>Отчёты</h1></div>
+      <div class="page-header"><h1>{{ 'Отчёты' | t }}</h1></div>
       <div class="card params">
-        <mat-form-field><mat-label>Период с</mat-label><input matInput type="date" [(ngModel)]="from" /></mat-form-field>
-        <mat-form-field><mat-label>по</mat-label><input matInput type="date" [(ngModel)]="to" /></mat-form-field>
+        <mat-form-field><mat-label>{{ 'Период с' | t }}</mat-label><input matInput type="date" [(ngModel)]="from" /></mat-form-field>
+        <mat-form-field><mat-label>{{ 'по' | t }}</mat-label><input matInput type="date" [(ngModel)]="to" /></mat-form-field>
         <mat-form-field>
-          <mat-label>Склад</mat-label>
+          <mat-label>{{ 'Склад' | t }}</mat-label>
           <mat-select [(ngModel)]="warehouseId">
-            <mat-option [value]="null">Все склады</mat-option>
+            <mat-option [value]="null">{{ 'Все склады' | t }}</mat-option>
             @for (w of warehouses(); track w.id) { <mat-option [value]="w.id">{{ w.name }}</mat-option> }
           </mat-select>
         </mat-form-field>
         <div class="quick">
-          <button mat-button (click)="preset('month')">Текущий месяц</button>
-          <button mat-button (click)="preset('prev')">Прошлый месяц</button>
-          <button mat-button (click)="preset('quarter')">Квартал</button>
-          <button mat-button (click)="preset('year')">Год</button>
+          <button mat-button (click)="preset('month')">{{ 'Текущий месяц' | t }}</button>
+          <button mat-button (click)="preset('prev')">{{ 'Прошлый месяц' | t }}</button>
+          <button mat-button (click)="preset('quarter')">{{ 'Квартал' | t }}</button>
+          <button mat-button (click)="preset('year')">{{ 'Год' | t }}</button>
         </div>
       </div>
 
@@ -60,20 +61,19 @@ interface TemplateInfo { code: string; name: string; custom: boolean; uploadedBy
 
       @if (auth.has('REPORT_ADMIN')) {
         <div class="card tpl">
-          <h2>Шаблоны печатных форм (JasperReports)</h2>
-          <p class="muted small">Скачайте шаблон .jrxml, измените оформление в Jaspersoft Studio (логотип, реквизиты, порядок колонок)
-            и загрузите обратно. Шаблон проверяется компиляцией перед сохранением.</p>
+          <h2>{{ 'Шаблоны печатных форм (JasperReports)' | t }}</h2>
+          <p class="muted small">{{ 'Скачайте шаблон .jrxml, измените оформление в Jaspersoft Studio (логотип, реквизиты, порядок колонок) и загрузите обратно. Шаблон проверяется компиляцией перед сохранением.' | t }}</p>
           @for (t of templates(); track t.code) {
             <div class="row line">
               <b class="grow">{{ t.name }}</b>
               @if (t.custom) {
                 <span class="chip info">пользовательский · {{ t.uploadedBy }} {{ t.uploadedAt | date: 'dd.MM.yyyy' }}</span>
-                <button mat-button (click)="reset(t.code)">Вернуть стандартный</button>
-              } @else { <span class="chip">стандартный</span> }
-              <button mat-stroked-button (click)="api.download('/reports/templates/' + t.code + '/download')"><mat-icon>download</mat-icon> Скачать</button>
+                <button mat-button (click)="reset(t.code)">{{ 'Вернуть стандартный' | t }}</button>
+              } @else { <span class="chip">{{ 'стандартный' | t }}</span> }
+              <button mat-stroked-button (click)="api.download('/reports/templates/' + t.code + '/download')"><mat-icon>download</mat-icon> {{ 'Скачать' | t }}</button>
               <label class="upload mat-mdc-button">
                 <input type="file" accept=".jrxml" hidden (change)="upload(t.code, $event)" />
-                <mat-icon>upload</mat-icon> Загрузить
+                <mat-icon>upload</mat-icon> {{ 'Загрузить' | t }}
               </label>
             </div>
           }
@@ -86,7 +86,7 @@ interface TemplateInfo { code: string; name: string; custom: boolean; uploadedBy
     .rep { display: flex; flex-direction: column; gap: 6px; }
     .rep .ic { color: var(--bf-primary); }
     .tpl { margin-top: 16px; }
-    .line { padding: 8px 0; border-bottom: 1px solid #f0f2f6; } .grow { flex: 1; }
+    .line { padding: 8px 0; border-bottom: 1px solid var(--bf-divider); } .grow { flex: 1; }
     .upload { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--bf-border); border-radius: 18px; }
   `]
 })

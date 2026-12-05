@@ -18,10 +18,9 @@ import { SHARED_PIPES } from '../../shared/pipes';
   template: `
     <h2 mat-dialog-title>Приёмка по заказу {{ data.number }}</h2>
     <mat-dialog-content class="dialog-wide">
-      <p class="muted">Укажите фактически поступившее количество. Товар будет оприходован на склад по цене закупки,
-        себестоимость пересчитается по средневзвешенному методу.</p>
+      <p class="muted">{{ 'Укажите фактически поступившее количество. Товар будет оприходован на склад по цене закупки, себестоимость пересчитается по средневзвешенному методу.' | t }}</p>
       <table class="lines">
-        <thead><tr><th>Товар</th><th class="num">Заказано</th><th class="num">Принято ранее</th><th>Принять сейчас</th></tr></thead>
+        <thead><tr><th>{{ 'Товар' | t }}</th><th class="num">{{ 'Заказано' | t }}</th><th class="num">{{ 'Принято ранее' | t }}</th><th>{{ 'Принять сейчас' | t }}</th></tr></thead>
         @for (i of data.items; track i.id) {
           <tr><td>{{ i.name }}</td><td class="num">{{ i.quantity | num }} {{ i.unit }}</td><td class="num">{{ i.receivedQuantity | num }}</td>
             <td><input class="cell" type="number" min="0" [max]="i.quantity - i.receivedQuantity" [(ngModel)]="qty[i.id]" /></td></tr>
@@ -29,10 +28,10 @@ import { SHARED_PIPES } from '../../shared/pipes';
       </table>
     </mat-dialog-content>
     <mat-dialog-actions align="end">
-      <button mat-button mat-dialog-close>Отмена</button>
-      <button mat-flat-button color="primary" (click)="save()">Оприходовать</button>
+      <button mat-button mat-dialog-close>{{ 'Отмена' | t }}</button>
+      <button mat-flat-button color="primary" (click)="save()">{{ 'Оприходовать' | t }}</button>
     </mat-dialog-actions>`,
-  styles: [`table.lines { width: 100%; border-collapse: collapse; } td, th { padding: 6px; border-bottom: 1px solid #f0f2f6; text-align: left; }
+  styles: [`table.lines { width: 100%; border-collapse: collapse; } td, th { padding: 6px; border-bottom: 1px solid var(--bf-divider); text-align: left; }
     .cell { width: 110px; padding: 6px; border: 1px solid var(--bf-border); border-radius: 6px; font: inherit; }`]
 })
 export class ReceiveDialogComponent {
@@ -63,7 +62,7 @@ export class ReceiveDialogComponent {
   imports: [DatePipe, MatButtonModule, MatIconModule, MatExpansionModule, ...SHARED_PIPES],
   template: `
     <div class="page">
-      <div class="page-header"><h1>Заказы поставщикам</h1></div>
+      <div class="page-header"><h1>{{ 'Заказы поставщикам' | t }}</h1></div>
       <mat-accordion>
         @for (o of rows(); track o.id) {
           <mat-expansion-panel>
@@ -86,19 +85,19 @@ export class ReceiveDialogComponent {
             </table>
             <div class="row actions">
               @if ((o.status === 'ORDERED' || o.status === 'PARTIALLY_RECEIVED') && auth.has('INVENTORY_WRITE')) {
-                <button mat-flat-button color="primary" (click)="receive(o)"><mat-icon>move_to_inbox</mat-icon> Принять товар</button>
+                <button mat-flat-button color="primary" (click)="receive(o)"><mat-icon>move_to_inbox</mat-icon> {{ 'Принять товар' | t }}</button>
               }
               @if (o.status === 'ORDERED' && auth.has('PURCHASE_APPROVE')) {
-                <button mat-button color="warn" (click)="cancel(o)">Отменить заказ</button>
+                <button mat-button color="warn" (click)="cancel(o)">{{ 'Отменить заказ' | t }}</button>
               }
             </div>
           </mat-expansion-panel>
-        } @empty { <div class="card empty">Заказов поставщикам нет. Сформируйте их из согласованных заявок.</div> }
+        } @empty { <div class="card empty">{{ 'Заказов поставщикам нет. Сформируйте их из согласованных заявок.' | t }}</div> }
       </mat-accordion>
     </div>`,
   styles: [`
     .desc { flex: 1; } mat-panel-description { display: flex; gap: 12px; align-items: center; }
-    table.lines { width: 100%; margin: 8px 0; border-collapse: collapse; } table.lines td { padding: 4px 6px; border-bottom: 1px solid #f0f2f6; }
+    table.lines { width: 100%; margin: 8px 0; border-collapse: collapse; } table.lines td { padding: 4px 6px; border-bottom: 1px solid var(--bf-divider); }
     .actions { justify-content: flex-end; }
   `]
 })

@@ -17,10 +17,10 @@ import { SHARED_PIPES } from '../../shared/pipes';
   template: `
     <div class="page">
       <div class="page-header">
-        <h1>Конструктор бизнес-процессов</h1>
-        <a mat-stroked-button routerLink="/process-instances"><mat-icon>monitor_heart</mat-icon> Мониторинг</a>
+        <h1>{{ 'Конструктор бизнес-процессов' | t }}</h1>
+        <a mat-stroked-button routerLink="/process-instances"><mat-icon>monitor_heart</mat-icon> {{ 'Мониторинг' | t }}</a>
         @if (auth.has('WORKFLOW_ADMIN')) {
-          <a mat-flat-button color="primary" routerLink="/workflows/new"><mat-icon>add</mat-icon> Новый процесс</a>
+          <a mat-flat-button color="primary" routerLink="/workflows/new"><mat-icon>add</mat-icon> {{ 'Новый процесс' | t }}</a>
         }
       </div>
       <div class="stats">
@@ -47,12 +47,12 @@ import { SHARED_PIPES } from '../../shared/pipes';
             </div>
             <div class="muted small">{{ d.code }} · изменён {{ d.updatedAt | date: 'dd.MM.yyyy HH:mm' }} {{ d.updatedBy }}</div>
           </div>
-        } @empty { <div class="card empty">Процессов нет</div> }
+        } @empty { <div class="card empty">{{ 'Процессов нет' | t }}</div> }
       </div>
     </div>`,
   styles: [`
     .stats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .proc { cursor: pointer; transition: box-shadow .15s; } .proc:hover { box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+    .proc { cursor: pointer; transition: box-shadow .15s; } .proc:hover { box-shadow: 0 2px 10px var(--bf-shadow); }
     .ic { color: var(--bf-primary); } .grow { flex: 1; }
     .desc { min-height: 40px; font-size: 13px; line-height: 1.4; }
   `]

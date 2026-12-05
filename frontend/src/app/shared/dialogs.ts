@@ -5,13 +5,14 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Observable } from 'rxjs';
+import { TranslatePipe } from '../core/preferences';
 
 export interface PromptData { title: string; message?: string; label?: string; value?: string; required?: boolean; confirmText?: string; }
 
 /** Универсальный диалог подтверждения / ввода текста (комментарий, причина отмены и т.п.). */
 @Component({
   standalone: true,
-  imports: [MatDialogModule, MatButtonModule, MatFormFieldModule, MatInputModule, FormsModule],
+  imports: [TranslatePipe, MatDialogModule, MatButtonModule, MatFormFieldModule, MatInputModule, FormsModule],
   template: `
     <h2 mat-dialog-title>{{ data.title }}</h2>
     <mat-dialog-content>
@@ -24,7 +25,7 @@ export interface PromptData { title: string; message?: string; label?: string; v
       }
     </mat-dialog-content>
     <mat-dialog-actions align="end">
-      <button mat-button mat-dialog-close>Отмена</button>
+      <button mat-button mat-dialog-close>{{ 'Отмена' | t }}</button>
       <button mat-flat-button color="primary" [disabled]="data.required && !value.trim()" (click)="ref.close(value)">
         {{ data.confirmText ?? 'OK' }}
       </button>

@@ -28,25 +28,25 @@ import { ClientDialogComponent } from './client-dialog.component';
           <button mat-icon-button routerLink="/clients" aria-label="Назад"><mat-icon>arrow_back</mat-icon></button>
           <h1>{{ c.name }}</h1>
           @if (auth.has('ORDER_WRITE')) {
-            <button mat-stroked-button [routerLink]="['/orders/new']" [queryParams]="{ clientId: c.id }"><mat-icon>add_shopping_cart</mat-icon> Новый заказ</button>
+            <button mat-stroked-button [routerLink]="['/orders/new']" [queryParams]="{ clientId: c.id }"><mat-icon>add_shopping_cart</mat-icon> {{ 'Новый заказ' | t }}</button>
           }
           @if (auth.has('CLIENT_WRITE')) {
-            <button mat-flat-button color="primary" (click)="edit()"><mat-icon>edit</mat-icon> Изменить</button>
+            <button mat-flat-button color="primary" (click)="edit()"><mat-icon>edit</mat-icon> {{ 'Изменить' | t }}</button>
           }
         </div>
         <div class="grid grid-2">
           <div class="card">
-            <h2>Карточка клиента</h2>
+            <h2>{{ 'Карточка клиента' | t }}</h2>
             <dl>
-              <dt>Тип</dt><dd>{{ c.type === 'PERSON' ? 'Физическое лицо' : 'Юридическое лицо / ИП' }}</dd>
-              <dt>ИИН/БИН</dt><dd class="mono">{{ c.iinBin || '—' }}</dd>
-              <dt>Телефон</dt><dd>{{ c.phone || '—' }}</dd>
+              <dt>{{ 'Тип' | t }}</dt><dd>{{ c.type === 'PERSON' ? 'Физическое лицо' : 'Юридическое лицо / ИП' }}</dd>
+              <dt>{{ 'ИИН/БИН' | t }}</dt><dd class="mono">{{ c.iinBin || '—' }}</dd>
+              <dt>{{ 'Телефон' | t }}</dt><dd>{{ c.phone || '—' }}</dd>
               <dt>E-mail</dt><dd>{{ c.email || '—' }}</dd>
-              <dt>Адрес</dt><dd>{{ c.address || '—' }}</dd>
-              <dt>Сегмент</dt><dd>{{ c.segment | label: SEGMENT }}</dd>
-              <dt>Источник</dt><dd>{{ c.source | label: SOURCE }}</dd>
-              <dt>Менеджер</dt><dd>{{ c.managerUsername || '—' }}</dd>
-              <dt>Клиент с</dt><dd>{{ c.createdAt | date: 'dd.MM.yyyy' }}</dd>
+              <dt>{{ 'Адрес' | t }}</dt><dd>{{ c.address || '—' }}</dd>
+              <dt>{{ 'Сегмент' | t }}</dt><dd>{{ c.segment | label: SEGMENT }}</dd>
+              <dt>{{ 'Источник' | t }}</dt><dd>{{ c.source | label: SOURCE }}</dd>
+              <dt>{{ 'Менеджер' | t }}</dt><dd>{{ c.managerUsername || '—' }}</dd>
+              <dt>{{ 'Клиент с' | t }}</dt><dd>{{ c.createdAt | date: 'dd.MM.yyyy' }}</dd>
             </dl>
             @if (c.notes) { <p class="muted">{{ c.notes }}</p> }
           </div>
@@ -56,20 +56,20 @@ import { ClientDialogComponent } from './client-dialog.component';
                 @if (auth.has('CLIENT_WRITE')) {
                   <div class="add">
                     <mat-form-field>
-                      <mat-label>Тип</mat-label>
+                      <mat-label>{{ 'Тип' | t }}</mat-label>
                       <mat-select [(ngModel)]="newType">
                         @for (t of types; track t[0]) { <mat-option [value]="t[0]">{{ t[1] }}</mat-option> }
                       </mat-select>
                     </mat-form-field>
                     <mat-form-field class="grow">
-                      <mat-label>Тема</mat-label>
+                      <mat-label>{{ 'Тема' | t }}</mat-label>
                       <input matInput [(ngModel)]="newSubject" maxlength="200" />
                     </mat-form-field>
                     <mat-form-field class="full">
-                      <mat-label>Содержание</mat-label>
+                      <mat-label>{{ 'Содержание' | t }}</mat-label>
                       <textarea matInput rows="2" [(ngModel)]="newContent"></textarea>
                     </mat-form-field>
-                    <button mat-flat-button color="primary" [disabled]="!newSubject.trim()" (click)="addInteraction()">Добавить</button>
+                    <button mat-flat-button color="primary" [disabled]="!newSubject.trim()" (click)="addInteraction()">{{ 'Добавить' | t }}</button>
                   </div>
                 }
                 @for (i of interactions(); track i.id) {
@@ -81,7 +81,7 @@ import { ClientDialogComponent } from './client-dialog.component';
                       <div class="muted small">{{ i.occurredAt | date: 'dd.MM.yyyy HH:mm' }} · {{ i.createdBy }}</div>
                     </div>
                   </div>
-                } @empty { <div class="empty">Взаимодействий пока нет</div> }
+                } @empty { <div class="empty">{{ 'Взаимодействий пока нет' | t }}</div> }
               </mat-tab>
               <mat-tab [label]="'Сделки (' + deals().length + ')'">
                 @for (d of deals(); track d.id) {
@@ -90,7 +90,7 @@ import { ClientDialogComponent } from './client-dialog.component';
                     <span class="num">{{ d.amount | money }}</span>
                     <span class="chip" [class]="'chip ' + (d.stage | statusClass)">{{ d.stage | label: DEAL_STAGE }}</span>
                   </div>
-                } @empty { <div class="empty">Сделок нет</div> }
+                } @empty { <div class="empty">{{ 'Сделок нет' | t }}</div> }
               </mat-tab>
               <mat-tab [label]="'Заказы (' + orders().length + ')'">
                 @for (o of orders(); track o.id) {
@@ -101,7 +101,7 @@ import { ClientDialogComponent } from './client-dialog.component';
                     <span class="chip" [class]="'chip ' + (o.status | statusClass)">{{ o.status | label: ORDER_STATUS }}</span>
                     <span class="chip" [class]="'chip ' + (o.paymentStatus | statusClass)">{{ o.paymentStatus | label: PAYMENT_STATUS }}</span>
                   </a>
-                } @empty { <div class="empty">Заказов нет</div> }
+                } @empty { <div class="empty">{{ 'Заказов нет' | t }}</div> }
               </mat-tab>
             </mat-tab-group>
           </div>
@@ -113,9 +113,9 @@ import { ClientDialogComponent } from './client-dialog.component';
     dt { color: var(--bf-muted); } dd { margin: 0; }
     .add { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: center; padding-top: 12px; }
     .grow { flex: 1; }
-    .timeline { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f0f2f6; }
+    .timeline { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--bf-divider); }
     .t-body { flex: 1; }
-    .line { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #f0f2f6; }
+    .line { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--bf-divider); }
     .link { color: inherit; text-decoration: none; }
   `]
 })

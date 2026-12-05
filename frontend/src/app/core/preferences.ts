@@ -1,0 +1,83 @@
+import { DOCUMENT } from '@angular/common';
+import { Injectable, Pipe, PipeTransform, effect, inject, signal } from '@angular/core';
+import { KK } from './i18n.kk';
+
+export type Lang = 'ru' | 'kk';
+export type ThemeMode = 'light' | 'dark';
+
+const LANG_KEY = 'bizflow.lang';
+const THEME_KEY = 'bizflow.theme';
+
+/** Чтение и запись настроек браузера без падения, если хранилище недоступно (приватный режим, iframe). */
+function load(key: string): string | null {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+function save(key: string, value: string): void {
+  try { localStorage.setItem(key, value); } catch { /* настройка просто не запомнится */ }
+}
+
+/**
+ * Пользовательские настройки интерфейса: язык (русский / казахский) и тема (светлая / тёмная).
+ * Значения хранятся в браузере и применяются к <html>: атрибут lang и класс dark.
+ */
+@Injectable({ providedIn: 'root' })
+export class PreferencesService {
+  private readonly doc = inject(DOCUMENT);
+
+  readonly lang = signal<Lang>(load(LANG_KEY) === 'kk' ? 'kk' : 'ru');
+  readonly theme = signal<ThemeMode>(PreferencesService.initialTheme());
+
+  constructor() {
+    // применяем сразу, до первого цикла обнаружения изменений, чтобы не было «вспышки» светлой темы
+    this.doc.documentElement.classList.toggle('dark', this.theme() === 'dark');
+    this.doc.documentElement.lang = this.lang();
+    effect(() => {
+      const lang = this.lang();
+      this.doc.documentElement.lang = lang;
+      save(LANG_KEY, lang);
+    });
+    effect(() => {
+      const theme = this.theme();
+      this.doc.documentElement.classList.toggle('dark', theme === 'dark');
+      save(THEME_KEY, theme);
+    });
+  }
+
+  /** Перевод строки интерфейса; без перевода в словаре возвращается исходный русский текст. */
+  t(text: string | null | undefined): string {
+    if (!text) {
+      return '';
+    }
+    return this.lang() === 'kk' ? (KK[text] ?? text) : text;
+  }
+
+  toggleTheme(): void {
+    this.theme.update(t => (t === 'dark' ? 'light' : 'dark'));
+  }
+
+  setLang(lang: Lang): void {
+    this.lang.set(lang);
+  }
+
+  private static initialTheme(): ThemeMode {
+    const stored = load(THEME_KEY);
+    if (stored === 'dark' || stored === 'light') {
+      return stored;
+    }
+    try {
+      return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  }
+}
+
+/** {{ 'Сохранить' | t }} — перевод строки на выбранный язык интерфейса. */
+@Pipe({ name: 't', standalone: true, pure: false })
+export class TranslatePipe implements PipeTransform {
+  private readonly prefs = inject(PreferencesService);
+
+  transform(text: string | null | undefined): string {
+    return this.prefs.t(text);
+  }
+}

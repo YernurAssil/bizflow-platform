@@ -11,44 +11,46 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { Subject, debounceTime } from 'rxjs';
 import { ApiService } from '../../core/api.service';
+import { ImportDialogComponent, ImportDialogData } from '../../shared/import-dialog';
 import { AuthService } from '../../core/auth.service';
 import { Category, Page, Product } from '../../core/models';
 import { prompt } from '../../shared/dialogs';
 import { SHARED_PIPES } from '../../shared/pipes';
+import { TranslatePipe } from '../../core/preferences';
 
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, MatSlideToggleModule],
+  imports: [TranslatePipe, ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, MatSlideToggleModule],
   template: `
     <h2 mat-dialog-title>{{ data.product ? 'Товар ' + data.product.sku : 'Новый товар' }}</h2>
     <mat-dialog-content>
       <form [formGroup]="form" class="form-grid">
-        <mat-form-field><mat-label>Артикул</mat-label><input matInput formControlName="sku" /></mat-form-field>
-        <mat-form-field><mat-label>Штрихкод</mat-label><input matInput formControlName="barcode" /></mat-form-field>
-        <mat-form-field style="grid-column: 1 / -1"><mat-label>Наименование</mat-label><input matInput formControlName="name" /></mat-form-field>
+        <mat-form-field><mat-label>{{ 'Артикул' | t }}</mat-label><input matInput formControlName="sku" /></mat-form-field>
+        <mat-form-field><mat-label>{{ 'Штрихкод' | t }}</mat-label><input matInput formControlName="barcode" /></mat-form-field>
+        <mat-form-field style="grid-column: 1 / -1"><mat-label>{{ 'Наименование' | t }}</mat-label><input matInput formControlName="name" /></mat-form-field>
         <mat-form-field>
-          <mat-label>Категория</mat-label>
+          <mat-label>{{ 'Категория' | t }}</mat-label>
           <mat-select formControlName="categoryId">
             <mat-option [value]="null">—</mat-option>
             @for (c of data.categories; track c.id) { <mat-option [value]="c.id">{{ c.name }}</mat-option> }
           </mat-select>
         </mat-form-field>
         <mat-form-field>
-          <mat-label>Единица измерения</mat-label>
+          <mat-label>{{ 'Единица измерения' | t }}</mat-label>
           <mat-select formControlName="unit">
             @for (u of units; track u) { <mat-option [value]="u">{{ u }}</mat-option> }
           </mat-select>
         </mat-form-field>
-        <mat-form-field><mat-label>Закупочная цена (себестоимость), ₸</mat-label><input matInput type="number" formControlName="purchasePrice" /></mat-form-field>
-        <mat-form-field><mat-label>Цена продажи (с НДС), ₸</mat-label><input matInput type="number" formControlName="salePrice" /></mat-form-field>
-        <mat-form-field><mat-label>Минимальный остаток</mat-label><input matInput type="number" formControlName="minStock" /></mat-form-field>
-        <mat-slide-toggle formControlName="active">Активен (доступен для продажи)</mat-slide-toggle>
-        <mat-form-field style="grid-column: 1 / -1"><mat-label>Описание</mat-label><textarea matInput rows="2" formControlName="description"></textarea></mat-form-field>
+        <mat-form-field><mat-label>{{ 'Закупочная цена (себестоимость), ₸' | t }}</mat-label><input matInput type="number" formControlName="purchasePrice" /></mat-form-field>
+        <mat-form-field><mat-label>{{ 'Цена продажи (с НДС), ₸' | t }}</mat-label><input matInput type="number" formControlName="salePrice" /></mat-form-field>
+        <mat-form-field><mat-label>{{ 'Минимальный остаток' | t }}</mat-label><input matInput type="number" formControlName="minStock" /></mat-form-field>
+        <mat-slide-toggle formControlName="active">{{ 'Активен (доступен для продажи)' | t }}</mat-slide-toggle>
+        <mat-form-field style="grid-column: 1 / -1"><mat-label>{{ 'Описание' | t }}</mat-label><textarea matInput rows="2" formControlName="description"></textarea></mat-form-field>
       </form>
     </mat-dialog-content>
     <mat-dialog-actions align="end">
-      <button mat-button mat-dialog-close>Отмена</button>
-      <button mat-flat-button color="primary" [disabled]="form.invalid" (click)="save()">Сохранить</button>
+      <button mat-button mat-dialog-close>{{ 'Отмена' | t }}</button>
+      <button mat-flat-button color="primary" [disabled]="form.invalid" (click)="save()">{{ 'Сохранить' | t }}</button>
     </mat-dialog-actions>`
 })
 export class ProductDialogComponent {
@@ -85,39 +87,40 @@ export class ProductDialogComponent {
   template: `
     <div class="page">
       <div class="page-header">
-        <h1>Номенклатура</h1>
+        <h1>{{ 'Номенклатура' | t }}</h1>
         @if (auth.has('INVENTORY_WRITE')) {
-          <button mat-stroked-button (click)="addCategory()"><mat-icon>create_new_folder</mat-icon> Категория</button>
-          <button mat-flat-button color="primary" (click)="edit(null)"><mat-icon>add</mat-icon> Товар</button>
+          <button mat-stroked-button (click)="importCsv()"><mat-icon>upload_file</mat-icon> {{ 'Импорт' | t }}</button>
+          <button mat-stroked-button (click)="addCategory()"><mat-icon>create_new_folder</mat-icon> {{ 'Категория' | t }}</button>
+          <button mat-flat-button color="primary" (click)="edit(null)"><mat-icon>add</mat-icon> {{ 'Товар' | t }}</button>
         }
       </div>
       <div class="card">
         <div class="filters">
           <mat-form-field>
-            <mat-label>Поиск</mat-label>
-            <input matInput [(ngModel)]="q" (ngModelChange)="search$.next()" placeholder="Артикул, наименование, штрихкод" />
+            <mat-label>{{ 'Поиск' | t }}</mat-label>
+            <input matInput [(ngModel)]="q" (ngModelChange)="search$.next()" [placeholder]="'Артикул, наименование, штрихкод' | t" />
             <mat-icon matSuffix>search</mat-icon>
           </mat-form-field>
           <mat-form-field>
-            <mat-label>Категория</mat-label>
+            <mat-label>{{ 'Категория' | t }}</mat-label>
             <mat-select [(ngModel)]="categoryId" (selectionChange)="reload()">
-              <mat-option [value]="null">Все</mat-option>
+              <mat-option [value]="null">{{ 'Все' | t }}</mat-option>
               @for (c of categories(); track c.id) { <mat-option [value]="c.id">{{ c.name }}</mat-option> }
             </mat-select>
           </mat-form-field>
         </div>
         <table mat-table [dataSource]="rows()" class="data">
-          <ng-container matColumnDef="sku"><th mat-header-cell *matHeaderCellDef>Артикул</th>
+          <ng-container matColumnDef="sku"><th mat-header-cell *matHeaderCellDef>{{ 'Артикул' | t }}</th>
             <td mat-cell *matCellDef="let p" class="mono">{{ p.sku }}</td></ng-container>
-          <ng-container matColumnDef="name"><th mat-header-cell *matHeaderCellDef>Наименование</th>
-            <td mat-cell *matCellDef="let p">{{ p.name }} @if (!p.active) { <span class="chip">неактивен</span> }<div class="muted small">{{ p.categoryName }}</div></td></ng-container>
-          <ng-container matColumnDef="cost"><th mat-header-cell *matHeaderCellDef class="num">Себестоимость</th>
+          <ng-container matColumnDef="name"><th mat-header-cell *matHeaderCellDef>{{ 'Наименование' | t }}</th>
+            <td mat-cell *matCellDef="let p">{{ p.name }} @if (!p.active) { <span class="chip">{{ 'неактивен' | t }}</span> }<div class="muted small">{{ p.categoryName }}</div></td></ng-container>
+          <ng-container matColumnDef="cost"><th mat-header-cell *matHeaderCellDef class="num">{{ 'Себестоимость' | t }}</th>
             <td mat-cell *matCellDef="let p" class="num">{{ p.purchasePrice | money }}</td></ng-container>
-          <ng-container matColumnDef="price"><th mat-header-cell *matHeaderCellDef class="num">Цена</th>
+          <ng-container matColumnDef="price"><th mat-header-cell *matHeaderCellDef class="num">{{ 'Цена' | t }}</th>
             <td mat-cell *matCellDef="let p" class="num"><b>{{ p.salePrice | money }}</b></td></ng-container>
-          <ng-container matColumnDef="margin"><th mat-header-cell *matHeaderCellDef class="num">Наценка</th>
+          <ng-container matColumnDef="margin"><th mat-header-cell *matHeaderCellDef class="num">{{ 'Наценка' | t }}</th>
             <td mat-cell *matCellDef="let p" class="num">{{ markup(p) }}</td></ng-container>
-          <ng-container matColumnDef="stock"><th mat-header-cell *matHeaderCellDef class="num">Остаток / доступно</th>
+          <ng-container matColumnDef="stock"><th mat-header-cell *matHeaderCellDef class="num">{{ 'Остаток / доступно' | t }}</th>
             <td mat-cell *matCellDef="let p" class="num">
               <span [class]="p.lowStock ? 'chip bad' : 'chip'">{{ p.totalQuantity | num }} / {{ p.available | num }} {{ p.unit }}</span>
               <div class="muted small">мин. {{ p.minStock | num }}</div></td></ng-container>
@@ -179,5 +182,13 @@ export class ProductsComponent implements OnInit {
         this.api.post<Category>('/products/categories', { name }).subscribe({ next: () => this.loadCategories(), error: this.api.fail });
       }
     });
+  }
+
+  importCsv(): void {
+    const data: ImportDialogData = {
+      title: 'Импорт товаров', endpoint: '/products/import',
+      columns: 'Артикул*, Наименование*, Категория, Ед. изм., Штрихкод, Цена закупки, Цена продажи*, Мин. остаток, Активен, Описание'
+    };
+    this.dialog.open(ImportDialogComponent, { data, autoFocus: false, width: '720px', maxWidth: '94vw' }).afterClosed().subscribe(() => this.reload());
   }
 }

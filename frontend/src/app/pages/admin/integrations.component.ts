@@ -39,7 +39,7 @@ const ICONS: Record<string, string> = { EMAIL: 'mail', TELEGRAM: 'send', WEBHOOK
     MatTabsModule, MatTableModule, ...SHARED_PIPES],
   template: `
     <div class="page">
-      <div class="page-header"><h1>Интеграции с внешними сервисами</h1>
+      <div class="page-header"><h1>{{ 'Интеграции с внешними сервисами' | t }}</h1>
         <button mat-icon-button (click)="loadAll()" aria-label="Обновить"><mat-icon>refresh</mat-icon></button></div>
       <mat-tab-group>
         <mat-tab label="Подключения">
@@ -48,8 +48,8 @@ const ICONS: Record<string, string> = { EMAIL: 'mail', TELEGRAM: 'send', WEBHOOK
               <div class="card conn">
                 <div class="row">
                   <mat-icon class="ic">{{ icon(c.type) }}</mat-icon>
-                  <mat-form-field class="grow"><mat-label>Название</mat-label><input matInput [(ngModel)]="c.name" /></mat-form-field>
-                  <mat-slide-toggle [(ngModel)]="c.enabled">Включено</mat-slide-toggle>
+                  <mat-form-field class="grow"><mat-label>{{ 'Название' | t }}</mat-label><input matInput [(ngModel)]="c.name" /></mat-form-field>
+                  <mat-slide-toggle [(ngModel)]="c.enabled">{{ 'Включено' | t }}</mat-slide-toggle>
                 </div>
                 <div class="row small muted">
                   Последний обмен: {{ c.lastUsedAt ? (c.lastUsedAt | date: 'dd.MM.yyyy HH:mm') : '—' }}
@@ -63,19 +63,19 @@ const ICONS: Record<string, string> = { EMAIL: 'mail', TELEGRAM: 'send', WEBHOOK
                     <mat-label>{{ secretLabel(c.type) }}</mat-label>
                     <input matInput type="password" autocomplete="new-password" [(ngModel)]="secrets[c.id]"
                            [placeholder]="c.hasSecret ? '•••••• (сохранён)' : 'не задан'" />
-                    <mat-hint>Хранится в зашифрованном виде, не отображается</mat-hint>
+                    <mat-hint>{{ 'Хранится в зашифрованном виде, не отображается' | t }}</mat-hint>
                   </mat-form-field>
                 </div>
                 <div class="row actions">
                   @if (c.type !== 'ONLINE_KASSA' && c.type !== 'MARKETPLACE') {
-                    <mat-form-field class="to"><mat-label>Тестовый получатель</mat-label><input matInput [(ngModel)]="testTo[c.id]" /></mat-form-field>
-                    <button mat-stroked-button (click)="test(c)"><mat-icon>send</mat-icon> Тест</button>
+                    <mat-form-field class="to"><mat-label>{{ 'Тестовый получатель' | t }}</mat-label><input matInput [(ngModel)]="testTo[c.id]" /></mat-form-field>
+                    <button mat-stroked-button (click)="test(c)"><mat-icon>send</mat-icon> {{ 'Тест' | t }}</button>
                   }
                   @if (c.type === 'MARKETPLACE') {
-                    <button mat-stroked-button (click)="simulate()"><mat-icon>download</mat-icon> Загрузить тестовый заказ</button>
+                    <button mat-stroked-button (click)="simulate()"><mat-icon>download</mat-icon> {{ 'Загрузить тестовый заказ' | t }}</button>
                   }
                   <span class="spacer"></span>
-                  <button mat-flat-button color="primary" (click)="save(c)">Сохранить</button>
+                  <button mat-flat-button color="primary" (click)="save(c)">{{ 'Сохранить' | t }}</button>
                 </div>
               </div>
             }
@@ -84,41 +84,41 @@ const ICONS: Record<string, string> = { EMAIL: 'mail', TELEGRAM: 'send', WEBHOOK
         <mat-tab label="Журнал обмена">
           <div class="card tabbody">
             <table mat-table [dataSource]="logs()" class="data">
-              <ng-container matColumnDef="time"><th mat-header-cell *matHeaderCellDef>Время</th>
+              <ng-container matColumnDef="time"><th mat-header-cell *matHeaderCellDef>{{ 'Время' | t }}</th>
                 <td mat-cell *matCellDef="let l">{{ l.createdAt | date: 'dd.MM HH:mm:ss' }}</td></ng-container>
-              <ng-container matColumnDef="type"><th mat-header-cell *matHeaderCellDef>Канал</th>
+              <ng-container matColumnDef="type"><th mat-header-cell *matHeaderCellDef>{{ 'Канал' | t }}</th>
                 <td mat-cell *matCellDef="let l"><mat-icon inline>{{ icon(l.connectorType) }}</mat-icon> {{ l.connectorType }} · {{ l.direction === 'IN' ? 'входящий' : 'исходящий' }}</td></ng-container>
-              <ng-container matColumnDef="status"><th mat-header-cell *matHeaderCellDef>Результат</th>
+              <ng-container matColumnDef="status"><th mat-header-cell *matHeaderCellDef>{{ 'Результат' | t }}</th>
                 <td mat-cell *matCellDef="let l"><span class="chip" [class]="'chip ' + (l.status | statusClass)">{{ l.status }}</span></td></ng-container>
-              <ng-container matColumnDef="details"><th mat-header-cell *matHeaderCellDef>Детали</th>
+              <ng-container matColumnDef="details"><th mat-header-cell *matHeaderCellDef>{{ 'Детали' | t }}</th>
                 <td mat-cell *matCellDef="let l" class="details"><span class="mono small">{{ l.reference }}</span>
                   <div class="small">{{ l.error || l.response || l.request }}</div></td></ng-container>
-              <ng-container matColumnDef="ms"><th mat-header-cell *matHeaderCellDef class="num">мс</th>
+              <ng-container matColumnDef="ms"><th mat-header-cell *matHeaderCellDef class="num">{{ 'мс' | t }}</th>
                 <td mat-cell *matCellDef="let l" class="num">{{ l.durationMs }}</td></ng-container>
               <tr mat-header-row *matHeaderRowDef="logCols"></tr>
               <tr mat-row *matRowDef="let row; columns: logCols"></tr>
             </table>
-            @if (!logs().length) { <div class="empty">Журнал пуст</div> }
+            @if (!logs().length) { <div class="empty">{{ 'Журнал пуст' | t }}</div> }
           </div>
         </mat-tab>
         <mat-tab label="Фискальные чеки">
           <div class="card tabbody">
             <table mat-table [dataSource]="receipts()" class="data">
-              <ng-container matColumnDef="time"><th mat-header-cell *matHeaderCellDef>Время</th>
+              <ng-container matColumnDef="time"><th mat-header-cell *matHeaderCellDef>{{ 'Время' | t }}</th>
                 <td mat-cell *matCellDef="let r">{{ r.createdAt | date: 'dd.MM.yyyy HH:mm' }}</td></ng-container>
-              <ng-container matColumnDef="doc"><th mat-header-cell *matHeaderCellDef>Заказ / счёт</th>
+              <ng-container matColumnDef="doc"><th mat-header-cell *matHeaderCellDef>{{ 'Заказ / счёт' | t }}</th>
                 <td mat-cell *matCellDef="let r" class="mono">{{ r.orderNumber }}<div class="small">{{ r.invoiceNumber }}</div></td></ng-container>
-              <ng-container matColumnDef="method"><th mat-header-cell *matHeaderCellDef>Оплата</th>
+              <ng-container matColumnDef="method"><th mat-header-cell *matHeaderCellDef>{{ 'Оплата' | t }}</th>
                 <td mat-cell *matCellDef="let r">{{ r.paymentMethod | label: PAYMENT_METHOD }}</td></ng-container>
-              <ng-container matColumnDef="amount"><th mat-header-cell *matHeaderCellDef class="num">Сумма</th>
+              <ng-container matColumnDef="amount"><th mat-header-cell *matHeaderCellDef class="num">{{ 'Сумма' | t }}</th>
                 <td mat-cell *matCellDef="let r" class="num">{{ r.amount | money }}</td></ng-container>
-              <ng-container matColumnDef="fiscal"><th mat-header-cell *matHeaderCellDef>Фискальный признак</th>
+              <ng-container matColumnDef="fiscal"><th mat-header-cell *matHeaderCellDef>{{ 'Фискальный признак' | t }}</th>
                 <td mat-cell *matCellDef="let r"><span class="mono">{{ r.fiscalNumber }}</span>
                   <span class="chip" [class]="'chip ' + (r.status | statusClass)">{{ r.status }}</span></td></ng-container>
               <tr mat-header-row *matHeaderRowDef="receiptCols"></tr>
               <tr mat-row *matRowDef="let row; columns: receiptCols"></tr>
             </table>
-            @if (!receipts().length) { <div class="empty">Чеков пока нет. Они формируются при оплате наличными, картой или Kaspi QR.</div> }
+            @if (!receipts().length) { <div class="empty">{{ 'Чеков пока нет. Они формируются при оплате наличными, картой или Kaspi QR.' | t }}</div> }
           </div>
         </mat-tab>
       </mat-tab-group>

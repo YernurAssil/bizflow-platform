@@ -1,5 +1,6 @@
-import { Pipe, PipeTransform } from '@angular/core';
+import { Pipe, PipeTransform, inject } from '@angular/core';
 import { statusClass } from '../core/labels';
+import { PreferencesService, TranslatePipe } from '../core/preferences';
 
 /** Денежный формат: 1 250 000,00 ₸ */
 @Pipe({ name: 'money', standalone: true })
@@ -24,11 +25,13 @@ export class NumPipe implements PipeTransform {
   }
 }
 
-/** Перевод кода в название по справочнику: {{ status | label: ORDER_STATUS }} */
-@Pipe({ name: 'label', standalone: true })
+/** Перевод кода в название по справочнику с учётом языка интерфейса: {{ status | label: ORDER_STATUS }} */
+@Pipe({ name: 'label', standalone: true, pure: false })
 export class LabelPipe implements PipeTransform {
+  private readonly prefs = inject(PreferencesService);
+
   transform(code: string | null | undefined, dict: Record<string, string>): string {
-    return code ? (dict[code] ?? code) : '—';
+    return code ? this.prefs.t(dict[code] ?? code) : '—';
   }
 }
 
@@ -40,4 +43,4 @@ export class StatusClassPipe implements PipeTransform {
   }
 }
 
-export const SHARED_PIPES = [MoneyPipe, NumPipe, LabelPipe, StatusClassPipe] as const;
+export const SHARED_PIPES = [MoneyPipe, NumPipe, LabelPipe, StatusClassPipe, TranslatePipe] as const;

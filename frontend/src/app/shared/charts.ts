@@ -1,5 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
+import { TranslatePipe } from '../core/preferences';
 
 export interface ChartPoint { label: string; value: number; }
 
@@ -41,7 +42,7 @@ function niceMax(v: number): number {
         }
       }
     </svg>`,
-  styles: [`.chart{width:100%;height:auto;display:block}.grid{stroke:#e6eaf0}.axis{font-size:10px;fill:#6b7486}`]
+  styles: [`.chart{width:100%;height:auto;display:block}.grid{stroke:var(--bf-grid)}.axis{font-size:10px;fill:var(--bf-muted)}`]
 })
 export class BarChartComponent {
   readonly data = input<ChartPoint[]>([]);
@@ -78,7 +79,7 @@ export class BarChartComponent {
         }
       }
     </svg>`,
-  styles: [`.chart{width:100%;height:auto;display:block}.grid{stroke:#e6eaf0}.zero{stroke:#9aa3b2;stroke-dasharray:4 3}.axis{font-size:10px;fill:#6b7486}`]
+  styles: [`.chart{width:100%;height:auto;display:block}.grid{stroke:var(--bf-grid)}.zero{stroke:var(--bf-axis);stroke-dasharray:4 3}.axis{font-size:10px;fill:var(--bf-muted)}`]
 })
 export class LineChartComponent {
   readonly data = input<ChartPoint[]>([]);
@@ -107,7 +108,7 @@ export class LineChartComponent {
 @Component({
   selector: 'app-hbar-list',
   standalone: true,
-  imports: [DecimalPipe],
+  imports: [TranslatePipe, DecimalPipe],
   template: `
     @for (p of data(); track p.label) {
       <div class="row-h">
@@ -115,10 +116,10 @@ export class LineChartComponent {
         <div class="bar-wrap"><div class="bar" [style.width.%]="pct(p.value)" [style.background]="color()"></div></div>
         <div class="val">{{ p.value | number: '1.0-0' }}{{ suffix() }}</div>
       </div>
-    } @empty { <div class="muted small">Нет данных</div> }`,
+    } @empty { <div class="muted small">{{ 'Нет данных' | t }}</div> }`,
   styles: [`.row-h{display:grid;grid-template-columns:minmax(120px,40%) 1fr auto;gap:8px;align-items:center;margin:6px 0;font-size:13px}
-    .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar-wrap{background:#eef1f6;border-radius:4px;height:10px}
-    .bar{height:10px;border-radius:4px}.val{font-variant-numeric:tabular-nums;color:#3b4558;min-width:80px;text-align:right}`]
+    .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar-wrap{background:var(--bf-subtle);border-radius:4px;height:10px}
+    .bar{height:10px;border-radius:4px}.val{font-variant-numeric:tabular-nums;color:var(--bf-text-2);min-width:80px;text-align:right}`]
 })
 export class HBarListComponent {
   readonly data = input<ChartPoint[]>([]);

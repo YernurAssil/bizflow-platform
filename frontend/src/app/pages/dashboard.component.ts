@@ -10,6 +10,7 @@ import { Dashboard, KpiValue } from '../core/models';
 import { DEAL_STAGE, ORDER_STATUS } from '../core/labels';
 import { BarChartComponent, HBarListComponent, LineChartComponent } from '../shared/charts';
 import { SHARED_PIPES } from '../shared/pipes';
+import { PreferencesService } from '../core/preferences';
 
 @Component({
   selector: 'app-dashboard',
@@ -19,11 +20,11 @@ import { SHARED_PIPES } from '../shared/pipes';
   template: `
     <div class="page">
       <div class="page-header">
-        <h1>Добрый день, {{ firstName() }}</h1>
+        <h1>{{ 'Добрый день' | t }}, {{ firstName() }}</h1>
         <mat-button-toggle-group [value]="days()" (change)="setDays($event.value)" aria-label="Период">
-          <mat-button-toggle [value]="7">7 дней</mat-button-toggle>
-          <mat-button-toggle [value]="30">30 дней</mat-button-toggle>
-          <mat-button-toggle [value]="90">90 дней</mat-button-toggle>
+          <mat-button-toggle [value]="7">{{ '7 дней' | t }}</mat-button-toggle>
+          <mat-button-toggle [value]="30">{{ '30 дней' | t }}</mat-button-toggle>
+          <mat-button-toggle [value]="90">{{ '90 дней' | t }}</mat-button-toggle>
         </mat-button-toggle-group>
         <button mat-icon-button (click)="load()" aria-label="Обновить"><mat-icon>refresh</mat-icon></button>
       </div>
@@ -33,7 +34,7 @@ import { SHARED_PIPES } from '../shared/pipes';
         @if (d.openTasks > 0) {
           <a class="tasks-banner" routerLink="/tasks">
             <mat-icon>assignment_late</mat-icon>
-            У вас {{ d.openTasks }} задач(и) на согласовании — перейти
+            {{ 'Задач на согласовании' | t }}: {{ d.openTasks }} — {{ 'перейти' | t }}
           </a>
         }
 
@@ -48,13 +49,13 @@ import { SHARED_PIPES } from '../shared/pipes';
                     <mat-icon inline>{{ k.changePct >= 0 ? 'trending_up' : 'trending_down' }}</mat-icon>
                     {{ k.changePct > 0 ? '+' : '' }}{{ k.changePct }}%
                   </span>
-                  <span class="muted">к пред. периоду</span>
+                  <span class="muted">{{ 'к пред. периоду' | t }}</span>
                 }
               </div>
               @if (k.definition.target !== null && k.definition.target !== undefined) {
                 <div class="target">
                   <div class="bar"><div [style.width.%]="min100(k.targetProgressPct)"></div></div>
-                  <span class="muted small">цель: {{ k.definition.target | num }} {{ k.definition.unit }}</span>
+                  <span class="muted small">{{ 'цель' | t }}: {{ k.definition.target | num }} {{ k.definition.unit }}</span>
                 </div>
               }
               <div class="muted small period">{{ k.periodLabel }}</div>
@@ -64,41 +65,41 @@ import { SHARED_PIPES } from '../shared/pipes';
 
         <div class="grid grid-2 charts">
           <div class="card">
-            <h2>Выручка по дням, ₸</h2>
+            <h2>{{ 'Выручка по дням, ₸' | t }}</h2>
             <app-line-chart [data]="salesPoints()" />
           </div>
           <div class="card">
-            <h2>Количество заказов по дням</h2>
+            <h2>{{ 'Количество заказов по дням' | t }}</h2>
             <app-bar-chart [data]="orderPoints()" color="#2e8b57" />
           </div>
           <div class="card">
-            <h2>Топ-5 товаров по выручке</h2>
+            <h2>{{ 'Топ-5 товаров по выручке' | t }}</h2>
             <app-hbar-list [data]="topPoints()" suffix=" ₸" />
           </div>
           <div class="card">
-            <h2>Воронка продаж</h2>
+            <h2>{{ 'Воронка продаж' | t }}</h2>
             <app-hbar-list [data]="funnelPoints()" color="#7b5cc4" suffix=" ₸" />
           </div>
           <div class="card">
-            <h2>Заказы по статусам</h2>
+            <h2>{{ 'Заказы по статусам' | t }}</h2>
             <app-hbar-list [data]="statusPoints()" color="#c77c00" />
           </div>
           <div class="card">
-            <h2>Товары ниже минимального остатка</h2>
+            <h2>{{ 'Товары ниже минимального остатка' | t }}</h2>
             @for (s of d.lowStock; track s.sku) {
               <div class="low">
                 <span class="mono small">{{ s.sku }}</span>
                 <span class="lname">{{ s.name }}</span>
                 <span class="chip bad">{{ s.available | num }} / {{ s.min_stock | num }} {{ s.unit }}</span>
               </div>
-            } @empty { <div class="muted">Все остатки в норме</div> }
+            } @empty { <div class="muted">{{ 'Все остатки в норме' | t }}</div> }
           </div>
         </div>
       }
     </div>`,
   styles: [`
     .kpis { margin-bottom: 16px; }
-    .kpi { border-left: 4px solid #c9d1de; }
+    .kpi { border-left: 4px solid var(--bf-border-strong); }
     .kpi.good { border-left-color: var(--bf-good); }
     .kpi.warn { border-left-color: var(--bf-warn); }
     .kpi.bad { border-left-color: var(--bf-bad); }
@@ -107,18 +108,19 @@ import { SHARED_PIPES } from '../shared/pipes';
     .kpi-meta { display: flex; gap: 6px; align-items: center; font-size: 12px; min-height: 18px; }
     .up { color: var(--bf-good); } .down { color: var(--bf-bad); }
     .target { margin-top: 8px; }
-    .target .bar { height: 6px; background: #eef1f6; border-radius: 3px; margin-bottom: 4px; }
+    .target .bar { height: 6px; background: var(--bf-subtle); border-radius: 3px; margin-bottom: 4px; }
     .target .bar div { height: 6px; background: var(--bf-primary); border-radius: 3px; }
     .period { margin-top: 4px; }
-    .low { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid #f0f2f6; }
+    .low { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--bf-divider); }
     .lname { flex: 1; }
-    .tasks-banner { display: flex; gap: 8px; align-items: center; background: #fff6e5; color: #8a5a00; padding: 10px 14px;
+    .tasks-banner { display: flex; gap: 8px; align-items: center; background: var(--bf-warn-soft); color: var(--bf-warn-text); padding: 10px 14px;
       border-radius: 8px; margin-bottom: 16px; text-decoration: none; }
   `]
 })
 export class DashboardComponent implements OnInit {
   private readonly api = inject(ApiService);
   private readonly auth = inject(AuthService);
+  private readonly prefs = inject(PreferencesService);
   readonly data = signal<Dashboard | null>(null);
   readonly loading = signal(false);
   readonly days = signal(30);
@@ -133,10 +135,10 @@ export class DashboardComponent implements OnInit {
   readonly funnelPoints = computed(() => ['NEW', 'QUALIFIED', 'PROPOSAL', 'NEGOTIATION', 'WON', 'LOST']
     .map(stage => {
       const f = (this.data()?.funnel ?? []).find(x => x.stage === stage);
-      return { label: `${DEAL_STAGE[stage]} (${f?.count ?? 0})`, value: Number(f?.amount ?? 0) };
+      return { label: `${this.prefs.t(DEAL_STAGE[stage])} (${f?.count ?? 0})`, value: Number(f?.amount ?? 0) };
     }));
   readonly statusPoints = computed(() => (this.data()?.ordersByStatus ?? [])
-    .map(s => ({ label: ORDER_STATUS[s.status] ?? s.status, value: Number(s.count) })));
+    .map(s => ({ label: this.prefs.t(ORDER_STATUS[s.status] ?? s.status), value: Number(s.count) })));
 
   ngOnInit(): void {
     this.load();

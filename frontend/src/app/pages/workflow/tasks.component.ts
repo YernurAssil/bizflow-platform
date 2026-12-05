@@ -19,11 +19,11 @@ import { SHARED_PIPES } from '../../shared/pipes';
   template: `
     <div class="page">
       <div class="page-header">
-        <h1>Мои задачи</h1>
+        <h1>{{ 'Мои задачи' | t }}</h1>
         <mat-button-toggle-group [value]="status()" (change)="setStatus($event.value)">
-          <mat-button-toggle value="OPEN">Открытые</mat-button-toggle>
-          <mat-button-toggle value="APPROVED">Согласованные</mat-button-toggle>
-          <mat-button-toggle value="REJECTED">Отклонённые</mat-button-toggle>
+          <mat-button-toggle value="OPEN">{{ 'Открытые' | t }}</mat-button-toggle>
+          <mat-button-toggle value="APPROVED">{{ 'Согласованные' | t }}</mat-button-toggle>
+          <mat-button-toggle value="REJECTED">{{ 'Отклонённые' | t }}</mat-button-toggle>
         </mat-button-toggle-group>
       </div>
       @for (t of tasks(); track t.id) {
@@ -36,22 +36,22 @@ import { SHARED_PIPES } from '../../shared/pipes';
               <div class="muted small">
                 Для роли «{{ t.assigneeRole | label: ROLE }}» · создана {{ t.createdAt | date: 'dd.MM.yyyy HH:mm' }}
                 @if (t.dueAt) { · срок {{ t.dueAt | date: 'dd.MM.yyyy HH:mm' }} }
-                @if (t.overdue) { <span class="chip bad">просрочена</span> }
+                @if (t.overdue) { <span class="chip bad">{{ 'просрочена' | t }}</span> }
                 · <a [routerLink]="['/process-instances', t.instanceId]">процесс #{{ t.instanceId }}</a>
               </div>
               @if (t.decidedBy) { <div class="small">{{ t.status | label: TASK_STATUS }}: {{ t.decidedBy }} {{ t.decidedAt | date: 'dd.MM HH:mm' }} {{ t.decisionComment }}</div> }
             </div>
             @if (t.status === 'OPEN') {
               @if (t.type === 'APPROVAL') {
-                <button mat-flat-button color="primary" (click)="decide(t, 'APPROVED')"><mat-icon>check</mat-icon> Согласовать</button>
-                <button mat-stroked-button color="warn" (click)="decide(t, 'REJECTED')"><mat-icon>close</mat-icon> Отклонить</button>
+                <button mat-flat-button color="primary" (click)="decide(t, 'APPROVED')"><mat-icon>check</mat-icon> {{ 'Согласовать' | t }}</button>
+                <button mat-stroked-button color="warn" (click)="decide(t, 'REJECTED')"><mat-icon>close</mat-icon> {{ 'Отклонить' | t }}</button>
               } @else {
-                <button mat-flat-button color="primary" (click)="decide(t, 'DONE')"><mat-icon>done</mat-icon> Выполнено</button>
+                <button mat-flat-button color="primary" (click)="decide(t, 'DONE')"><mat-icon>done</mat-icon> {{ 'Выполнено' | t }}</button>
               }
             }
           </div>
         </div>
-      } @empty { <div class="card empty"><mat-icon>task_alt</mat-icon><div>Задач нет</div></div> }
+      } @empty { <div class="card empty"><mat-icon>task_alt</mat-icon><div>{{ 'Задач нет' | t }}</div></div> }
     </div>`,
   styles: [`
     .task { margin-bottom: 10px; } .task.overdue { border-left: 4px solid var(--bf-bad); }

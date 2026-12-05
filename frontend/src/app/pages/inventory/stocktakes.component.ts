@@ -19,15 +19,15 @@ import { SHARED_PIPES } from '../../shared/pipes';
   template: `
     <div class="page">
       <div class="page-header">
-        <h1>Инвентаризация</h1>
+        <h1>{{ 'Инвентаризация' | t }}</h1>
         @if (auth.has('INVENTORY_WRITE')) {
           <mat-form-field class="wh">
-            <mat-label>Склад</mat-label>
+            <mat-label>{{ 'Склад' | t }}</mat-label>
             <mat-select [(ngModel)]="warehouseId">
               @for (w of warehouses(); track w.id) { <mat-option [value]="w.id">{{ w.name }}</mat-option> }
             </mat-select>
           </mat-form-field>
-          <button mat-flat-button color="primary" [disabled]="!warehouseId" (click)="create()"><mat-icon>add</mat-icon> Начать инвентаризацию</button>
+          <button mat-flat-button color="primary" [disabled]="!warehouseId" (click)="create()"><mat-icon>add</mat-icon> {{ 'Начать инвентаризацию' | t }}</button>
         }
       </div>
       <div class="layout">
@@ -40,7 +40,7 @@ import { SHARED_PIPES } from '../../shared/pipes';
                 <span class="chip" [class]="'chip ' + (s.status === 'COMPLETED' ? 'good' : s.status === 'DRAFT' ? 'warn' : 'bad')">
                   {{ s.status === 'DRAFT' ? 'Черновик' : s.status === 'COMPLETED' ? 'Проведена' : 'Отменена' }}</span></div>
             </div>
-          } @empty { <div class="empty">Документов нет</div> }
+          } @empty { <div class="empty">{{ 'Документов нет' | t }}</div> }
         </div>
         <div class="card">
           @if (current(); as st) {
@@ -48,14 +48,14 @@ import { SHARED_PIPES } from '../../shared/pipes';
               <h2>{{ st.number }} — {{ st.warehouseName }}</h2>
               <span class="spacer"></span>
               @if (st.status === 'DRAFT' && auth.has('INVENTORY_WRITE')) {
-                <button mat-stroked-button (click)="saveCounts()"><mat-icon>save</mat-icon> Сохранить факт</button>
-                <button mat-flat-button color="primary" (click)="complete()"><mat-icon>task_alt</mat-icon> Провести</button>
-                <button mat-button color="warn" (click)="cancel()">Отменить</button>
+                <button mat-stroked-button (click)="saveCounts()"><mat-icon>save</mat-icon> {{ 'Сохранить факт' | t }}</button>
+                <button mat-flat-button color="primary" (click)="complete()"><mat-icon>task_alt</mat-icon> {{ 'Провести' | t }}</button>
+                <button mat-button color="warn" (click)="cancel()">{{ 'Отменить' | t }}</button>
               }
             </div>
-            <p class="muted small">Пустое поле «Факт» означает совпадение с учётом. При проведении расхождения оформляются корректировками (излишек/недостача).</p>
+            <p class="muted small">{{ 'Пустое поле «Факт» означает совпадение с учётом. При проведении расхождения оформляются корректировками (излишек/недостача).' | t }}</p>
             <table class="lines">
-              <thead><tr><th>Артикул</th><th>Товар</th><th class="num">Учёт</th><th>Факт</th><th class="num">Расхождение</th></tr></thead>
+              <thead><tr><th>{{ 'Артикул' | t }}</th><th>{{ 'Товар' | t }}</th><th class="num">{{ 'Учёт' | t }}</th><th>{{ 'Факт' | t }}</th><th class="num">{{ 'Расхождение' | t }}</th></tr></thead>
               <tbody>
                 @for (l of st.lines; track l.id) {
                   <tr>
@@ -75,18 +75,18 @@ import { SHARED_PIPES } from '../../shared/pipes';
                 }
               </tbody>
             </table>
-          } @else { <div class="empty">Выберите документ или начните новую инвентаризацию</div> }
+          } @else { <div class="empty">{{ 'Выберите документ или начните новую инвентаризацию' | t }}</div> }
         </div>
       </div>
     </div>`,
   styles: [`
     .wh { width: 220px; }
     .layout { display: grid; grid-template-columns: 280px 1fr; gap: 16px; }
-    .item { padding: 10px; border-radius: 8px; cursor: pointer; border-bottom: 1px solid #f0f2f6; }
+    .item { padding: 10px; border-radius: 8px; cursor: pointer; border-bottom: 1px solid var(--bf-divider); }
     .item.sel { background: var(--bf-primary-soft); }
     table.lines { width: 100%; border-collapse: collapse; }
     table.lines th { text-align: left; font-weight: 500; color: var(--bf-muted); font-size: 13px; padding: 6px; border-bottom: 1px solid var(--bf-border); }
-    table.lines td { padding: 4px 6px; border-bottom: 1px solid #f0f2f6; }
+    table.lines td { padding: 4px 6px; border-bottom: 1px solid var(--bf-divider); }
     .cell { width: 100px; padding: 6px; border: 1px solid var(--bf-border); border-radius: 6px; font: inherit; }
     h2 { margin: 0; }
     @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }

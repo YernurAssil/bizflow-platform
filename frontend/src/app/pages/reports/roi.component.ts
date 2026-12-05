@@ -19,9 +19,9 @@ interface Field { key: keyof RoiInput; label: string; hint?: string; }
   template: `
     <div class="page">
       <div class="page-header">
-        <h1>Калькулятор эффективности внедрения (ROI)</h1>
-        <button mat-stroked-button (click)="loadBaseline()"><mat-icon>cloud_download</mat-icon> Данные из системы</button>
-        <button mat-flat-button color="primary" (click)="calc()"><mat-icon>calculate</mat-icon> Рассчитать</button>
+        <h1>{{ 'Калькулятор эффективности внедрения (ROI)' | t }}</h1>
+        <button mat-stroked-button (click)="loadBaseline()"><mat-icon>cloud_download</mat-icon> {{ 'Данные из системы' | t }}</button>
+        <button mat-flat-button color="primary" (click)="calc()"><mat-icon>calculate</mat-icon> {{ 'Рассчитать' | t }}</button>
       </div>
       <div class="grid grid-2">
         <div class="card">
@@ -42,28 +42,28 @@ interface Field { key: keyof RoiInput; label: string; hint?: string; }
           @if (result(); as r) {
             <div class="grid grid-2 big">
               <div class="card"><div class="muted">ROI за {{ input.horizonMonths }} мес.</div><div class="v" [class.neg]="(r.roiPct ?? 0) < 0">{{ r.roiPct ?? '—' }}%</div></div>
-              <div class="card"><div class="muted">Срок окупаемости</div><div class="v">{{ r.paybackMonths !== null ? r.paybackMonths + ' мес.' : 'не окупается' }}</div></div>
+              <div class="card"><div class="muted">{{ 'Срок окупаемости' | t }}</div><div class="v">{{ r.paybackMonths !== null ? r.paybackMonths + ' мес.' : 'не окупается' }}</div></div>
               <div class="card"><div class="muted">NPV (ставка {{ input.discountRateAnnual }}%)</div><div class="v" [class.neg]="r.npv < 0">{{ r.npv | money }}</div></div>
-              <div class="card"><div class="muted">Чистый эффект</div><div class="v" [class.neg]="r.netGain < 0">{{ r.netGain | money }}</div></div>
+              <div class="card"><div class="muted">{{ 'Чистый эффект' | t }}</div><div class="v" [class.neg]="r.netGain < 0">{{ r.netGain | money }}</div></div>
             </div>
             <div class="card res">
-              <h2>Ежемесячный эффект</h2>
-              <div class="line"><span>Экономия рабочего времени</span><b>{{ r.laborSavings | money }}</b></div>
-              <div class="line"><span>Снижение потерь от учётных ошибок</span><b>{{ r.errorSavings | money }}</b></div>
-              <div class="line"><span>Снижение затрат на хранение запасов</span><b>{{ r.inventorySavings | money }}</b></div>
-              <div class="line total"><span>Итого эффект в месяц</span><b>{{ r.monthlyBenefit | money }}</b></div>
-              <div class="line"><span>Чистый эффект в месяц (за вычетом поддержки)</span><b>{{ r.monthlyNetBenefit | money }}</b></div>
-              <div class="line"><span>Совокупные затраты / эффект за период</span><b>{{ r.totalCost | money }} / {{ r.totalBenefit | money }}</b></div>
+              <h2>{{ 'Ежемесячный эффект' | t }}</h2>
+              <div class="line"><span>{{ 'Экономия рабочего времени' | t }}</span><b>{{ r.laborSavings | money }}</b></div>
+              <div class="line"><span>{{ 'Снижение потерь от учётных ошибок' | t }}</span><b>{{ r.errorSavings | money }}</b></div>
+              <div class="line"><span>{{ 'Снижение затрат на хранение запасов' | t }}</span><b>{{ r.inventorySavings | money }}</b></div>
+              <div class="line total"><span>{{ 'Итого эффект в месяц' | t }}</span><b>{{ r.monthlyBenefit | money }}</b></div>
+              <div class="line"><span>{{ 'Чистый эффект в месяц (за вычетом поддержки)' | t }}</span><b>{{ r.monthlyNetBenefit | money }}</b></div>
+              <div class="line"><span>{{ 'Совокупные затраты / эффект за период' | t }}</span><b>{{ r.totalCost | money }} / {{ r.totalBenefit | money }}</b></div>
             </div>
             <div class="card res">
-              <h2>Накопленный денежный поток, ₸</h2>
+              <h2>{{ 'Накопленный денежный поток, ₸' | t }}</h2>
               <app-line-chart [data]="flow()" color="#2e7d32" />
             </div>
           } @else {
-            <div class="card empty">Заполните параметры и нажмите «Рассчитать»</div>
+            <div class="card empty">{{ 'Заполните параметры и нажмите «Рассчитать»' | t }}</div>
           }
           <div class="card res formula small muted">
-            <b>Модель:</b> Эффект = N·ΔT·Cч + R·L·k + Z·r·h/12; ROI = (ΣЭффект − ΣЗатраты)/ΣЗатраты·100%;
+            <b>{{ 'Модель:' | t }}</b> Эффект = N·ΔT·Cч + R·L·k + Z·r·h/12; ROI = (ΣЭффект − ΣЗатраты)/ΣЗатраты·100%;
             окупаемость = I/(Э − S); NPV = −I + Σ(Э − S)/(1 + i/12)^t.
           </div>
         </div>
@@ -73,7 +73,7 @@ interface Field { key: keyof RoiInput; label: string; hint?: string; }
     h2 { margin-top: 8px; }
     .big .v { font-size: 24px; font-weight: 500; margin-top: 4px; color: var(--bf-good); } .big .v.neg { color: var(--bf-bad); }
     .res { margin-top: 16px; }
-    .line { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f0f2f6; }
+    .line { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--bf-divider); }
     .line.total { font-size: 16px; }
     .formula { line-height: 1.5; }
   `]

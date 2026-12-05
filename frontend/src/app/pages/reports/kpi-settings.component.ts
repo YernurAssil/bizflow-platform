@@ -8,6 +8,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { ApiService } from '../../core/api.service';
 import { KpiDefinition } from '../../core/models';
+import { TranslatePipe } from '../../core/preferences';
 
 interface Metric { code: string; name: string; snapshot: boolean; }
 
@@ -18,35 +19,35 @@ interface Metric { code: string; name: string; snapshot: boolean; }
 @Component({
   selector: 'app-kpi-settings',
   standalone: true,
-  imports: [FormsModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatSlideToggleModule],
+  imports: [TranslatePipe, FormsModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatSlideToggleModule],
   template: `
     <div class="page">
       <div class="page-header">
-        <h1>Настройка KPI</h1>
-        <button mat-flat-button color="primary" (click)="add()"><mat-icon>add</mat-icon> Показатель</button>
+        <h1>{{ 'Настройка KPI' | t }}</h1>
+        <button mat-flat-button color="primary" (click)="add()"><mat-icon>add</mat-icon> {{ 'Показатель' | t }}</button>
       </div>
       @for (k of items(); track $index) {
         <div class="card kpi">
-          <mat-form-field class="name"><mat-label>Название</mat-label><input matInput [(ngModel)]="k.name" /></mat-form-field>
-          <mat-form-field class="code"><mat-label>Код</mat-label><input matInput [(ngModel)]="k.code" /></mat-form-field>
+          <mat-form-field class="name"><mat-label>{{ 'Название' | t }}</mat-label><input matInput [(ngModel)]="k.name" /></mat-form-field>
+          <mat-form-field class="code"><mat-label>{{ 'Код' | t }}</mat-label><input matInput [(ngModel)]="k.code" /></mat-form-field>
           <mat-form-field class="metric">
-            <mat-label>Метрика</mat-label>
+            <mat-label>{{ 'Метрика' | t }}</mat-label>
             <mat-select [(ngModel)]="k.metric">
               @for (m of metrics(); track m.code) { <mat-option [value]="m.code">{{ m.name }}</mat-option> }
             </mat-select>
           </mat-form-field>
           <mat-form-field class="period">
-            <mat-label>Период</mat-label>
+            <mat-label>{{ 'Период' | t }}</mat-label>
             <mat-select [(ngModel)]="k.period">
-              <mat-option value="DAY">День</mat-option><mat-option value="WEEK">Неделя</mat-option>
-              <mat-option value="MONTH">Месяц</mat-option><mat-option value="QUARTER">Квартал</mat-option><mat-option value="YEAR">Год</mat-option>
+              <mat-option value="DAY">{{ 'День' | t }}</mat-option><mat-option value="WEEK">{{ 'Неделя' | t }}</mat-option>
+              <mat-option value="MONTH">{{ 'Месяц' | t }}</mat-option><mat-option value="QUARTER">{{ 'Квартал' | t }}</mat-option><mat-option value="YEAR">{{ 'Год' | t }}</mat-option>
             </mat-select>
           </mat-form-field>
-          <mat-form-field class="target"><mat-label>Цель</mat-label><input matInput type="number" [(ngModel)]="k.target" /></mat-form-field>
-          <mat-form-field class="unit"><mat-label>Ед.</mat-label><input matInput [(ngModel)]="k.unit" /></mat-form-field>
-          <mat-form-field class="order"><mat-label>Порядок</mat-label><input matInput type="number" [(ngModel)]="k.sortOrder" /></mat-form-field>
-          <mat-slide-toggle [(ngModel)]="k.higherIsBetter">Больше — лучше</mat-slide-toggle>
-          <mat-slide-toggle [(ngModel)]="k.active">На дашборде</mat-slide-toggle>
+          <mat-form-field class="target"><mat-label>{{ 'Цель' | t }}</mat-label><input matInput type="number" [(ngModel)]="k.target" /></mat-form-field>
+          <mat-form-field class="unit"><mat-label>{{ 'Ед.' | t }}</mat-label><input matInput [(ngModel)]="k.unit" /></mat-form-field>
+          <mat-form-field class="order"><mat-label>{{ 'Порядок' | t }}</mat-label><input matInput type="number" [(ngModel)]="k.sortOrder" /></mat-form-field>
+          <mat-slide-toggle [(ngModel)]="k.higherIsBetter">{{ 'Больше — лучше' | t }}</mat-slide-toggle>
+          <mat-slide-toggle [(ngModel)]="k.active">{{ 'На дашборде' | t }}</mat-slide-toggle>
           <span class="spacer"></span>
           <button mat-icon-button (click)="save(k)" aria-label="Сохранить"><mat-icon>save</mat-icon></button>
           @if (k.id) { <button mat-icon-button color="warn" (click)="remove(k)" aria-label="Удалить"><mat-icon>delete</mat-icon></button> }

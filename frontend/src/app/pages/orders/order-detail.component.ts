@@ -32,51 +32,50 @@ interface ActionDef { status: string; label: string; icon: string; color?: 'prim
 
         <div class="actions">
           @if (o.status === 'DRAFT' && auth.has('ORDER_WRITE')) {
-            <button mat-stroked-button [routerLink]="['/orders', o.id, 'edit']"><mat-icon>edit</mat-icon> Изменить</button>
+            <button mat-stroked-button [routerLink]="['/orders', o.id, 'edit']"><mat-icon>edit</mat-icon> {{ 'Изменить' | t }}</button>
           }
           @for (a of actions(); track a.status) {
             <button mat-flat-button [color]="a.color ?? 'primary'" (click)="change(a)"><mat-icon>{{ a.icon }}</mat-icon> {{ a.label }}</button>
           }
           @if ((o.status === 'CONFIRMED' || o.status === 'SHIPPED') && !invoice() && (auth.has('ORDER_WRITE') || auth.has('PAYMENT_WRITE'))) {
-            <button mat-stroked-button (click)="issueInvoice()"><mat-icon>request_page</mat-icon> Выставить счёт</button>
+            <button mat-stroked-button (click)="issueInvoice()"><mat-icon>request_page</mat-icon> {{ 'Выставить счёт' | t }}</button>
           }
           <span class="spacer"></span>
           @if (invoice()) {
-            <button mat-stroked-button (click)="api.download('/reports/invoice/' + invoice()!.id)"><mat-icon>print</mat-icon> Счёт на оплату</button>
+            <button mat-stroked-button (click)="api.download('/reports/invoice/' + invoice()!.id)"><mat-icon>print</mat-icon> {{ 'Счёт на оплату' | t }}</button>
           }
           @if (o.status === 'CONFIRMED' || o.status === 'SHIPPED' || o.status === 'COMPLETED') {
-            <button mat-stroked-button (click)="api.download('/reports/waybill/' + o.id)"><mat-icon>local_shipping</mat-icon> Накладная З-2</button>
+            <button mat-stroked-button (click)="api.download('/reports/waybill/' + o.id)"><mat-icon>local_shipping</mat-icon> {{ 'Накладная З-2' | t }}</button>
           }
         </div>
 
         @if (o.status === 'PENDING_APPROVAL') {
-          <div class="warn-box">Заказ ожидает согласования ответственным менеджером (бизнес-процесс «Согласование крупных заказов»).
-            Решение принимается в разделе «Мои задачи».</div>
+          <div class="warn-box">{{ 'Заказ ожидает согласования ответственным менеджером (бизнес-процесс «Согласование крупных заказов»). Решение принимается в разделе «Мои задачи».' | t }}</div>
         }
         @if (o.cancelReason) { <div class="error-box">Причина отмены: {{ o.cancelReason }}</div> }
 
         <div class="grid grid-2">
           <div class="card">
-            <h2>Сведения</h2>
+            <h2>{{ 'Сведения' | t }}</h2>
             <dl>
-              <dt>Клиент</dt><dd><a [routerLink]="['/clients', o.clientId]">{{ o.clientName }}</a></dd>
-              <dt>Канал</dt><dd>{{ o.channel | label: CHANNEL }} @if (o.externalRef) { <span class="mono small">({{ o.externalRef }})</span> }</dd>
-              <dt>Создан</dt><dd>{{ o.createdAt | date: 'dd.MM.yyyy HH:mm' }}, {{ o.createdBy }}</dd>
-              @if (o.approvedBy) { <dt>Согласовал</dt><dd>{{ o.approvedBy }}</dd> }
-              @if (o.shippedAt) { <dt>Отгружен</dt><dd>{{ o.shippedAt | date: 'dd.MM.yyyy HH:mm' }}</dd> }
-              @if (o.comment) { <dt>Комментарий</dt><dd>{{ o.comment }}</dd> }
+              <dt>{{ 'Клиент' | t }}</dt><dd><a [routerLink]="['/clients', o.clientId]">{{ o.clientName }}</a></dd>
+              <dt>{{ 'Канал' | t }}</dt><dd>{{ o.channel | label: CHANNEL }} @if (o.externalRef) { <span class="mono small">({{ o.externalRef }})</span> }</dd>
+              <dt>{{ 'Создан' | t }}</dt><dd>{{ o.createdAt | date: 'dd.MM.yyyy HH:mm' }}, {{ o.createdBy }}</dd>
+              @if (o.approvedBy) { <dt>{{ 'Согласовал' | t }}</dt><dd>{{ o.approvedBy }}</dd> }
+              @if (o.shippedAt) { <dt>{{ 'Отгружен' | t }}</dt><dd>{{ o.shippedAt | date: 'dd.MM.yyyy HH:mm' }}</dd> }
+              @if (o.comment) { <dt>{{ 'Комментарий' | t }}</dt><dd>{{ o.comment }}</dd> }
             </dl>
           </div>
           <div class="card">
-            <h2>Счёт и оплаты</h2>
+            <h2>{{ 'Счёт и оплаты' | t }}</h2>
             @if (invoice(); as inv) {
               <div class="row">
                 <span class="mono">{{ inv.number }}</span>
                 <span class="chip" [class]="'chip ' + (inv.status | statusClass)">{{ inv.status | label: INVOICE_STATUS }}</span>
-                @if (inv.overdue) { <span class="chip bad">просрочен</span> }
+                @if (inv.overdue) { <span class="chip bad">{{ 'просрочен' | t }}</span> }
                 <span class="spacer"></span>
                 @if (inv.outstanding > 0 && auth.has('PAYMENT_WRITE')) {
-                  <button mat-flat-button color="primary" (click)="pay(inv)"><mat-icon>payments</mat-icon> Оплата</button>
+                  <button mat-flat-button color="primary" (click)="pay(inv)"><mat-icon>payments</mat-icon> {{ 'Оплата' | t }}</button>
                 }
               </div>
               <p>Сумма {{ inv.amount | money }}, оплачено {{ inv.paidAmount | money }}, к оплате <b>{{ inv.outstanding | money }}</b>. Срок: {{ inv.dueDate | date: 'dd.MM.yyyy' }}</p>
@@ -84,14 +83,14 @@ interface ActionDef { status: string; label: string; icon: string; color?: 'prim
                 <div class="pay"><span>{{ p.paidAt | date: 'dd.MM.yyyy HH:mm' }}</span><span>{{ p.method | label: PAYMENT_METHOD }}</span>
                   <span class="num"><b>{{ p.amount | money }}</b></span><span class="muted small">{{ p.reference }}</span></div>
               }
-            } @else { <div class="muted">Счёт ещё не выставлен</div> }
+            } @else { <div class="muted">{{ 'Счёт ещё не выставлен' | t }}</div> }
           </div>
         </div>
 
         <div class="card items">
-          <h2>Позиции</h2>
+          <h2>{{ 'Позиции' | t }}</h2>
           <table class="lines">
-            <thead><tr><th>Артикул</th><th>Наименование</th><th class="num">Кол-во</th><th class="num">Цена</th><th class="num">Скидка</th><th class="num">НДС</th><th class="num">Сумма</th></tr></thead>
+            <thead><tr><th>{{ 'Артикул' | t }}</th><th>{{ 'Наименование' | t }}</th><th class="num">{{ 'Кол-во' | t }}</th><th class="num">{{ 'Цена' | t }}</th><th class="num">{{ 'Скидка' | t }}</th><th class="num">{{ 'НДС' | t }}</th><th class="num">{{ 'Сумма' | t }}</th></tr></thead>
             <tbody>
               @for (i of o.items; track i.id) {
                 <tr><td class="mono">{{ i.sku }}</td><td>{{ i.name }}</td><td class="num">{{ i.quantity | num }} {{ i.unit }}</td>
@@ -107,7 +106,7 @@ interface ActionDef { status: string; label: string; icon: string; color?: 'prim
         </div>
 
         <div class="card">
-          <h2>История статусов</h2>
+          <h2>{{ 'История статусов' | t }}</h2>
           @for (h of history(); track $index) {
             <div class="hist">
               <span class="muted small">{{ h.changedAt | date: 'dd.MM.yyyy HH:mm:ss' }}</span>
@@ -125,11 +124,11 @@ interface ActionDef { status: string; label: string; icon: string; color?: 'prim
     .items, .card + .card { margin-top: 16px; }
     table.lines { width: 100%; border-collapse: collapse; }
     table.lines th { text-align: left; font-weight: 500; color: var(--bf-muted); font-size: 13px; padding: 6px; border-bottom: 1px solid var(--bf-border); }
-    table.lines td { padding: 6px; border-bottom: 1px solid #f0f2f6; }
+    table.lines td { padding: 6px; border-bottom: 1px solid var(--bf-divider); }
     .totals { display: flex; flex-direction: column; align-items: flex-end; margin-top: 12px; gap: 4px; }
     .grand { font-size: 20px; font-weight: 500; }
     .pay { display: grid; grid-template-columns: 140px 160px 120px 1fr; gap: 8px; padding: 4px 0; }
-    .hist { display: flex; gap: 12px; padding: 6px 0; border-bottom: 1px solid #f0f2f6; flex-wrap: wrap; }
+    .hist { display: flex; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--bf-divider); flex-wrap: wrap; }
   `]
 })
 export class OrderDetailComponent implements OnInit {

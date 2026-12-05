@@ -21,11 +21,11 @@ import { SHARED_PIPES } from '../../shared/pipes';
   template: `
     <div class="page">
       <div class="page-header">
-        <h1>Мониторинг бизнес-процессов</h1>
+        <h1>{{ 'Мониторинг бизнес-процессов' | t }}</h1>
         <mat-form-field class="flt">
-          <mat-label>Статус</mat-label>
+          <mat-label>{{ 'Статус' | t }}</mat-label>
           <mat-select [(ngModel)]="status" (selectionChange)="page = 0; load()">
-            <mat-option [value]="null">Все</mat-option>
+            <mat-option [value]="null">{{ 'Все' | t }}</mat-option>
             @for (s of statuses; track s[0]) { <mat-option [value]="s[0]">{{ s[1] }}</mat-option> }
           </mat-select>
         </mat-form-field>
@@ -35,21 +35,21 @@ import { SHARED_PIPES } from '../../shared/pipes';
         <table mat-table [dataSource]="rows()" class="data">
           <ng-container matColumnDef="id"><th mat-header-cell *matHeaderCellDef>#</th>
             <td mat-cell *matCellDef="let i" class="mono">{{ i.id }}</td></ng-container>
-          <ng-container matColumnDef="process"><th mat-header-cell *matHeaderCellDef>Процесс</th>
+          <ng-container matColumnDef="process"><th mat-header-cell *matHeaderCellDef>{{ 'Процесс' | t }}</th>
             <td mat-cell *matCellDef="let i">{{ i.definitionName }} <span class="muted small">ред. {{ i.definitionRevision }}</span></td></ng-container>
-          <ng-container matColumnDef="key"><th mat-header-cell *matHeaderCellDef>Объект</th>
+          <ng-container matColumnDef="key"><th mat-header-cell *matHeaderCellDef>{{ 'Объект' | t }}</th>
             <td mat-cell *matCellDef="let i" class="mono">{{ i.businessKey }}</td></ng-container>
-          <ng-container matColumnDef="started"><th mat-header-cell *matHeaderCellDef>Запущен</th>
+          <ng-container matColumnDef="started"><th mat-header-cell *matHeaderCellDef>{{ 'Запущен' | t }}</th>
             <td mat-cell *matCellDef="let i">{{ i.startedAt | date: 'dd.MM.yyyy HH:mm:ss' }}</td></ng-container>
-          <ng-container matColumnDef="duration"><th mat-header-cell *matHeaderCellDef>Длительность</th>
+          <ng-container matColumnDef="duration"><th mat-header-cell *matHeaderCellDef>{{ 'Длительность' | t }}</th>
             <td mat-cell *matCellDef="let i">{{ duration(i) }}</td></ng-container>
-          <ng-container matColumnDef="status"><th mat-header-cell *matHeaderCellDef>Статус</th>
+          <ng-container matColumnDef="status"><th mat-header-cell *matHeaderCellDef>{{ 'Статус' | t }}</th>
             <td mat-cell *matCellDef="let i"><span class="chip" [class]="'chip ' + (i.status | statusClass)">{{ i.status | label: INSTANCE_STATUS }}</span>
               @if (i.error) { <div class="small err">{{ i.error }}</div> }</td></ng-container>
           <tr mat-header-row *matHeaderRowDef="cols"></tr>
           <tr mat-row *matRowDef="let row; columns: cols" (click)="router.navigate(['/process-instances', row.id])"></tr>
         </table>
-        @if (!rows().length) { <div class="empty">Экземпляров процессов пока нет</div> }
+        @if (!rows().length) { <div class="empty">{{ 'Экземпляров процессов пока нет' | t }}</div> }
         <mat-paginator [length]="total()" [pageSize]="30" (page)="onPage($event)" />
       </div>
     </div>`,

@@ -23,7 +23,7 @@ import { ProcessCanvasComponent } from './process-canvas.component';
           <h1>{{ d.instance.definitionName }} #{{ d.instance.id }}</h1>
           <span class="chip" [class]="'chip ' + (d.instance.status | statusClass)">{{ d.instance.status | label: INSTANCE_STATUS }}</span>
           @if ((d.instance.status === 'WAITING' || d.instance.status === 'RUNNING') && auth.has('WORKFLOW_ADMIN')) {
-            <button mat-stroked-button color="warn" (click)="cancel()">Прервать процесс</button>
+            <button mat-stroked-button color="warn" (click)="cancel()">{{ 'Прервать процесс' | t }}</button>
           }
         </div>
         @if (d.instance.error) { <div class="error-box">{{ d.instance.error }}</div> }
@@ -32,7 +32,7 @@ import { ProcessCanvasComponent } from './process-canvas.component';
         </div>
         <div class="grid grid-2">
           <div class="card">
-            <h2>Журнал исполнения</h2>
+            <h2>{{ 'Журнал исполнения' | t }}</h2>
             @for (l of d.log; track l.id) {
               <div class="log" [class]="'log ' + l.level.toLowerCase()">
                 <span class="muted small">{{ l.createdAt | date: 'HH:mm:ss' }}</span>
@@ -41,7 +41,7 @@ import { ProcessCanvasComponent } from './process-canvas.component';
             }
           </div>
           <div class="card">
-            <h2>Задачи</h2>
+            <h2>{{ 'Задачи' | t }}</h2>
             @for (t of d.tasks; track t.id) {
               <div class="task">
                 <b>{{ t.title }}</b>
@@ -50,8 +50,8 @@ import { ProcessCanvasComponent } from './process-canvas.component';
                   @if (t.decidedBy) { · {{ t.decidedBy }} {{ t.decidedAt | date: 'dd.MM HH:mm' }} } </div>
                 @if (t.decisionComment) { <div class="small">«{{ t.decisionComment }}»</div> }
               </div>
-            } @empty { <div class="muted">Задач нет — процесс выполнен автоматически</div> }
-            <h2 class="ctx">Переменные процесса</h2>
+            } @empty { <div class="muted">{{ 'Задач нет — процесс выполнен автоматически' | t }}</div> }
+            <h2 class="ctx">{{ 'Переменные процесса' | t }}</h2>
             <pre>{{ d.instance.context | json }}</pre>
           </div>
         </div>
@@ -60,11 +60,11 @@ import { ProcessCanvasComponent } from './process-canvas.component';
   styles: [`
     .canvas-card { height: 420px; padding: 0; margin-bottom: 16px; overflow: hidden; }
     .canvas-card app-process-canvas { height: 100%; }
-    .log { display: flex; gap: 10px; padding: 5px 0; border-bottom: 1px solid #f0f2f6; font-size: 13px; }
-    .log.error { color: var(--bf-bad); } .log.warn { color: #8a5a00; }
-    .task { padding: 8px 0; border-bottom: 1px solid #f0f2f6; }
+    .log { display: flex; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--bf-divider); font-size: 13px; }
+    .log.error { color: var(--bf-bad); } .log.warn { color: var(--bf-warn-text); }
+    .task { padding: 8px 0; border-bottom: 1px solid var(--bf-divider); }
     .ctx { margin-top: 16px; }
-    pre { background: #f6f8fb; padding: 10px; border-radius: 8px; font-size: 12px; max-height: 260px; overflow: auto; }
+    pre { background: var(--bf-subtle); padding: 10px; border-radius: 8px; font-size: 12px; max-height: 260px; overflow: auto; }
   `]
 })
 export class InstanceDetailComponent implements OnInit {

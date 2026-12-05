@@ -25,67 +25,67 @@ import { SHARED_PIPES } from '../../shared/pipes';
   template: `
     <div class="page">
       <div class="page-header">
-        <h1>Заказы</h1>
+        <h1>{{ 'Заказы' | t }}</h1>
         @if (auth.has('INTEGRATION_ADMIN') || auth.has('ORDER_WRITE')) {
-          <button mat-stroked-button (click)="importMarketplace()" matTooltip="Загрузить демонстрационный заказ с маркетплейса">
-            <mat-icon>storefront</mat-icon> Заказ с маркетплейса
+          <button mat-stroked-button (click)="importMarketplace()" [matTooltip]="'Загрузить демонстрационный заказ с маркетплейса' | t">
+            <mat-icon>storefront</mat-icon> {{ 'Заказ с маркетплейса' | t }}
           </button>
         }
         @if (auth.has('ORDER_WRITE')) {
-          <button mat-flat-button color="primary" routerLink="/orders/new"><mat-icon>add</mat-icon> Новый заказ</button>
+          <button mat-flat-button color="primary" routerLink="/orders/new"><mat-icon>add</mat-icon> {{ 'Новый заказ' | t }}</button>
         }
       </div>
       <div class="card">
         <div class="filters">
           <mat-form-field>
-            <mat-label>Номер или клиент</mat-label>
+            <mat-label>{{ 'Номер или клиент' | t }}</mat-label>
             <input matInput [(ngModel)]="q" (ngModelChange)="search$.next()" />
             <mat-icon matSuffix>search</mat-icon>
           </mat-form-field>
           <mat-form-field>
-            <mat-label>Статус</mat-label>
+            <mat-label>{{ 'Статус' | t }}</mat-label>
             <mat-select [(ngModel)]="status" (selectionChange)="reload()">
-              <mat-option [value]="null">Все</mat-option>
+              <mat-option [value]="null">{{ 'Все' | t }}</mat-option>
               @for (s of statuses; track s[0]) { <mat-option [value]="s[0]">{{ s[1] }}</mat-option> }
             </mat-select>
           </mat-form-field>
           <mat-form-field>
-            <mat-label>Оплата</mat-label>
+            <mat-label>{{ 'Оплата' | t }}</mat-label>
             <mat-select [(ngModel)]="paymentStatus" (selectionChange)="reload()">
-              <mat-option [value]="null">Все</mat-option>
+              <mat-option [value]="null">{{ 'Все' | t }}</mat-option>
               @for (s of payments; track s[0]) { <mat-option [value]="s[0]">{{ s[1] }}</mat-option> }
             </mat-select>
           </mat-form-field>
         </div>
         <table mat-table [dataSource]="rows()" class="data">
           <ng-container matColumnDef="number">
-            <th mat-header-cell *matHeaderCellDef>Номер</th>
+            <th mat-header-cell *matHeaderCellDef>{{ 'Номер' | t }}</th>
             <td mat-cell *matCellDef="let o"><span class="mono">{{ o.number }}</span><div class="muted small">{{ o.createdAt | date: 'dd.MM.yyyy HH:mm' }}</div></td>
           </ng-container>
           <ng-container matColumnDef="client">
-            <th mat-header-cell *matHeaderCellDef>Клиент</th>
+            <th mat-header-cell *matHeaderCellDef>{{ 'Клиент' | t }}</th>
             <td mat-cell *matCellDef="let o">{{ o.clientName }}<div class="muted small">{{ o.channel | label: CHANNEL }} · {{ o.createdBy }}</div></td>
           </ng-container>
           <ng-container matColumnDef="items">
-            <th mat-header-cell *matHeaderCellDef class="num">Позиций</th>
+            <th mat-header-cell *matHeaderCellDef class="num">{{ 'Позиций' | t }}</th>
             <td mat-cell *matCellDef="let o" class="num">{{ o.itemsCount }}</td>
           </ng-container>
           <ng-container matColumnDef="total">
-            <th mat-header-cell *matHeaderCellDef class="num">Сумма</th>
+            <th mat-header-cell *matHeaderCellDef class="num">{{ 'Сумма' | t }}</th>
             <td mat-cell *matCellDef="let o" class="num"><b>{{ o.total | money }}</b></td>
           </ng-container>
           <ng-container matColumnDef="status">
-            <th mat-header-cell *matHeaderCellDef>Статус</th>
+            <th mat-header-cell *matHeaderCellDef>{{ 'Статус' | t }}</th>
             <td mat-cell *matCellDef="let o"><span class="chip" [class]="'chip ' + (o.status | statusClass)">{{ o.status | label: ORDER_STATUS }}</span></td>
           </ng-container>
           <ng-container matColumnDef="payment">
-            <th mat-header-cell *matHeaderCellDef>Оплата</th>
+            <th mat-header-cell *matHeaderCellDef>{{ 'Оплата' | t }}</th>
             <td mat-cell *matCellDef="let o"><span class="chip" [class]="'chip ' + (o.paymentStatus | statusClass)">{{ o.paymentStatus | label: PAYMENT_STATUS }}</span></td>
           </ng-container>
           <tr mat-header-row *matHeaderRowDef="cols"></tr>
           <tr mat-row *matRowDef="let row; columns: cols" (click)="router.navigate(['/orders', row.id])"></tr>
         </table>
-        @if (!rows().length) { <div class="empty">Заказы не найдены</div> }
+        @if (!rows().length) { <div class="empty">{{ 'Заказы не найдены' | t }}</div> }
         <mat-paginator [length]="total()" [pageSize]="size" [pageSizeOptions]="[10, 20, 50]" (page)="onPage($event)" />
       </div>
     </div>`

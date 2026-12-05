@@ -17,6 +17,7 @@ import { GraphEdge, GraphNode, NodeType, ProcessDefinition, ProcessGraph, Simula
   WorkflowCatalog } from '../../core/models';
 import { NODE_TYPE, ROLE } from '../../core/labels';
 import { NODE_STYLE, ProcessCanvasComponent } from './process-canvas.component';
+import { PreferencesService, TranslatePipe } from '../../core/preferences';
 
 const DEFAULTS: Record<NodeType, () => Record<string, any>> = {
   TRIGGER: () => ({}),
@@ -48,32 +49,32 @@ const SAMPLE: Record<string, any> = {
 @Component({
   selector: 'app-workflow-editor',
   standalone: true,
-  imports: [FormsModule, NgTemplateOutlet, RouterLink, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule,
+  imports: [TranslatePipe, FormsModule, NgTemplateOutlet, RouterLink, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule,
     MatSlideToggleModule, MatTooltipModule, MatButtonToggleModule, MatDividerModule, ProcessCanvasComponent],
   template: `
     <div class="editor">
       <div class="toolbar">
         <button mat-icon-button routerLink="/workflows" aria-label="Назад"><mat-icon>arrow_back</mat-icon></button>
-        <mat-form-field class="name"><mat-label>Название процесса</mat-label><input matInput [(ngModel)]="def.name" [readonly]="!canEdit()" /></mat-form-field>
-        <mat-form-field class="code"><mat-label>Код</mat-label><input matInput [(ngModel)]="def.code" [readonly]="!!def.id || !canEdit()" /></mat-form-field>
+        <mat-form-field class="name"><mat-label>{{ 'Название процесса' | t }}</mat-label><input matInput [(ngModel)]="def.name" [readonly]="!canEdit()" /></mat-form-field>
+        <mat-form-field class="code"><mat-label>{{ 'Код' | t }}</mat-label><input matInput [(ngModel)]="def.code" [readonly]="!!def.id || !canEdit()" /></mat-form-field>
         <mat-form-field class="trigger">
-          <mat-label>Запускается событием</mat-label>
+          <mat-label>{{ 'Запускается событием' | t }}</mat-label>
           <mat-select [(ngModel)]="def.triggerEvent" [disabled]="!canEdit()">
             @for (t of catalog()?.triggers ?? []; track t.code) { <mat-option [value]="t.code">{{ t.name }}</mat-option> }
           </mat-select>
         </mat-form-field>
-        <mat-slide-toggle [(ngModel)]="def.active" [disabled]="!canEdit()">Активен</mat-slide-toggle>
+        <mat-slide-toggle [(ngModel)]="def.active" [disabled]="!canEdit()">{{ 'Активен' | t }}</mat-slide-toggle>
         <span class="spacer"></span>
         @if (def.id) { <span class="muted small">ред. {{ def.revision }}</span> }
-        <button mat-stroked-button (click)="validate()"><mat-icon>rule</mat-icon> Проверить</button>
-        <button mat-stroked-button (click)="simOpen.set(!simOpen())"><mat-icon>science</mat-icon> Тест-прогон</button>
-        @if (canEdit()) { <button mat-flat-button color="primary" (click)="save()" [disabled]="saving()"><mat-icon>save</mat-icon> Сохранить</button> }
+        <button mat-stroked-button (click)="validate()"><mat-icon>rule</mat-icon> {{ 'Проверить' | t }}</button>
+        <button mat-stroked-button (click)="simOpen.set(!simOpen())"><mat-icon>science</mat-icon> {{ 'Тест-прогон' | t }}</button>
+        @if (canEdit()) { <button mat-flat-button color="primary" (click)="save()" [disabled]="saving()"><mat-icon>save</mat-icon> {{ 'Сохранить' | t }}</button> }
       </div>
 
       <div class="body">
         @if (canEdit()) {
           <div class="palette">
-            <div class="ptitle">Блоки</div>
+            <div class="ptitle">{{ 'Блоки' | t }}</div>
             @for (t of paletteTypes; track t) {
               <button class="pbtn" (click)="addNode(t)" [style.border-left-color]="style(t).color"
                       [matTooltip]="hint(t)" matTooltipPosition="right">
@@ -82,8 +83,7 @@ const SAMPLE: Record<string, any> = {
             }
             <mat-divider />
             <div class="help small muted">
-              Перетаскивайте блоки мышью. Чтобы соединить блоки, щёлкните по кружку справа от блока, затем по целевому блоку.
-              Удаление выбранного элемента — клавиша Delete.
+              {{ 'Перетаскивайте блоки мышью. Чтобы соединить блоки, щёлкните по кружку справа от блока, затем по целевому блоку. Удаление выбранного элемента — клавиша Delete.' | t }}
             </div>
           </div>
         }
@@ -98,121 +98,121 @@ const SAMPLE: Record<string, any> = {
                 <button mat-icon-button color="warn" (click)="deleteSelected()" aria-label="Удалить узел"><mat-icon>delete</mat-icon></button>
               }
             </div>
-            <mat-form-field class="full"><mat-label>Подпись на схеме</mat-label><input matInput [(ngModel)]="n.label" [readonly]="!canEdit()" /></mat-form-field>
+            <mat-form-field class="full"><mat-label>{{ 'Подпись на схеме' | t }}</mat-label><input matInput [(ngModel)]="n.label" [readonly]="!canEdit()" /></mat-form-field>
 
             @switch (n.type) {
               @case ('CONDITION') {
                 <mat-button-toggle-group [(ngModel)]="n.config['logic']" [disabled]="!canEdit()" class="logic">
-                  <mat-button-toggle value="AND">Все условия (И)</mat-button-toggle>
-                  <mat-button-toggle value="OR">Любое (ИЛИ)</mat-button-toggle>
+                  <mat-button-toggle value="AND">{{ 'Все условия (И)' | t }}</mat-button-toggle>
+                  <mat-button-toggle value="OR">{{ 'Любое (ИЛИ)' | t }}</mat-button-toggle>
                 </mat-button-toggle-group>
                 @for (c of n.config['conditions']; track $index; let i = $index) {
                   <div class="cond">
                     <mat-form-field class="full">
-                      <mat-label>Поле</mat-label>
+                      <mat-label>{{ 'Поле' | t }}</mat-label>
                       <mat-select [(ngModel)]="c.field" [disabled]="!canEdit()">
                         @for (f of fields(); track f) { <mat-option [value]="f">{{ f }}</mat-option> }
                       </mat-select>
                     </mat-form-field>
                     <mat-form-field class="half">
-                      <mat-label>Оператор</mat-label>
+                      <mat-label>{{ 'Оператор' | t }}</mat-label>
                       <mat-select [(ngModel)]="c.operator" [disabled]="!canEdit()">
                         @for (o of catalog()?.operators ?? []; track o.code) { <mat-option [value]="o.code">{{ o.name }}</mat-option> }
                       </mat-select>
                     </mat-form-field>
-                    <mat-form-field class="half"><mat-label>Значение</mat-label><input matInput [(ngModel)]="c.value" [readonly]="!canEdit()" /></mat-form-field>
+                    <mat-form-field class="half"><mat-label>{{ 'Значение' | t }}</mat-label><input matInput [(ngModel)]="c.value" [readonly]="!canEdit()" /></mat-form-field>
                     @if (canEdit()) { <button mat-icon-button (click)="n.config['conditions'].splice(i, 1)" aria-label="Удалить условие"><mat-icon>close</mat-icon></button> }
                   </div>
                 }
                 @if (canEdit()) {
-                  <button mat-button (click)="n.config['conditions'].push({ field: fields()[0], operator: 'EQ', value: '' })"><mat-icon>add</mat-icon> Условие</button>
+                  <button mat-button (click)="n.config['conditions'].push({ field: fields()[0], operator: 'EQ', value: '' })"><mat-icon>add</mat-icon> {{ 'Условие' | t }}</button>
                 }
               }
               @case ('ACTION') {
                 <mat-form-field class="full">
-                  <mat-label>Действие</mat-label>
+                  <mat-label>{{ 'Действие' | t }}</mat-label>
                   <mat-select [(ngModel)]="n.config['action']" [disabled]="!canEdit()">
                     @for (a of catalog()?.actions ?? []; track a.code) { <mat-option [value]="a.code">{{ a.name }}</mat-option> }
                   </mat-select>
                 </mat-form-field>
                 @if (n.config['action'] === 'SET_ORDER_STATUS') {
                   <mat-form-field class="full">
-                    <mat-label>Новый статус заказа</mat-label>
+                    <mat-label>{{ 'Новый статус заказа' | t }}</mat-label>
                     <mat-select [(ngModel)]="n.config['status']" [disabled]="!canEdit()">
                       @for (s of catalog()?.orderStatuses ?? []; track s.code) { <mat-option [value]="s.code">{{ s.name }}</mat-option> }
                     </mat-select>
                   </mat-form-field>
-                  <mat-form-field class="full"><mat-label>Комментарий в истории</mat-label><input matInput [(ngModel)]="n.config['comment']" [readonly]="!canEdit()" /></mat-form-field>
+                  <mat-form-field class="full"><mat-label>{{ 'Комментарий в истории' | t }}</mat-label><input matInput [(ngModel)]="n.config['comment']" [readonly]="!canEdit()" /></mat-form-field>
                 }
                 @if (n.config['action'] === 'CREATE_PURCHASE_REQUEST') {
-                  <mat-form-field class="full"><mat-label>Поле с ID товара</mat-label><input matInput [(ngModel)]="n.config['productField']" placeholder="productId" [readonly]="!canEdit()" /></mat-form-field>
-                  <mat-form-field class="full"><mat-label>Поле с количеством</mat-label><input matInput [(ngModel)]="n.config['quantityField']" placeholder="suggestedQuantity" [readonly]="!canEdit()" /></mat-form-field>
-                  <mat-form-field class="full"><mat-label>Основание заявки</mat-label><textarea matInput rows="2" [(ngModel)]="n.config['reason']" [readonly]="!canEdit()"></textarea></mat-form-field>
+                  <mat-form-field class="full"><mat-label>{{ 'Поле с ID товара' | t }}</mat-label><input matInput [(ngModel)]="n.config['productField']" placeholder="productId" [readonly]="!canEdit()" /></mat-form-field>
+                  <mat-form-field class="full"><mat-label>{{ 'Поле с количеством' | t }}</mat-label><input matInput [(ngModel)]="n.config['quantityField']" placeholder="suggestedQuantity" [readonly]="!canEdit()" /></mat-form-field>
+                  <mat-form-field class="full"><mat-label>{{ 'Основание заявки' | t }}</mat-label><textarea matInput rows="2" [(ngModel)]="n.config['reason']" [readonly]="!canEdit()"></textarea></mat-form-field>
                 }
                 @if (n.config['action'] === 'DECIDE_PURCHASE_REQUEST') {
-                  <mat-slide-toggle [(ngModel)]="n.config['approved']" [disabled]="!canEdit()">Согласовать (иначе — отклонить)</mat-slide-toggle>
-                  <mat-form-field class="full"><mat-label>Комментарий</mat-label><input matInput [(ngModel)]="n.config['comment']" [readonly]="!canEdit()" /></mat-form-field>
+                  <mat-slide-toggle [(ngModel)]="n.config['approved']" [disabled]="!canEdit()">{{ 'Согласовать (иначе — отклонить)' | t }}</mat-slide-toggle>
+                  <mat-form-field class="full"><mat-label>{{ 'Комментарий' | t }}</mat-label><input matInput [(ngModel)]="n.config['comment']" [readonly]="!canEdit()" /></mat-form-field>
                 }
                 @if (n.config['action'] === 'SET_VARIABLE') {
-                  <mat-form-field class="full"><mat-label>Имя переменной</mat-label><input matInput [(ngModel)]="n.config['name']" [readonly]="!canEdit()" /></mat-form-field>
-                  <mat-form-field class="full"><mat-label>Значение</mat-label><input matInput [(ngModel)]="n.config['value']" [readonly]="!canEdit()" /></mat-form-field>
+                  <mat-form-field class="full"><mat-label>{{ 'Имя переменной' | t }}</mat-label><input matInput [(ngModel)]="n.config['name']" [readonly]="!canEdit()" /></mat-form-field>
+                  <mat-form-field class="full"><mat-label>{{ 'Значение' | t }}</mat-label><input matInput [(ngModel)]="n.config['value']" [readonly]="!canEdit()" /></mat-form-field>
                 }
-                <mat-slide-toggle [(ngModel)]="n.config['continueOnError']" [disabled]="!canEdit()">Продолжать при ошибке</mat-slide-toggle>
+                <mat-slide-toggle [(ngModel)]="n.config['continueOnError']" [disabled]="!canEdit()">{{ 'Продолжать при ошибке' | t }}</mat-slide-toggle>
               }
               @case ('NOTIFY') {
                 <mat-form-field class="full">
-                  <mat-label>Канал</mat-label>
+                  <mat-label>{{ 'Канал' | t }}</mat-label>
                   <mat-select [(ngModel)]="n.config['channel']" [disabled]="!canEdit()">
                     @for (c of catalog()?.channels ?? []; track c.code) { <mat-option [value]="c.code">{{ c.name }}</mat-option> }
                   </mat-select>
                 </mat-form-field>
-                <mat-form-field class="full"><mat-label>Получатель (e-mail, chat_id, телефон)</mat-label><input matInput [(ngModel)]="n.config['to']" [readonly]="!canEdit()" placeholder="пусто — получатель из настроек канала" /></mat-form-field>
-                <mat-form-field class="full"><mat-label>Тема</mat-label><input matInput [(ngModel)]="n.config['subject']" [readonly]="!canEdit()" /></mat-form-field>
-                <mat-form-field class="full"><mat-label>Текст сообщения</mat-label><textarea matInput rows="4" [(ngModel)]="n.config['message']" [readonly]="!canEdit()"></textarea></mat-form-field>
+                <mat-form-field class="full"><mat-label>{{ 'Получатель (e-mail, chat_id, телефон)' | t }}</mat-label><input matInput [(ngModel)]="n.config['to']" [readonly]="!canEdit()" [placeholder]="'пусто — получатель из настроек канала' | t" /></mat-form-field>
+                <mat-form-field class="full"><mat-label>{{ 'Тема' | t }}</mat-label><input matInput [(ngModel)]="n.config['subject']" [readonly]="!canEdit()" /></mat-form-field>
+                <mat-form-field class="full"><mat-label>{{ 'Текст сообщения' | t }}</mat-label><textarea matInput rows="4" [(ngModel)]="n.config['message']" [readonly]="!canEdit()"></textarea></mat-form-field>
               }
               @case ('APPROVAL') { <ng-container *ngTemplateOutlet="taskProps; context: { $implicit: n }" /> }
               @case ('TASK') { <ng-container *ngTemplateOutlet="taskProps; context: { $implicit: n }" /> }
               @case ('DELAY') {
-                <mat-form-field class="full"><mat-label>Задержка, минут</mat-label><input matInput type="number" min="1" [(ngModel)]="n.config['minutes']" [readonly]="!canEdit()" /></mat-form-field>
+                <mat-form-field class="full"><mat-label>{{ 'Задержка, минут' | t }}</mat-label><input matInput type="number" min="1" [(ngModel)]="n.config['minutes']" [readonly]="!canEdit()" /></mat-form-field>
               }
               @case ('TRIGGER') { <p class="muted small">Процесс запускается при событии «{{ triggerName() }}». Данные события доступны как переменные.</p> }
-              @case ('END') { <p class="muted small">Завершение процесса.</p> }
+              @case ('END') { <p class="muted small">{{ 'Завершение процесса.' | t }}</p> }
             }
 
             @if (n.type !== 'END') {
               <div class="vars">
-                <div class="small muted">Переменные (щелчок — скопировать):</div>
+                <div class="small muted">{{ 'Переменные (щелчок — скопировать):' | t }}</div>
                 @for (f of allVars(); track f) { <span class="var" (click)="copy(f)">{{ varText(f) }}</span> }
               </div>
             }
           } @else if (selectedEdge()) {
-            <b>Переход</b>
+            <b>{{ 'Переход' | t }}</b>
             <p>{{ nodeLabel(selectedEdge()!.from) }} → {{ nodeLabel(selectedEdge()!.to) }} @if (selectedEdge()!.when) { ({{ selectedEdge()!.when }}) }</p>
-            @if (canEdit()) { <button mat-stroked-button color="warn" (click)="deleteSelected()"><mat-icon>delete</mat-icon> Удалить переход</button> }
+            @if (canEdit()) { <button mat-stroked-button color="warn" (click)="deleteSelected()"><mat-icon>delete</mat-icon> {{ 'Удалить переход' | t }}</button> }
           } @else {
-            <div class="muted">Выберите блок на схеме, чтобы настроить его свойства.</div>
-            <mat-form-field class="full desc"><mat-label>Описание процесса</mat-label>
+            <div class="muted">{{ 'Выберите блок на схеме, чтобы настроить его свойства.' | t }}</div>
+            <mat-form-field class="full desc"><mat-label>{{ 'Описание процесса' | t }}</mat-label>
               <textarea matInput rows="4" [(ngModel)]="def.description" [readonly]="!canEdit()"></textarea></mat-form-field>
           }
 
           @if (validation(); as v) {
             <mat-divider />
-            <h3>Проверка модели</h3>
-            @if (!v.errors.length && !v.warnings.length) { <div class="ok">✓ Ошибок не найдено</div> }
+            <h3>{{ 'Проверка модели' | t }}</h3>
+            @if (!v.errors.length && !v.warnings.length) { <div class="ok">{{ '✓ Ошибок не найдено' | t }}</div> }
             @for (e of v.errors; track e) { <div class="error-box small">{{ e }}</div> }
             @for (w of v.warnings; track w) { <div class="warn-box small">{{ w }}</div> }
           }
 
           @if (simOpen()) {
             <mat-divider />
-            <h3>Пробный прогон</h3>
-            <mat-form-field class="full"><mat-label>Данные события (JSON)</mat-label>
+            <h3>{{ 'Пробный прогон' | t }}</h3>
+            <mat-form-field class="full"><mat-label>{{ 'Данные события (JSON)' | t }}</mat-label>
               <textarea matInput rows="8" class="mono" [(ngModel)]="simInput"></textarea></mat-form-field>
             <mat-button-toggle-group [(ngModel)]="simDecision">
-              <mat-button-toggle value="approved">Согласовать</mat-button-toggle>
-              <mat-button-toggle value="rejected">Отклонить</mat-button-toggle>
+              <mat-button-toggle value="approved">{{ 'Согласовать' | t }}</mat-button-toggle>
+              <mat-button-toggle value="rejected">{{ 'Отклонить' | t }}</mat-button-toggle>
             </mat-button-toggle-group>
-            <button mat-flat-button color="primary" class="run" (click)="simulate()"><mat-icon>play_arrow</mat-icon> Запустить</button>
+            <button mat-flat-button color="primary" class="run" (click)="simulate()"><mat-icon>play_arrow</mat-icon> {{ 'Запустить' | t }}</button>
             @for (s of simSteps(); track $index; let i = $index) {
               <div class="step"><span class="num">{{ i + 1 }}</span><div><b>{{ s.label }}</b><div class="small">{{ s.message }}</div></div></div>
             }
@@ -223,43 +223,44 @@ const SAMPLE: Record<string, any> = {
 
     <ng-template #taskProps let-n>
       <mat-form-field class="full">
-        <mat-label>Роль исполнителя</mat-label>
+        <mat-label>{{ 'Роль исполнителя' | t }}</mat-label>
         <mat-select [(ngModel)]="n.config['role']" [disabled]="!canEdit()">
           @for (r of catalog()?.roles ?? []; track r) { <mat-option [value]="r">{{ roleName(r) }}</mat-option> }
         </mat-select>
       </mat-form-field>
-      <mat-form-field class="full"><mat-label>Заголовок задачи</mat-label><input matInput [(ngModel)]="n.config['title']" [readonly]="!canEdit()" /></mat-form-field>
-      <mat-form-field class="full"><mat-label>Описание</mat-label><textarea matInput rows="2" [(ngModel)]="n.config['description']" [readonly]="!canEdit()"></textarea></mat-form-field>
-      <mat-form-field class="full"><mat-label>Срок исполнения, часов</mat-label><input matInput type="number" [(ngModel)]="n.config['dueHours']" [readonly]="!canEdit()" /></mat-form-field>
+      <mat-form-field class="full"><mat-label>{{ 'Заголовок задачи' | t }}</mat-label><input matInput [(ngModel)]="n.config['title']" [readonly]="!canEdit()" /></mat-form-field>
+      <mat-form-field class="full"><mat-label>{{ 'Описание' | t }}</mat-label><textarea matInput rows="2" [(ngModel)]="n.config['description']" [readonly]="!canEdit()"></textarea></mat-form-field>
+      <mat-form-field class="full"><mat-label>{{ 'Срок исполнения, часов' | t }}</mat-label><input matInput type="number" [(ngModel)]="n.config['dueHours']" [readonly]="!canEdit()" /></mat-form-field>
     </ng-template>`,
   styles: [`
     .editor { display: flex; flex-direction: column; height: calc(100vh - 56px); }
-    .toolbar { display: flex; gap: 10px; align-items: center; padding: 10px 16px 0; background: #fff; border-bottom: 1px solid var(--bf-border); flex-wrap: wrap; }
+    .toolbar { display: flex; gap: 10px; align-items: center; padding: 10px 16px 0; background: var(--bf-surface); border-bottom: 1px solid var(--bf-border); flex-wrap: wrap; }
     .toolbar .name { width: 300px; } .toolbar .code { width: 170px; } .toolbar .trigger { width: 260px; }
     .body { flex: 1; display: grid; grid-template-columns: 170px minmax(0, 1fr) 340px; min-height: 0; }
-    .palette { background: #fff; border-right: 1px solid var(--bf-border); padding: 10px; overflow: auto; }
+    .palette { background: var(--bf-surface); border-right: 1px solid var(--bf-border); padding: 10px; overflow: auto; }
     .ptitle { font-size: 12px; color: var(--bf-muted); text-transform: uppercase; margin-bottom: 8px; }
-    .pbtn { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px; margin-bottom: 6px; background: #fff; border: 1px solid var(--bf-border);
+    .pbtn { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px; margin-bottom: 6px; background: var(--bf-surface); border: 1px solid var(--bf-border);
       border-left: 4px solid; border-radius: 6px; cursor: pointer; font: inherit; text-align: left; }
-    .pbtn:hover { background: #f4f7fb; }
+    .pbtn:hover { background: var(--bf-hover); }
     .help { margin-top: 10px; line-height: 1.45; }
     .canvas { min-height: 0; min-width: 0; margin: 10px; }
-    .props { background: #fff; border-left: 1px solid var(--bf-border); padding: 12px; overflow: auto; }
+    .props { background: var(--bf-surface); border-left: 1px solid var(--bf-border); padding: 12px; overflow: auto; }
     .logic { margin-bottom: 10px; }
     .cond { border: 1px dashed var(--bf-border); border-radius: 8px; padding: 8px 8px 0; margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 0 8px; }
     .half { width: calc(50% - 30px); }
     .vars { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px; }
-    .var { font-family: monospace; font-size: 11px; background: #eef1f6; padding: 2px 6px; border-radius: 4px; cursor: pointer; }
+    .var { font-family: monospace; font-size: 11px; background: var(--bf-subtle); padding: 2px 6px; border-radius: 4px; cursor: pointer; }
     .ok { color: var(--bf-good); }
     h3 { font-size: 14px; margin: 12px 0 8px; }
     .run { margin-left: 8px; }
-    .step { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid #f0f2f6; }
-    .step .num { background: var(--bf-primary); color: #fff; border-radius: 50%; width: 22px; height: 22px; display: inline-flex;
+    .step { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--bf-divider); }
+    .step .num { background: var(--bf-primary); color: var(--bf-surface); border-radius: 50%; width: 22px; height: 22px; display: inline-flex;
       align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
     @media (max-width: 1100px) { .body { grid-template-columns: 1fr; } .palette, .props { border: none; } .canvas { height: 520px; } }
   `]
 })
 export class WorkflowEditorComponent implements OnInit {
+  private readonly prefs = inject(PreferencesService);
   readonly id = input<string>();
   readonly auth = inject(AuthService);
   private readonly api = inject(ApiService);
@@ -304,7 +305,7 @@ export class WorkflowEditorComponent implements OnInit {
   }
 
   style(t: NodeType) { return NODE_STYLE[t]; }
-  typeName(t: string): string { return NODE_TYPE[t] ?? t; }
+  typeName(t: string): string { return this.prefs.t(NODE_TYPE[t] ?? t); }
   roleName(r: string): string { return ROLE[r] ?? r; }
   triggerName(): string { return this.catalog()?.triggers.find(t => t.code === this.def.triggerEvent)?.name ?? this.def.triggerEvent ?? ''; }
   nodeLabel(id: string): string { return this.def.definition.nodes.find(n => n.id === id)?.label ?? id; }
