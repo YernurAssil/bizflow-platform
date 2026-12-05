@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Накладная на отпуск запасов на сторону (по мотивам формы З-2, РК).
+  Шаблон редактируется в Jaspersoft Studio и загружается в систему как пользовательский.
+-->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="waybill" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="782"
+              leftMargin="30" rightMargin="30" topMargin="25" bottomMargin="25"
+              whenNoDataType="AllSectionsNoDetail">
+    <style name="Base" isDefault="true" fontName="DejaVu Sans" fontSize="9" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+    <style name="Cell" style="Base">
+        <box topPadding="2" leftPadding="3" bottomPadding="2" rightPadding="3">
+            <pen lineWidth="0.5" lineColor="#000000"/>
+        </box>
+    </style>
+
+    <parameter name="COMPANY_NAME" class="java.lang.String"/>
+    <parameter name="COMPANY_BIN" class="java.lang.String"/>
+    <parameter name="DIRECTOR" class="java.lang.String"/>
+    <parameter name="ACCOUNTANT" class="java.lang.String"/>
+    <parameter name="DOC_NUMBER" class="java.lang.String"/>
+    <parameter name="DOC_DATE" class="java.lang.String"/>
+    <parameter name="CLIENT_NAME" class="java.lang.String"/>
+    <parameter name="ORDER_NUMBER" class="java.lang.String"/>
+    <parameter name="WAREHOUSE" class="java.lang.String"/>
+    <parameter name="TOTAL" class="java.math.BigDecimal"/>
+    <parameter name="VAT_TOTAL" class="java.math.BigDecimal"/>
+    <parameter name="TOTAL_IN_WORDS" class="java.lang.String"/>
+
+    <field name="rowNum" class="java.lang.Integer"/>
+    <field name="name" class="java.lang.String"/>
+    <field name="sku" class="java.lang.String"/>
+    <field name="unit" class="java.lang.String"/>
+    <field name="quantity" class="java.math.BigDecimal"/>
+    <field name="price" class="java.math.BigDecimal"/>
+    <field name="lineTotal" class="java.math.BigDecimal"/>
+    <field name="vatAmount" class="java.math.BigDecimal"/>
+
+    <variable name="QTY_SUM" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{quantity}]]></variableExpression>
+    </variable>
+
+    <title>
+        <band height="120">
+            <staticText>
+                <reportElement x="582" y="0" width="200" height="24"/>
+                <textElement textAlignment="Right"><font size="7"/></textElement>
+                <text><![CDATA[Форма З-2
+(по мотивам Приказа МФ РК № 562)]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="0" width="560" height="16"/>
+                <textFieldExpression><![CDATA["Организация (индивидуальный предприниматель): " + $P{COMPANY_NAME}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="0" y="16" width="560" height="16"/>
+                <textFieldExpression><![CDATA["ИИН/БИН: " + $P{COMPANY_BIN}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement style="Cell" x="562" y="34" width="110" height="16"/>
+                <textElement textAlignment="Center"/>
+                <text><![CDATA[Номер документа]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="Cell" x="672" y="34" width="110" height="16"/>
+                <textElement textAlignment="Center"/>
+                <text><![CDATA[Дата составления]]></text>
+            </staticText>
+            <textField>
+                <reportElement style="Cell" x="562" y="50" width="110" height="16"/>
+                <textElement textAlignment="Center"><font isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$P{DOC_NUMBER}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="Cell" x="672" y="50" width="110" height="16"/>
+                <textElement textAlignment="Center"><font isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$P{DOC_DATE}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="0" y="60" width="560" height="22"/>
+                <textElement verticalAlignment="Middle"><font size="13" isBold="true"/></textElement>
+                <text><![CDATA[НАКЛАДНАЯ НА ОТПУСК ЗАПАСОВ НА СТОРОНУ]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="86" width="390" height="16"/>
+                <textFieldExpression><![CDATA["Отправитель: " + $P{COMPANY_NAME} + " (склад: " + $P{WAREHOUSE} + ")"]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="390" y="86" width="392" height="16"/>
+                <textFieldExpression><![CDATA["Получатель: " + $P{CLIENT_NAME}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="0" y="102" width="782" height="16"/>
+                <textFieldExpression><![CDATA["Основание: заказ " + $P{ORDER_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="28">
+            <staticText>
+                <reportElement style="Cell" mode="Opaque" backcolor="#EEEEEE" x="0" y="0" width="35" height="28"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+                <text><![CDATA[№ п/п]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="Cell" mode="Opaque" backcolor="#EEEEEE" x="35" y="0" width="282" height="28"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+                <text><![CDATA[Наименование, характеристика]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="Cell" mode="Opaque" backcolor="#EEEEEE" x="317" y="0" width="85" height="28"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+                <text><![CDATA[Номенклатурный номер]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="Cell" mode="Opaque" backcolor="#EEEEEE" x="402" y="0" width="50" height="28"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+                <text><![CDATA[Ед. изм.]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="Cell" mode="Opaque" backcolor="#EEEEEE" x="452" y="0" width="80" height="28"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+                <text><![CDATA[Количество]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="Cell" mode="Opaque" backcolor="#EEEEEE" x="532" y="0" width="80" height="28"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+                <text><![CDATA[Цена за ед., KZT]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="Cell" mode="Opaque" backcolor="#EEEEEE" x="612" y="0" width="90" height="28"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+                <text><![CDATA[Сумма с НДС, KZT]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="Cell" mode="Opaque" backcolor="#EEEEEE" x="702" y="0" width="80" height="28"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+                <text><![CDATA[Сумма НДС, KZT]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="18">
+            <textField>
+                <reportElement style="Cell" stretchType="RelativeToTallestObject" x="0" y="0" width="35" height="18"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[$F{rowNum}]]></textFieldExpression>
+            </textField>
+            <textField textAdjust="StretchHeight">
+                <reportElement style="Cell" stretchType="RelativeToTallestObject" x="35" y="0" width="282" height="18"/>
+                <textFieldExpression><![CDATA[$F{name}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="Cell" stretchType="RelativeToTallestObject" x="317" y="0" width="85" height="18"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[$F{sku}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="Cell" stretchType="RelativeToTallestObject" x="402" y="0" width="50" height="18"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[$F{unit}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.###">
+                <reportElement style="Cell" stretchType="RelativeToTallestObject" x="452" y="0" width="80" height="18"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[$F{quantity}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.00">
+                <reportElement style="Cell" stretchType="RelativeToTallestObject" x="532" y="0" width="80" height="18"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[$F{price}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.00">
+                <reportElement style="Cell" stretchType="RelativeToTallestObject" x="612" y="0" width="90" height="18"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[$F{lineTotal}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.00">
+                <reportElement style="Cell" stretchType="RelativeToTallestObject" x="702" y="0" width="80" height="18"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[$F{vatAmount}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <summary>
+        <band height="130">
+            <staticText>
+                <reportElement style="Cell" x="0" y="0" width="452" height="18"/>
+                <textElement textAlignment="Right"><font isBold="true"/></textElement>
+                <text><![CDATA[Итого]]></text>
+            </staticText>
+            <textField pattern="#,##0.###">
+                <reportElement style="Cell" x="452" y="0" width="80" height="18"/>
+                <textElement textAlignment="Right"><font isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$V{QTY_SUM}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement style="Cell" x="532" y="0" width="80" height="18"/>
+                <text><![CDATA[х]]></text>
+            </staticText>
+            <textField pattern="#,##0.00">
+                <reportElement style="Cell" x="612" y="0" width="90" height="18"/>
+                <textElement textAlignment="Right"><font isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$P{TOTAL}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.00">
+                <reportElement style="Cell" x="702" y="0" width="80" height="18"/>
+                <textElement textAlignment="Right"><font isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$P{VAT_TOTAL}]]></textFieldExpression>
+            </textField>
+            <textField textAdjust="StretchHeight">
+                <reportElement x="0" y="26" width="782" height="16"/>
+                <textFieldExpression><![CDATA["Всего отпущено количество запасов (прописью): " + $V{REPORT_COUNT} + " наименований на сумму: " + $P{TOTAL_IN_WORDS}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="0" y="60" width="390" height="16"/>
+                <textFieldExpression><![CDATA["Отпуск разрешил: директор ____________ /" + $P{DIRECTOR} + "/"]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="0" y="82" width="390" height="16"/>
+                <textFieldExpression><![CDATA["Главный бухгалтер ____________ /" + $P{ACCOUNTANT} + "/"]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="0" y="104" width="390" height="16"/>
+                <text><![CDATA[Отпустил ____________ /________________/          М.П.]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="392" y="60" width="390" height="16"/>
+                <text><![CDATA[По доверенности № ________ от «___» ____________ 20___ г.]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="392" y="82" width="390" height="16"/>
+                <text><![CDATA[выданной ______________________________________________]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="392" y="104" width="390" height="16"/>
+                <text><![CDATA[Запасы получил ____________ /________________/]]></text>
+            </staticText>
+        </band>
+    </summary>
+</jasperReport>

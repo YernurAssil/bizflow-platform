@@ -1,0 +1,55 @@
+server:
+  port: 8088
+
+spring:
+  application:
+    name: report-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:bizflow}?currentSchema=reporting
+    username: ${DB_USER:bizflow}
+    password: ${DB_PASSWORD:bizflow}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  flyway:
+    schemas: reporting
+    default-schema: reporting
+  servlet:
+    multipart:
+      max-file-size: 2MB
+  rabbitmq:
+    host: ${RABBIT_HOST:localhost}
+    username: ${RABBIT_USER:guest}
+    password: ${RABBIT_PASSWORD:guest}
+
+eureka:
+  client:
+    enabled: ${EUREKA_ENABLED:true}
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true
+
+bizflow:
+  vat-rate: ${VAT_RATE:16}
+  # Реквизиты организации для печатных форм (счёт на оплату, накладная)
+  company:
+    name: ${COMPANY_NAME:ТОО «БизФлоу Трейд»}
+    bin: ${COMPANY_BIN:210140012345}
+    address: ${COMPANY_ADDRESS:Республика Казахстан, г. Алматы, ул. Сатпаева, 30}
+    bank: ${COMPANY_BANK:АО «Народный Банк Казахстана»}
+    iik: ${COMPANY_IIK:KZ456010002000123456}
+    bik: ${COMPANY_BIK:HSBKKZKX}
+    kbe: ${COMPANY_KBE:17}
+    director: ${COMPANY_DIRECTOR:Иванов И. И.}
+    accountant: ${COMPANY_ACCOUNTANT:Сериков Д. А.}
+  security:
+    jwt-secret: ${JWT_SECRET}
+    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:4200}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus

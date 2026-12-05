@@ -1,0 +1,107 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_UNIQUE
+        - name: Retry
+          args:
+            retries: 2
+            methods: GET
+            statuses: BAD_GATEWAY,SERVICE_UNAVAILABLE
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origins: ${ALLOWED_ORIGINS:http://localhost:4200}
+            allowed-methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+            allowed-headers: Authorization,Content-Type
+            exposed-headers: Content-Disposition,X-Request-Id
+            max-age: 3600
+      routes:
+        - id: auth
+          uri: lb://auth-service
+          predicates: [ "Path=/api/auth/**,/api/users/**,/api/roles/**" ]
+          filters:
+            - name: CircuitBreaker
+              args: { name: auth, fallbackUri: "forward:/fallback" }
+        - id: crm
+          uri: lb://crm-service
+          predicates: [ "Path=/api/clients/**,/api/deals/**,/api/interactions/**" ]
+          filters:
+            - name: CircuitBreaker
+              args: { name: crm, fallbackUri: "forward:/fallback" }
+        - id: orders
+          uri: lb://order-service
+          predicates: [ "Path=/api/orders/**,/api/invoices/**,/api/payments/**" ]
+          filters:
+            - name: CircuitBreaker
+              args: { name: orders, fallbackUri: "forward:/fallback" }
+        - id: inventory
+          uri: lb://inventory-service
+          predicates: [ "Path=/api/products/**,/api/warehouses/**,/api/stock/**,/api/movements/**,/api/stocktakes/**" ]
+          filters:
+            - name: CircuitBreaker
+              args: { name: inventory, fallbackUri: "forward:/fallback" }
+        - id: procurement
+          uri: lb://procurement-service
+          predicates: [ "Path=/api/suppliers/**,/api/purchase-requests/**,/api/purchase-orders/**" ]
+          filters:
+            - name: CircuitBreaker
+              args: { name: procurement, fallbackUri: "forward:/fallback" }
+        - id: workflow
+          uri: lb://workflow-service
+          predicates: [ "Path=/api/workflows/**,/api/process-instances/**,/api/tasks/**" ]
+          filters:
+            - name: CircuitBreaker
+              args: { name: workflow, fallbackUri: "forward:/fallback" }
+        - id: integration
+          uri: lb://integration-service
+          predicates: [ "Path=/api/integrations/**" ]
+          filters:
+            - name: CircuitBreaker
+              args: { name: integration, fallbackUri: "forward:/fallback" }
+        - id: reports
+          uri: lb://report-service
+          predicates: [ "Path=/api/reports/**,/api/dashboard/**,/api/kpi/**,/api/roi/**" ]
+          filters:
+            # отчёты формируются дольше — отдельный circuit breaker с увеличенным таймаутом
+            - name: CircuitBreaker
+              args: { name: reports, fallbackUri: "forward:/fallback" }
+
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        sliding-window-size: 20
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 15s
+        permitted-number-of-calls-in-half-open-state: 3
+  timelimiter:
+    configs:
+      default:
+        timeout-duration: 10s
+    instances:
+      reports:
+        timeout-duration: 60s
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true
+
+bizflow:
+  security:
+    jwt-secret: ${JWT_SECRET}
+    issuer: bizflow
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway

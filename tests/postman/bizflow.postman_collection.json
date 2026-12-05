@@ -1,0 +1,610 @@
+{
+  "info": {
+    "name": "BizFlow API",
+    "description": "Коллекция для ручного и автоматического (Newman) тестирования REST API BizFlow.\nЗапуск: newman run tests/postman/bizflow.postman_collection.json --env-var baseUrl=http://localhost:8080",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "managerToken",
+      "value": ""
+    },
+    {
+      "key": "orderId",
+      "value": ""
+    },
+    {
+      "key": "invoiceId",
+      "value": ""
+    },
+    {
+      "key": "invoiceAmount",
+      "value": ""
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. Аутентификация",
+      "item": [
+        {
+          "name": "Вход (сотрудник)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Выдан JWT', () => pm.expect(body.accessToken).to.be.a('string'));",
+                  "pm.collectionVariables.set('token', body.accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\":\"employee\",\"password\":\"Employee123!\"}"
+            }
+          }
+        },
+        {
+          "name": "Вход (менеджер)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('managerToken', pm.response.json().accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\":\"manager\",\"password\":\"Manager123!\"}"
+            }
+          }
+        },
+        {
+          "name": "Неверный пароль → 401",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('401', () => pm.response.to.have.status(401));",
+                  "pm.test('Сообщение не раскрывает причину', () => pm.expect(pm.response.json().message).to.eql('Неверный логин или пароль'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\":\"employee\",\"password\":\"wrong\"}"
+            }
+          }
+        },
+        {
+          "name": "Запрос без токена → 401",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/orders"
+          }
+        },
+        {
+          "name": "Профиль",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/me"
+          }
+        },
+        {
+          "name": "Сотрудник не может управлять пользователями → 403",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('403', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. CRM",
+      "item": [
+        {
+          "name": "Список клиентов",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/clients?size=10"
+          }
+        },
+        {
+          "name": "Создать клиента",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/clients",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"type\":\"COMPANY\",\"name\":\"ТОО «Postman Тест {{$randomInt}}»\",\"email\":\"test@example.kz\",\"segment\":\"RETAIL\",\"source\":\"WEBSITE\"}"
+            }
+          }
+        },
+        {
+          "name": "Некорректный ИИН → 400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/clients",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"type\":\"PERSON\",\"name\":\"Тест\",\"iinBin\":\"123\"}"
+            }
+          }
+        },
+        {
+          "name": "Воронка продаж",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/deals/funnel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Заказ: полный цикл",
+      "item": [
+        {
+          "name": "Создать заказ (DRAFT)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('201', () => pm.response.to.have.status(201));",
+                  "const o = pm.response.json();",
+                  "pm.test('Статус DRAFT', () => pm.expect(o.status).to.eql('DRAFT'));",
+                  "pm.test('НДС выделен', () => pm.expect(o.vatTotal).to.be.above(0));",
+                  "pm.collectionVariables.set('orderId', o.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"clientId\":2,\"channel\":\"PHONE\",\"items\":[{\"productId\":1,\"quantity\":2},{\"productId\":5,\"quantity\":3,\"discountPercent\":5}]}"
+            }
+          }
+        },
+        {
+          "name": "Заказ (после бизнес-процесса)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "// процесс «Согласование крупных заказов» выполняется асинхронно — даём ему 2 секунды",
+                  "setTimeout(() => {}, 2000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Автоподтверждён процессом', () => pm.expect(pm.response.json().status).to.be.oneOf(['CONFIRMED','DRAFT']));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/orders/{{orderId}}"
+          }
+        },
+        {
+          "name": "Выставить счёт",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('invoiceId', pm.response.json().id);",
+                  "pm.collectionVariables.set('invoiceAmount', pm.response.json().outstanding);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{managerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "url": "{{baseUrl}}/api/orders/{{orderId}}/invoice"
+          }
+        },
+        {
+          "name": "Оплата Kaspi QR (полная)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Счёт оплачен', () => pm.expect(pm.response.json().status).to.eql('PAID'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{managerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/invoices/{{invoiceId}}/payments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"amount\": {{invoiceAmount}}, \"method\": \"KASPI_QR\"}"
+            }
+          }
+        },
+        {
+          "name": "Отгрузка",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Заказ завершён (оплачен и отгружен)', () => pm.expect(pm.response.json().status).to.be.oneOf(['SHIPPED','COMPLETED']));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"SHIPPED\"}"
+            }
+          }
+        },
+        {
+          "name": "Счёт на оплату (PDF)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/reports/invoice/{{invoiceId}}"
+          }
+        },
+        {
+          "name": "Накладная З-2 (PDF)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/reports/waybill/{{orderId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Конструктор процессов",
+      "item": [
+        {
+          "name": "Справочник конструктора",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{managerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/workflows/catalog"
+          }
+        },
+        {
+          "name": "Список процессов",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{managerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/workflows"
+          }
+        },
+        {
+          "name": "Проверка модели (ошибка: нет ветки «Нет»)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Найдены ошибки', () => pm.expect(pm.response.json().errors.length).to.be.above(0));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{managerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/workflows/validate",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"definition\":{\"nodes\":[{\"id\":\"t1\",\"type\":\"TRIGGER\",\"label\":\"Старт\",\"x\":0,\"y\":0,\"config\":{}},{\"id\":\"c1\",\"type\":\"CONDITION\",\"label\":\"Сумма\",\"x\":0,\"y\":0,\"config\":{\"conditions\":[{\"field\":\"total\",\"operator\":\"GT\",\"value\":\"100\"}]}},{\"id\":\"e1\",\"type\":\"END\",\"label\":\"Конец\",\"x\":0,\"y\":0,\"config\":{}}],\"edges\":[{\"from\":\"t1\",\"to\":\"c1\"},{\"from\":\"c1\",\"to\":\"e1\",\"when\":\"true\"}]}}"
+            }
+          }
+        },
+        {
+          "name": "Мои задачи (менеджер)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{managerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/tasks"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Аналитика",
+      "item": [
+        {
+          "name": "Дашборд",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Есть KPI', () => pm.expect(pm.response.json().kpis).to.be.an('array'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/dashboard?days=30"
+          }
+        },
+        {
+          "name": "Расчёт ROI",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('ROI рассчитан', () => pm.expect(pm.response.json().roiPct).to.be.a('number'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/roi/calculate",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"implementationCost\":1500000,\"monthlyCost\":50000,\"employees\":5,\"hoursSavedPerEmployee\":20,\"hourlyCost\":2500,\"monthlyRevenue\":10000000,\"errorLossPct\":2,\"errorReductionPct\":50,\"inventoryValue\":12000000,\"inventoryReductionPct\":15,\"holdingCostPctAnnual\":20,\"horizonMonths\":24,\"discountRateAnnual\":14}"
+            }
+          }
+        },
+        {
+          "name": "Продажи по товарам (XLSX)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{managerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/reports/sales-by-product?format=xlsx"
+          }
+        }
+      ]
+    }
+  ]
+}

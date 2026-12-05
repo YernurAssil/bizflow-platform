@@ -1,0 +1,50 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:bizflow}?currentSchema=orders
+    username: ${DB_USER:bizflow}
+    password: ${DB_PASSWORD:bizflow}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none   # схемой управляет Flyway
+    properties:
+      hibernate.default_schema: orders
+  flyway:
+    schemas: orders
+    default-schema: orders
+  rabbitmq:
+    host: ${RABBIT_HOST:localhost}
+    username: ${RABBIT_USER:guest}
+    password: ${RABBIT_PASSWORD:guest}
+
+eureka:
+  client:
+    enabled: ${EUREKA_ENABLED:true}
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true
+
+bizflow:
+  demo-data: ${DEMO_DATA:true}
+  # Базовая ставка НДС РК с 01.01.2026 (новый Налоговый кодекс) — 16 %. Цены в заказах включают НДС.
+  vat-rate: ${VAT_RATE:16}
+  default-warehouse-id: 1
+  invoice-due-days: 10
+  services:
+    inventory: ${INVENTORY_URL:http://inventory-service}
+    crm: ${CRM_URL:http://crm-service}
+  security:
+    jwt-secret: ${JWT_SECRET}
+    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:4200}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,circuitbreakers

@@ -1,0 +1,4 @@
+kz.bizflow.common.security.BizflowSecurityAutoConfiguration
+kz.bizflow.common.events.MessagingAutoConfiguration
+kz.bizflow.common.crypto.CryptoAutoConfiguration
+kz.bizflow.common.web.WebAutoConfiguration

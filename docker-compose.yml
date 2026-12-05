@@ -1,0 +1,169 @@
+# Полный стенд BizFlow одной командой:  docker compose up -d --build
+# Веб-интерфейс: http://localhost   | RabbitMQ: http://localhost:15672 | MailHog (почта): http://localhost:8025
+# Eureka: http://localhost:8761     | API Gateway: http://localhost:8080
+
+x-service-env: &service-env
+  DB_HOST: postgres
+  DB_NAME: ${DB_NAME:-bizflow}
+  DB_USER: ${DB_USER:-bizflow}
+  DB_PASSWORD: ${DB_PASSWORD:-bizflow}
+  RABBIT_HOST: rabbitmq
+  RABBIT_USER: ${RABBIT_USER:-bizflow}
+  RABBIT_PASSWORD: ${RABBIT_PASSWORD:-bizflow}
+  EUREKA_URL: http://discovery-server:8761/eureka
+  JWT_SECRET: ${JWT_SECRET:?Задайте JWT_SECRET в .env}
+  DATA_ENCRYPTION_KEY: ${DATA_ENCRYPTION_KEY:?Задайте DATA_ENCRYPTION_KEY в .env}
+  DEMO_DATA: ${DEMO_DATA:-true}
+  VAT_RATE: ${VAT_RATE:-16}
+  ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost}
+  JAVA_OPTS: "-Xms128m -Xmx320m -XX:+UseSerialGC -Duser.timezone=Asia/Almaty -Dfile.encoding=UTF-8"
+
+x-service: &service
+  restart: unless-stopped
+  environment: *service-env
+  depends_on:
+    postgres: { condition: service_healthy }
+    rabbitmq: { condition: service_healthy }
+    discovery-server: { condition: service_healthy }
+  healthcheck:
+    test: ["CMD", "curl", "-fs", "http://localhost:8080/actuator/health"]
+    interval: 15s
+    timeout: 5s
+    retries: 20
+    start_period: 60s
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-bizflow}
+      POSTGRES_USER: ${DB_USER:-bizflow}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-bizflow}
+      TZ: Asia/Almaty
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-bizflow} -d ${DB_NAME:-bizflow}"]
+      interval: 5s
+      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBIT_USER:-bizflow}
+      RABBITMQ_DEFAULT_PASS: ${RABBIT_PASSWORD:-bizflow}
+    ports: ["5672:5672", "15672:15672"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      retries: 20
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    restart: unless-stopped
+    ports: ["8025:8025"]
+
+  discovery-server:
+    build: { context: ., dockerfile: docker/service.Dockerfile, args: { SERVICE: discovery-server } }
+    restart: unless-stopped
+    environment:
+      SERVER_PORT: 8761
+      EUREKA_HOSTNAME: discovery-server
+      JAVA_OPTS: "-Xmx192m -XX:+UseSerialGC"
+    ports: ["8761:8761"]
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8761/actuator/health"]
+      interval: 10s
+      retries: 20
+      start_period: 40s
+
+  api-gateway:
+    build: { context: ., dockerfile: docker/service.Dockerfile, args: { SERVICE: api-gateway } }
+    restart: unless-stopped
+    environment:
+      SERVER_PORT: 8080
+      EUREKA_URL: http://discovery-server:8761/eureka
+      JWT_SECRET: ${JWT_SECRET:?Задайте JWT_SECRET в .env}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost}
+      JAVA_OPTS: "-Xmx256m -XX:+UseSerialGC"
+    ports: ["8080:8080"]
+    depends_on:
+      discovery-server: { condition: service_healthy }
+
+  auth-service:
+    <<: *service
+    build: { context: ., dockerfile: docker/service.Dockerfile, args: { SERVICE: auth-service } }
+    environment:
+      <<: *service-env
+      SERVER_PORT: 8080
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin123!}
+
+  crm-service:
+    <<: *service
+    build: { context: ., dockerfile: docker/service.Dockerfile, args: { SERVICE: crm-service } }
+    environment:
+      <<: *service-env
+      SERVER_PORT: 8080
+
+  inventory-service:
+    <<: *service
+    build: { context: ., dockerfile: docker/service.Dockerfile, args: { SERVICE: inventory-service } }
+    environment:
+      <<: *service-env
+      SERVER_PORT: 8080
+
+  order-service:
+    <<: *service
+    build: { context: ., dockerfile: docker/service.Dockerfile, args: { SERVICE: order-service } }
+    environment:
+      <<: *service-env
+      SERVER_PORT: 8080
+
+  procurement-service:
+    <<: *service
+    build: { context: ., dockerfile: docker/service.Dockerfile, args: { SERVICE: procurement-service } }
+    environment:
+      <<: *service-env
+      SERVER_PORT: 8080
+
+  workflow-service:
+    <<: *service
+    build: { context: ., dockerfile: docker/service.Dockerfile, args: { SERVICE: workflow-service } }
+    environment:
+      <<: *service-env
+      SERVER_PORT: 8080
+
+  integration-service:
+    <<: *service
+    build: { context: ., dockerfile: docker/service.Dockerfile, args: { SERVICE: integration-service } }
+    environment:
+      <<: *service-env
+      SERVER_PORT: 8080
+
+  report-service:
+    <<: *service
+    build: { context: ., dockerfile: docker/service.Dockerfile, args: { SERVICE: report-service } }
+    environment:
+      <<: *service-env
+      SERVER_PORT: 8080
+      COMPANY_NAME: ${COMPANY_NAME:-ТОО «БизФлоу Трейд»}
+      COMPANY_BIN: ${COMPANY_BIN:-210140012345}
+      COMPANY_ADDRESS: ${COMPANY_ADDRESS:-г. Алматы}
+      COMPANY_BANK: ${COMPANY_BANK:-АО «Народный Банк Казахстана»}
+      COMPANY_IIK: ${COMPANY_IIK:-KZ456010002000123456}
+      COMPANY_BIK: ${COMPANY_BIK:-HSBKKZKX}
+      COMPANY_KBE: ${COMPANY_KBE:-17}
+      COMPANY_DIRECTOR: ${COMPANY_DIRECTOR:-Иванов И. И.}
+      COMPANY_ACCOUNTANT: ${COMPANY_ACCOUNTANT:-Сериков Д. А.}
+
+  frontend:
+    build: { context: ./frontend }
+    restart: unless-stopped
+    ports: ["80:80"]
+    depends_on: [api-gateway]
+
+volumes:
+  pgdata:

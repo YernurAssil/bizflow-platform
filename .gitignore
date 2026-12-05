@@ -1,0 +1,17 @@
+# Сборка
+target/
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/test-results/
+frontend/playwright-report/
+
+# Секреты и локальные настройки
+.env
+*.local.yml
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store

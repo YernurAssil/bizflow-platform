@@ -1,0 +1,52 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:bizflow}?currentSchema=auth
+    username: ${DB_USER:bizflow}
+    password: ${DB_PASSWORD:bizflow}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none   # схемой управляет Flyway
+    properties:
+      hibernate.default_schema: auth
+  flyway:
+    schemas: auth
+    default-schema: auth
+  rabbitmq:
+    host: ${RABBIT_HOST:localhost}
+    username: ${RABBIT_USER:guest}
+    password: ${RABBIT_PASSWORD:guest}
+
+eureka:
+  client:
+    enabled: ${EUREKA_ENABLED:true}
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true
+
+bizflow:
+  demo-data: ${DEMO_DATA:true}
+  admin-password: ${ADMIN_PASSWORD:Admin123!}
+  login:
+    max-attempts: 5
+    lock-minutes: 15
+  security:
+    jwt-secret: ${JWT_SECRET}
+    access-ttl-minutes: 30
+    refresh-ttl-days: 7
+    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:4200}
+    public-paths:
+      - /api/auth/login
+      - /api/auth/refresh
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus

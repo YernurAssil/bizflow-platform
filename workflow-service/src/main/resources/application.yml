@@ -1,0 +1,57 @@
+server:
+  port: 8086
+
+spring:
+  application:
+    name: workflow-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:bizflow}?currentSchema=workflow
+    username: ${DB_USER:bizflow}
+    password: ${DB_PASSWORD:bizflow}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none   # схемой управляет Flyway
+    properties:
+      hibernate.default_schema: workflow
+  flyway:
+    schemas: workflow
+    default-schema: workflow
+  rabbitmq:
+    host: ${RABBIT_HOST:localhost}
+    username: ${RABBIT_USER:guest}
+    password: ${RABBIT_PASSWORD:guest}
+    listener:
+      simple:
+        # повторная доставка при ошибке обработки: 3 попытки с экспоненциальной задержкой, затем — в DLQ
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 1s
+          multiplier: 2
+        default-requeue-rejected: false
+
+eureka:
+  client:
+    enabled: ${EUREKA_ENABLED:true}
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true
+
+bizflow:
+  workflow:
+    max-steps: 100            # защита от бесконечных циклов в графе
+    delay-poll-ms: 30000      # период проверки отложенных шагов (узел DELAY)
+  services:
+    orders: ${ORDERS_URL:http://order-service}
+    procurement: ${PROCUREMENT_URL:http://procurement-service}
+  security:
+    jwt-secret: ${JWT_SECRET}
+    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:4200}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
