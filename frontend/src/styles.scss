@@ -106,7 +106,7 @@ table.data tr.mat-mdc-row:hover { background: var(--bf-hover); cursor: pointer; 
 .empty { padding: 32px; text-align: center; color: var(--bf-muted); }
 .error-box { background: var(--bf-bad-soft); color: var(--bf-bad); border-radius: 8px; padding: 10px 12px; margin: 8px 0; }
 .warn-box { background: var(--bf-warn-soft); color: var(--bf-warn-text); border-radius: 8px; padding: 10px 12px; margin: 8px 0; }
-.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 16px; padding-top: 6px; }
 mat-dialog-content .form-grid { min-width: min(680px, 80vw); }
 .dialog-wide { min-width: min(860px, 90vw); }
 
