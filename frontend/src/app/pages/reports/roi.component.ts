@@ -25,13 +25,13 @@ interface Field { key: keyof RoiInput; label: string; hint?: string; }
       <div class="grid grid-2">
         <div class="card">
           @for (g of groups; track g.title) {
-            <h2>{{ g.title }}</h2>
+            <h2>{{ g.title | t }}</h2>
             <div class="form-grid">
               @for (f of g.fields; track f.key) {
                 <mat-form-field>
-                  <mat-label>{{ f.label }}</mat-label>
+                  <mat-label>{{ f.label | t }}</mat-label>
                   <input matInput type="number" min="0" [(ngModel)]="input[f.key]" />
-                  @if (f.hint) { <mat-hint>{{ f.hint }}</mat-hint> }
+                  @if (f.hint) { <mat-hint>{{ f.hint | t }}</mat-hint> }
                 </mat-form-field>
               }
             </div>
@@ -40,9 +40,9 @@ interface Field { key: keyof RoiInput; label: string; hint?: string; }
         <div>
           @if (result(); as r) {
             <div class="grid grid-2 big">
-              <div class="card"><div class="muted">ROI за {{ input.horizonMonths }} мес.</div><div class="v" [class.neg]="(r.roiPct ?? 0) < 0">{{ r.roiPct ?? '—' }}%</div></div>
-              <div class="card"><div class="muted">{{ 'Срок окупаемости' | t }}</div><div class="v">{{ r.paybackMonths !== null ? r.paybackMonths + ' мес.' : 'не окупается' }}</div></div>
-              <div class="card"><div class="muted">NPV (ставка {{ input.discountRateAnnual }}%)</div><div class="v" [class.neg]="r.npv < 0">{{ r.npv | money }}</div></div>
+              <div class="card"><div class="muted">{{ 'ROI за {n} мес.' | t: input.horizonMonths }}</div><div class="v" [class.neg]="(r.roiPct ?? 0) < 0">{{ r.roiPct ?? '—' }}%</div></div>
+              <div class="card"><div class="muted">{{ 'Срок окупаемости' | t }}</div><div class="v">{{ r.paybackMonths !== null ? ('{n} мес.' | t: r.paybackMonths) : ('не окупается' | t) }}</div></div>
+              <div class="card"><div class="muted">{{ 'NPV (ставка {n}%)' | t: input.discountRateAnnual }}</div><div class="v" [class.neg]="r.npv < 0">{{ r.npv | money }}</div></div>
               <div class="card"><div class="muted">{{ 'Чистый эффект' | t }}</div><div class="v" [class.neg]="r.netGain < 0">{{ r.netGain | money }}</div></div>
             </div>
             <div class="card res">

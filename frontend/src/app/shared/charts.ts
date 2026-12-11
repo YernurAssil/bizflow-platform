@@ -10,9 +10,11 @@ export interface ChartPoint { label: string; value: number; }
  */
 function compact(v: number): string {
   const a = Math.abs(v);
+  // язык интерфейса задаётся атрибутом lang у <html> (см. PreferencesService)
+  const kk = typeof document !== 'undefined' && document.documentElement.lang === 'kk';
   if (a >= 1e9) { return (v / 1e9).toFixed(1).replace('.0', '') + ' млрд'; }
   if (a >= 1e6) { return (v / 1e6).toFixed(1).replace('.0', '') + ' млн'; }
-  if (a >= 1e3) { return (v / 1e3).toFixed(0) + ' тыс'; }
+  if (a >= 1e3) { return (v / 1e3).toFixed(0) + (kk ? ' мың' : ' тыс'); }
   return String(Math.round(v));
 }
 

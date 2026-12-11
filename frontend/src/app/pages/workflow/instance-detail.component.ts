@@ -45,7 +45,7 @@ import { ProcessCanvasComponent } from './process-canvas.component';
               <div class="task">
                 <b>{{ t.title }}</b>
                 <span class="chip" [class]="'chip ' + (t.status | statusClass)">{{ t.status | label: TASK_STATUS }}</span>
-                <div class="muted small">роль {{ t.assigneeRole }} · создана {{ t.createdAt | date: 'dd.MM HH:mm' }}
+                <div class="muted small">{{ 'роль' | t }} {{ t.assigneeRole }} · {{ 'создана' | t }} {{ t.createdAt | date: 'dd.MM HH:mm' }}
                   @if (t.decidedBy) { · {{ t.decidedBy }} {{ t.decidedAt | date: 'dd.MM HH:mm' }} } </div>
                 @if (t.decisionComment) { <div class="small">«{{ t.decisionComment }}»</div> }
               </div>

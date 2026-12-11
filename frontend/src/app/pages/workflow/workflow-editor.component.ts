@@ -280,8 +280,8 @@ export class WorkflowEditorComponent implements OnInit {
   simDecision = 'approved';
 
   def: Partial<ProcessDefinition> & { definition: ProcessGraph } = {
-    code: '', name: 'Новый процесс', description: '', triggerEvent: 'order.created', active: false,
-    definition: { nodes: [{ id: 't1', type: 'TRIGGER', label: 'Старт', x: 40, y: 160, config: {} }], edges: [] }
+    code: '', name: this.prefs.t('Новый процесс'), description: '', triggerEvent: 'order.created', active: false,
+    definition: { nodes: [{ id: 't1', type: 'TRIGGER', label: this.prefs.t('Старт'), x: 40, y: 160, config: {} }], edges: [] }
   };
 
   readonly canEdit = computed(() => this.auth.has('WORKFLOW_ADMIN'));

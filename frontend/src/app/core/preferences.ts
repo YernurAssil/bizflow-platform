@@ -43,12 +43,17 @@ export class PreferencesService {
     });
   }
 
-  /** Перевод строки интерфейса; без перевода в словаре возвращается исходный русский текст. */
-  t(text: string | null | undefined): string {
+  /**
+   * Перевод строки интерфейса; без перевода в словаре возвращается исходный русский текст.
+   * Метка {n} в строке заменяется значением n: так порядок слов задаёт сам перевод
+   * («ROI за {n} мес.» → «{n} айдағы ROI»).
+   */
+  t(text: string | null | undefined, n?: string | number | null): string {
     if (!text) {
       return '';
     }
-    return this.lang() === 'kk' ? (KK[text] ?? text) : text;
+    const s = this.lang() === 'kk' ? (KK[text] ?? text) : text;
+    return n === undefined || n === null ? s : s.split('{n}').join(String(n));
   }
 
   toggleTheme(): void {
@@ -72,12 +77,12 @@ export class PreferencesService {
   }
 }
 
-/** {{ 'Сохранить' | t }} — перевод строки на выбранный язык интерфейса. */
+/** {{ 'Сохранить' | t }} — перевод строки на выбранный язык интерфейса; {{ '{n} мес.' | t: 6 }} — с подстановкой числа. */
 @Pipe({ name: 't', standalone: true, pure: false })
 export class TranslatePipe implements PipeTransform {
   private readonly prefs = inject(PreferencesService);
 
-  transform(text: string | null | undefined): string {
-    return this.prefs.t(text);
+  transform(text: string | null | undefined, n?: string | number | null): string {
+    return this.prefs.t(text, n);
   }
 }

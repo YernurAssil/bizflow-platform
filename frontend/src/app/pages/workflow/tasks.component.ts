@@ -33,10 +33,10 @@ import { SHARED_PIPES } from '../../shared/pipes';
               <b>{{ t.title }}</b>
               @if (t.description) { <div>{{ t.description }}</div> }
               <div class="muted small">
-                Для роли «{{ t.assigneeRole | label: ROLE }}» · создана {{ t.createdAt | date: 'dd.MM.yyyy HH:mm' }}
-                @if (t.dueAt) { · срок {{ t.dueAt | date: 'dd.MM.yyyy HH:mm' }} }
+                {{ 'Для роли' | t }} «{{ t.assigneeRole | label: ROLE }}» · {{ 'создана' | t }} {{ t.createdAt | date: 'dd.MM.yyyy HH:mm' }}
+                @if (t.dueAt) { · {{ 'срок' | t }} {{ t.dueAt | date: 'dd.MM.yyyy HH:mm' }} }
                 @if (t.overdue) { <span class="chip bad">{{ 'просрочена' | t }}</span> }
-                · <a [routerLink]="['/process-instances', t.instanceId]">процесс #{{ t.instanceId }}</a>
+                · <a [routerLink]="['/process-instances', t.instanceId]">{{ 'процесс' | t }} #{{ t.instanceId }}</a>
               </div>
               @if (t.decidedBy) { <div class="small">{{ t.status | label: TASK_STATUS }}: {{ t.decidedBy }} {{ t.decidedAt | date: 'dd.MM HH:mm' }} {{ t.decisionComment }}</div> }
             </div>

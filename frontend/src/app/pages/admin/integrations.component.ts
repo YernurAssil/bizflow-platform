@@ -39,9 +39,9 @@ const ICONS: Record<string, string> = { EMAIL: 'mail', TELEGRAM: 'send', WEBHOOK
     template: `
     <div class="page">
       <div class="page-header"><h1>{{ 'Интеграции с внешними сервисами' | t }}</h1>
-        <button mat-icon-button (click)="loadAll()" aria-label="Обновить"><mat-icon>refresh</mat-icon></button></div>
+        <button mat-icon-button (click)="loadAll()" [attr.aria-label]="'Обновить' | t"><mat-icon>refresh</mat-icon></button></div>
       <mat-tab-group>
-        <mat-tab label="Подключения">
+        <mat-tab [label]="'Подключения' | t">
           <div class="grid grid-2 tabbody">
             @for (c of connectors(); track c.id) {
               <div class="card conn">
@@ -51,17 +51,17 @@ const ICONS: Record<string, string> = { EMAIL: 'mail', TELEGRAM: 'send', WEBHOOK
                   <mat-slide-toggle [(ngModel)]="c.enabled">{{ 'Включено' | t }}</mat-slide-toggle>
                 </div>
                 <div class="row small muted">
-                  Последний обмен: {{ c.lastUsedAt ? (c.lastUsedAt | date: 'dd.MM.yyyy HH:mm') : '—' }}
+                  {{ 'Последний обмен' | t }}: {{ c.lastUsedAt ? (c.lastUsedAt | date: 'dd.MM.yyyy HH:mm') : '—' }}
                   @if (c.lastStatus) { <span class="chip" [class]="'chip ' + (c.lastStatus | statusClass)">{{ c.lastStatus }}</span> }
                 </div>
                 <div class="form-grid">
                   @for (f of fields(c.type); track f.key) {
-                    <mat-form-field><mat-label>{{ f.label }}</mat-label><input matInput [(ngModel)]="c.settings[f.key]" /></mat-form-field>
+                    <mat-form-field><mat-label>{{ f.label | t }}</mat-label><input matInput [(ngModel)]="c.settings[f.key]" /></mat-form-field>
                   }
                   <mat-form-field>
-                    <mat-label>{{ secretLabel(c.type) }}</mat-label>
+                    <mat-label>{{ secretLabel(c.type) | t }}</mat-label>
                     <input matInput type="password" autocomplete="new-password" [(ngModel)]="secrets[c.id]"
-                           [placeholder]="c.hasSecret ? '•••••• (сохранён)' : 'не задан'" />
+                           [placeholder]="c.hasSecret ? '•••••• (' + ('сохранён' | t) + ')' : ('не задан' | t)" />
                     <mat-hint>{{ 'Хранится в зашифрованном виде, не отображается' | t }}</mat-hint>
                   </mat-form-field>
                 </div>
@@ -80,13 +80,13 @@ const ICONS: Record<string, string> = { EMAIL: 'mail', TELEGRAM: 'send', WEBHOOK
             }
           </div>
         </mat-tab>
-        <mat-tab label="Журнал обмена">
+        <mat-tab [label]="'Журнал обмена' | t">
           <div class="card tabbody">
             <table mat-table [dataSource]="logs()" class="data">
               <ng-container matColumnDef="time"><th mat-header-cell *matHeaderCellDef>{{ 'Время' | t }}</th>
                 <td mat-cell *matCellDef="let l">{{ l.createdAt | date: 'dd.MM HH:mm:ss' }}</td></ng-container>
               <ng-container matColumnDef="type"><th mat-header-cell *matHeaderCellDef>{{ 'Канал' | t }}</th>
-                <td mat-cell *matCellDef="let l"><mat-icon inline>{{ icon(l.connectorType) }}</mat-icon> {{ l.connectorType }} · {{ l.direction === 'IN' ? 'входящий' : 'исходящий' }}</td></ng-container>
+                <td mat-cell *matCellDef="let l"><mat-icon inline>{{ icon(l.connectorType) }}</mat-icon> {{ l.connectorType }} · {{ (l.direction === 'IN' ? 'входящий' : 'исходящий') | t }}</td></ng-container>
               <ng-container matColumnDef="status"><th mat-header-cell *matHeaderCellDef>{{ 'Результат' | t }}</th>
                 <td mat-cell *matCellDef="let l"><span class="chip" [class]="'chip ' + (l.status | statusClass)">{{ l.status }}</span></td></ng-container>
               <ng-container matColumnDef="details"><th mat-header-cell *matHeaderCellDef>{{ 'Детали' | t }}</th>
@@ -100,7 +100,7 @@ const ICONS: Record<string, string> = { EMAIL: 'mail', TELEGRAM: 'send', WEBHOOK
             @if (!logs().length) { <div class="empty">{{ 'Журнал пуст' | t }}</div> }
           </div>
         </mat-tab>
-        <mat-tab label="Фискальные чеки">
+        <mat-tab [label]="'Фискальные чеки' | t">
           <div class="card tabbody">
             <table mat-table [dataSource]="receipts()" class="data">
               <ng-container matColumnDef="time"><th mat-header-cell *matHeaderCellDef>{{ 'Время' | t }}</th>

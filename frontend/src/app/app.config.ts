@@ -10,6 +10,8 @@ import { routes } from './app.routes';
 import { authInterceptor } from './core/auth.interceptor';
 import { AuthService } from './core/auth.service';
 import { PreferencesService } from './core/preferences';
+import { MatPaginatorIntl } from '@angular/material/paginator';
+import { BizflowPaginatorIntl } from './core/paginator-intl';
 
 registerLocaleData(localeRu);
 
@@ -22,6 +24,7 @@ export const appConfig: ApplicationConfig = {
     provideNativeDateAdapter(),
     { provide: LOCALE_ID, useValue: 'ru' },
     { provide: MAT_DATE_LOCALE, useValue: 'ru-RU' },
+    { provide: MatPaginatorIntl, useClass: BizflowPaginatorIntl },
     { provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: { appearance: 'outline', subscriptSizing: 'dynamic' } },
     {
       // восстановление сессии по refresh-токену при перезагрузке страницы

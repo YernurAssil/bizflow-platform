@@ -103,7 +103,7 @@ export class DealDialogComponent implements OnInit {
                     <span class="chip">{{ d.probability }}%</span>
                   </div>
                   @if (d.lostReason) { <div class="muted small">Причина: {{ d.lostReason }}</div> }
-                  @if (d.expectedCloseDate) { <div class="muted small">Закрытие: {{ d.expectedCloseDate }}</div> }
+                  @if (d.expectedCloseDate) { <div class="muted small">{{ 'Закрытие' | t }}: {{ d.expectedCloseDate }}</div> }
                 </div>
               }
             </div>
