@@ -68,6 +68,8 @@ jobs:
                   procurement-service, workflow-service, integration-service, report-service]
     steps:
       - uses: actions/checkout@v4
+      # имя образа в ghcr.io должно быть в нижнем регистре (владелец репозитория — YernurAssil)
+      - run: echo "IMAGE_PREFIX=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
@@ -79,4 +81,4 @@ jobs:
           file: docker/service.Dockerfile
           build-args: SERVICE=${{ matrix.service }}
           push: true
-          tags: ghcr.io/${{ github.repository }}/${{ matrix.service }}:${{ github.sha }}
+          tags: ${{ env.IMAGE_PREFIX }}/${{ matrix.service }}:${{ github.sha }}
