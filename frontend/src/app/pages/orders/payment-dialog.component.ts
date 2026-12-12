@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -13,6 +13,7 @@ import { SHARED_PIPES } from '../../shared/pipes';
 /** Регистрация оплаты по счёту (частичная или полная). Оплата наличными/картой/Kaspi QR фискализируется онлайн-кассой. */
 @Component({
     imports: [ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, ...SHARED_PIPES],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
     <h2 mat-dialog-title>Оплата по счёту {{ data.number }}</h2>
     <mat-dialog-content>

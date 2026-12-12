@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
@@ -21,6 +21,7 @@ import { SHARED_PIPES } from '../../shared/pipes';
     selector: 'app-orders',
     imports: [FormsModule, DatePipe, RouterLink, MatTableModule, MatPaginatorModule, MatFormFieldModule, MatInputModule,
         MatSelectModule, MatButtonModule, MatIconModule, MatTooltipModule, ...SHARED_PIPES],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
     <div class="page">
       <div class="page-header">

@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -96,6 +96,7 @@ import { PreferencesService } from '../core/preferences';
         </div>
       }
     </div>`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .kpis { margin-bottom: 16px; }
     .kpi { border-left: 4px solid var(--bf-border-strong); }

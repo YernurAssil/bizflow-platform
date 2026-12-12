@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, ChangeDetectionStrategy } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { TranslatePipe } from '../core/preferences';
 
@@ -44,6 +44,7 @@ function niceMax(v: number): number {
         }
       }
     </svg>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`.chart{width:100%;height:auto;display:block}.grid{stroke:var(--bf-grid)}.axis{font-size:10px;fill:var(--bf-muted)}`]
 })
 export class BarChartComponent {
@@ -81,6 +82,7 @@ export class BarChartComponent {
         }
       }
     </svg>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`.chart{width:100%;height:auto;display:block}.grid{stroke:var(--bf-grid)}.zero{stroke:var(--bf-axis);stroke-dasharray:4 3}.axis{font-size:10px;fill:var(--bf-muted)}`]
 })
 export class LineChartComponent {
@@ -118,6 +120,7 @@ export class LineChartComponent {
         <div class="val">{{ p.value | number: '1.0-0' }}{{ suffix() }}</div>
       </div>
     } @empty { <div class="muted small">{{ 'Нет данных' | t }}</div> }`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`.row-h{display:grid;grid-template-columns:minmax(120px,40%) 1fr auto;gap:8px;align-items:center;margin:6px 0;font-size:13px}
     .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar-wrap{background:var(--bf-subtle);border-radius:4px;height:10px}
     .bar{height:10px;border-radius:4px}.val{font-variant-numeric:tabular-nums;color:var(--bf-text-2);min-width:80px;text-align:right}`]

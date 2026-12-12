@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, input, signal, ChangeDetectionStrategy } from '@angular/core';
 import { DatePipe, JsonPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -56,6 +56,7 @@ import { ProcessCanvasComponent } from './process-canvas.component';
         </div>
       </div>
     }`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .canvas-card { height: 420px; padding: 0; margin-bottom: 16px; overflow: hidden; }
     .canvas-card app-process-canvas { height: 100%; }

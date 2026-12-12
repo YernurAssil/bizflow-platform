@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -53,6 +53,7 @@ interface Metric { code: string; name: string; snapshot: boolean; }
         </div>
       }
     </div>`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .kpi { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: center; margin-bottom: 10px; padding-bottom: 4px; }
     .name { width: 260px; } .code { width: 150px; } .metric { width: 280px; } .period { width: 120px; }

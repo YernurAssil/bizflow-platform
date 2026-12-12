@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, input, signal, ChangeDetectionStrategy } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -117,6 +117,7 @@ interface ActionDef { status: string; label: string; icon: string; color?: 'prim
         </div>
       </div>
     }`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     dl { display: grid; grid-template-columns: 120px 1fr; gap: 6px 12px; margin: 0; } dt { color: var(--bf-muted); } dd { margin: 0; }

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -52,6 +52,7 @@ import { SHARED_PIPES } from '../../shared/pipes';
         </div>
       } @empty { <div class="card empty"><mat-icon>task_alt</mat-icon><div>{{ 'Задач нет' | t }}</div></div> }
     </div>`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .task { margin-bottom: 10px; } .task.overdue { border-left: 4px solid var(--bf-bad); }
     .ic { color: var(--bf-primary); } .grow { flex: 1; }

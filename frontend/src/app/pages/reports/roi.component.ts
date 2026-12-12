@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -68,6 +68,7 @@ interface Field { key: keyof RoiInput; label: string; hint?: string; }
         </div>
       </div>
     </div>`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     h2 { margin-top: 8px; }
     .big .v { font-size: 24px; font-weight: 500; margin-top: 4px; color: var(--bf-good); } .big .v.neg { color: var(--bf-bad); }

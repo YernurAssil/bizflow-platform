@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -76,6 +76,7 @@ import { PaymentDialogComponent } from './payment-dialog.component';
         @if (!visible().length) { <div class="empty">{{ 'Счетов нет' | t }}</div> }
       </div>
     </div>`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`.sums { margin-bottom: 16px; } .big { font-size: 22px; font-weight: 500; margin-top: 4px; } .good { color: var(--bf-good); } .bad { color: var(--bf-bad); }`]
 })
 export class InvoicesComponent implements OnInit {

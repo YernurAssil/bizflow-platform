@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
@@ -30,6 +30,7 @@ import { SHARED_PIPES } from '../../shared/pipes';
       <button mat-button mat-dialog-close>{{ 'Отмена' | t }}</button>
       <button mat-flat-button color="primary" (click)="save()">{{ 'Оприходовать' | t }}</button>
     </mat-dialog-actions>`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`table.lines { width: 100%; border-collapse: collapse; } td, th { padding: 6px; border-bottom: 1px solid var(--bf-divider); text-align: left; }
     .cell { width: 110px; padding: 6px; border: 1px solid var(--bf-border); border-radius: 6px; font: inherit; }`]
 })
@@ -93,6 +94,7 @@ export class ReceiveDialogComponent {
         } @empty { <div class="card empty">{{ 'Заказов поставщикам нет. Сформируйте их из согласованных заявок.' | t }}</div> }
       </mat-accordion>
     </div>`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .desc { flex: 1; } mat-panel-description { display: flex; gap: 12px; align-items: center; }
     table.lines { width: 100%; margin: 8px 0; border-collapse: collapse; } table.lines td { padding: 4px 6px; border-bottom: 1px solid var(--bf-divider); }

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
@@ -18,6 +18,7 @@ import { TranslatePipe } from '../../core/preferences';
 
 @Component({
     imports: [TranslatePipe, ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
     <h2 mat-dialog-title>{{ 'Складская операция' | t }}</h2>
     <mat-dialog-content>
@@ -104,6 +105,7 @@ export class MovementDialogComponent implements OnInit {
     selector: 'app-movements',
     imports: [FormsModule, DatePipe, MatTableModule, MatPaginatorModule, MatFormFieldModule, MatSelectModule, MatButtonModule,
         MatIconModule, ...SHARED_PIPES],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
     <div class="page">
       <div class="page-header">

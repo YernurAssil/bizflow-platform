@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatTableModule } from '@angular/material/table';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
@@ -20,6 +20,7 @@ import { TranslatePipe } from '../../core/preferences';
 
 @Component({
     imports: [TranslatePipe, ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, MatSlideToggleModule],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
     <h2 mat-dialog-title>{{ data.product ? 'Товар ' + data.product.sku : 'Новый товар' }}</h2>
     <mat-dialog-content>
@@ -82,6 +83,7 @@ export class ProductDialogComponent {
     selector: 'app-products',
     imports: [FormsModule, MatTableModule, MatPaginatorModule, MatFormFieldModule, MatInputModule, MatSelectModule,
         MatButtonModule, MatIconModule, ...SHARED_PIPES],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
     <div class="page">
       <div class="page-header">

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
@@ -122,6 +122,7 @@ const ICONS: Record<string, string> = { EMAIL: 'mail', TELEGRAM: 'send', WEBHOOK
         </mat-tab>
       </mat-tab-group>
     </div>`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .tabbody { margin-top: 16px; }
     .conn .ic { color: var(--bf-primary); } .grow { flex: 1; }

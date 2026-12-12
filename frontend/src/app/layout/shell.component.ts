@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -71,6 +71,7 @@ interface MenuGroup { title: string; items: MenuItem[]; }
         <router-outlet />
       </mat-sidenav-content>
     </mat-sidenav-container>`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .container { height: 100vh; }
     .nav { width: 268px; border-right: 1px solid var(--bf-border); background: var(--bf-surface); }

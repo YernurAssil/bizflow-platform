@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -49,6 +49,7 @@ import { SHARED_PIPES } from '../../shared/pipes';
         } @empty { <div class="card empty">{{ 'Процессов нет' | t }}</div> }
       </div>
     </div>`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .stats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .proc { cursor: pointer; transition: box-shadow .15s; } .proc:hover { box-shadow: 0 2px 10px var(--bf-shadow); }

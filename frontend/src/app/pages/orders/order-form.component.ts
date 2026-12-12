@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, input, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -103,6 +103,7 @@ interface Line { productId: number; sku: string; name: string; unit: string; qua
         </div>
       </div>
     </div>`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     h2 { font-size: 16px; font-weight: 500; margin: 8px 0; }
     table.lines { width: 100%; border-collapse: collapse; }

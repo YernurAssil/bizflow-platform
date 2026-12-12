@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -35,6 +35,7 @@ import { TranslatePipe } from '../../core/preferences';
         </div>
       </div>
     </div>`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`.perms { display: flex; flex-wrap: wrap; gap: 4px; } form button { margin-top: 12px; }`]
 })
 export class ProfileComponent {

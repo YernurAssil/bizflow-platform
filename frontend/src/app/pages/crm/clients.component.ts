@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MatTableModule } from '@angular/material/table';
@@ -22,6 +22,7 @@ import { ClientDialogComponent } from './client-dialog.component';
     selector: 'app-clients',
     imports: [FormsModule, MatTableModule, MatPaginatorModule, MatFormFieldModule, MatInputModule, MatSelectModule,
         MatButtonModule, MatIconModule, ...SHARED_PIPES],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
     <div class="page">
       <div class="page-header">

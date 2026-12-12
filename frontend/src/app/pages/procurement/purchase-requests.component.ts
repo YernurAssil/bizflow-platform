@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
@@ -42,6 +42,7 @@ import { TranslatePipe } from '../../core/preferences';
       <button mat-stroked-button [disabled]="!valid()" (click)="save(false)">{{ 'Сохранить черновик' | t }}</button>
       <button mat-flat-button color="primary" [disabled]="!valid()" (click)="save(true)">{{ 'Отправить на согласование' | t }}</button>
     </mat-dialog-actions>`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`.grow { flex: 1; } .qty { width: 120px; }`]
 })
 export class RequestDialogComponent implements OnInit {
@@ -67,6 +68,7 @@ export class RequestDialogComponent implements OnInit {
 
 @Component({
     imports: [TranslatePipe, FormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
     <h2 mat-dialog-title>Заказ поставщику по заявке {{ data.number }}</h2>
     <mat-dialog-content>
@@ -165,6 +167,7 @@ export class CreatePoDialogComponent implements OnInit {
         } @empty { <div class="card empty">{{ 'Заявок нет' | t }}</div> }
       </mat-accordion>
     </div>`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .flt { width: 200px; }
     .desc { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-right: 12px; }

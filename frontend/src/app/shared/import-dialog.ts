@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
@@ -83,6 +83,7 @@ export interface ImportResult {
         <mat-icon>upload</mat-icon> {{ 'Импортировать' | t }}
       </button>
     </mat-dialog-actions>`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .body { overflow-x: hidden; }
     .steps { margin: 4px 0 8px; padding-left: 20px; line-height: 1.7; }

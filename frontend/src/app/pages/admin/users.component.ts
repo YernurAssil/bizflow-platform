@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
@@ -19,6 +19,7 @@ import { TranslatePipe } from '../../core/preferences';
 
 @Component({
     imports: [TranslatePipe, ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, MatSlideToggleModule],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
     <h2 mat-dialog-title>{{ data.user ? data.user.fullName : 'Новый пользователь' }}</h2>
     <mat-dialog-content>
@@ -131,6 +132,7 @@ export class UserDialogComponent {
         </mat-tab>
       </mat-tab-group>
     </div>`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .tb { margin-top: 16px; }
     .matrix table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }

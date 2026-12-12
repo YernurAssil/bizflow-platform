@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatTableModule } from '@angular/material/table';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -14,6 +14,7 @@ import { TranslatePipe } from '../../core/preferences';
 
 @Component({
     imports: [TranslatePipe, ReactiveFormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatSlideToggleModule],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
     <h2 mat-dialog-title>{{ data ? data.name : 'Новый поставщик' }}</h2>
     <mat-dialog-content>
@@ -62,6 +63,7 @@ export class SupplierDialogComponent {
 @Component({
     selector: 'app-suppliers',
     imports: [TranslatePipe, MatTableModule, MatButtonModule, MatIconModule],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
     <div class="page">
       <div class="page-header">

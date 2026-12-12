@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, input, signal } from '@angular/core';
+import { Component, OnInit, inject, input, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -107,6 +107,7 @@ import { ClientDialogComponent } from './client-dialog.component';
         </div>
       </div>
     }`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     dl { display: grid; grid-template-columns: 130px 1fr; gap: 6px 12px; margin: 0; }
     dt { color: var(--bf-muted); } dd { margin: 0; }

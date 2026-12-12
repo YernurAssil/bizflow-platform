@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
@@ -52,6 +52,7 @@ import { SHARED_PIPES } from '../../shared/pipes';
         <mat-paginator [length]="total()" [pageSize]="30" (page)="onPage($event)" />
       </div>
     </div>`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`.flt { width: 200px; } .err { color: var(--bf-bad); max-width: 380px; }`]
 })
 export class InstancesComponent implements OnInit {

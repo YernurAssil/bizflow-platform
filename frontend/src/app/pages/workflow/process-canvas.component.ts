@@ -1,4 +1,4 @@
-import { Component, inject, ElementRef, EventEmitter, HostListener, Input, Output, ViewChild } from '@angular/core';
+import { Component, inject, ElementRef, EventEmitter, HostListener, Input, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { GraphEdge, GraphNode, NodeType, ProcessGraph } from '../../core/models';
 import { PreferencesService } from '../../core/preferences';
@@ -94,6 +94,7 @@ const EDGE_TITLES: Record<string, string> = { true: 'Да', false: 'Нет', app
     @if (connecting) {
       <div class="hint">Выберите узел, к которому ведёт переход «{{ connecting.label ? title(connecting.label) : 'далее' }}» (Esc — отмена)</div>
     }`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     :host { display: block; position: relative; }
     .scroll { overflow: auto; height: 100%; background-color: var(--bf-canvas);

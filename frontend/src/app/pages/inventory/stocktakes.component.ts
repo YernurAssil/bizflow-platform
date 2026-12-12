@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
@@ -78,6 +78,7 @@ import { SHARED_PIPES } from '../../shared/pipes';
         </div>
       </div>
     </div>`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .wh { width: 220px; }
     .layout { display: grid; grid-template-columns: 280px 1fr; gap: 16px; }

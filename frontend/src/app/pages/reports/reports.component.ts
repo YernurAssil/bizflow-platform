@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
@@ -79,6 +79,7 @@ interface TemplateInfo { code: string; name: string; custom: boolean; uploadedBy
         </div>
       }
     </div>`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .params { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
     .quick { display: flex; gap: 4px; flex-wrap: wrap; }

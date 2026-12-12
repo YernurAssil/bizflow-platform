@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, ViewChild, computed, inject, input, signal } from '@angular/core';
+import { Component, HostListener, OnInit, ViewChild, computed, inject, input, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgTemplateOutlet } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
@@ -231,6 +231,7 @@ const SAMPLE: Record<string, any> = {
       <mat-form-field class="full"><mat-label>{{ 'Описание' | t }}</mat-label><textarea matInput rows="2" [(ngModel)]="n.config['description']" [readonly]="!canEdit()"></textarea></mat-form-field>
       <mat-form-field class="full"><mat-label>{{ 'Срок исполнения, часов' | t }}</mat-label><input matInput type="number" [(ngModel)]="n.config['dueHours']" [readonly]="!canEdit()" /></mat-form-field>
     </ng-template>`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .editor { display: flex; flex-direction: column; height: calc(100vh - 56px); }
     .toolbar { display: flex; gap: 10px; align-items: center; padding: 10px 16px 0; background: var(--bf-surface); border-bottom: 1px solid var(--bf-border); flex-wrap: wrap; }
