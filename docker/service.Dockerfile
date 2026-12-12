@@ -25,7 +25,7 @@ ARG SERVICE
 RUN mvn -B -q -pl ${SERVICE} -am package -DskipTests
 
 # Этап 2: минимальный образ JRE, запуск от непривилегированного пользователя
-FROM eclipse-temurin:17-jre
+FROM eclipse-temurin:24-jre
 ARG SERVICE
 RUN groupadd --system bizflow && useradd --system --gid bizflow bizflow \
     && apt-get update && apt-get install -y --no-install-recommends curl fontconfig && rm -rf /var/lib/apt/lists/*
