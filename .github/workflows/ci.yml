@@ -63,6 +63,10 @@ jobs:
       contents: read
       packages: write
     strategy:
+      # не более трёх сборок одновременно: 10 параллельных скачиваний зависимостей
+      # упираются в ограничение Maven Central (HTTP 429)
+      fail-fast: false
+      max-parallel: 3
       matrix:
         service: [discovery-server, api-gateway, auth-service, crm-service, order-service, inventory-service,
                   procurement-service, workflow-service, integration-service, report-service]
@@ -75,6 +79,7 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v3
       - uses: docker/build-push-action@v6
         with:
           context: .
@@ -82,3 +87,5 @@ jobs:
           build-args: SERVICE=${{ matrix.service }}
           push: true
           tags: ${{ env.IMAGE_PREFIX }}/${{ matrix.service }}:${{ github.sha }}
+          cache-from: type=gha,scope=${{ matrix.service }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.service }}
