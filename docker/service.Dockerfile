@@ -2,7 +2,7 @@
 # Сборка: docker build -f docker/service.Dockerfile --build-arg SERVICE=order-service -t bizflow/order-service .
 # Этап 1 собирает весь многомодульный проект Maven (общая библиотека common нужна всем сервисам).
 
-FROM maven:3.9-eclipse-temurin-17 AS build
+FROM maven:3.10.0-eclipse-temurin-27 AS build
 WORKDIR /build
 COPY pom.xml .
 # повторы при HTTP 429/503 от Maven Central (параллельные сборки в CI)
