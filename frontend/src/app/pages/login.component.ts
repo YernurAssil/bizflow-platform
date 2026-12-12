@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -10,6 +10,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { AuthService } from '../core/auth.service';
 import { PreferencesService, TranslatePipe } from '../core/preferences';
+import { DEMO } from '../demo/demo.providers';
 
 @Component({
     selector: 'app-login',
@@ -63,6 +64,7 @@ import { PreferencesService, TranslatePipe } from '../core/preferences';
         </mat-card-content>
       </mat-card>
     </div>`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .prefs { position: fixed; top: 16px; right: 16px; display: flex; gap: 4px; z-index: 2; }
     .prefs button { border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff; border-radius: 16px;
@@ -89,8 +91,9 @@ export class LoginComponent {
   readonly prefs = inject(PreferencesService);
   private readonly router = inject(Router);
   readonly form = inject(FormBuilder).nonNullable.group({
-    username: ['', [Validators.required, Validators.maxLength(50)]],
-    password: ['', [Validators.required, Validators.maxLength(100)]]
+    // в демо-сборке поля заполнены, чтобы войти одним нажатием
+    username: [DEMO ? 'manager' : '', [Validators.required, Validators.maxLength(50)]],
+    password: [DEMO ? 'Manager123!' : '', [Validators.required, Validators.maxLength(100)]]
   });
   readonly loading = signal(false);
   readonly error = signal('');

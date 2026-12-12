@@ -15,6 +15,9 @@ low-code конструктор бизнес-процессов · интегр�
 с проверкой без сохранения · мониторинг Prometheus + Grafana · CodeQL, Trivy, npm audit и Dependabot в CI ·
 Angular 22.
 
+**Демо без установки:** https://yernurassil.github.io/bizflow-platform/ — интерфейс на демо-данных, сервер не нужен
+(вход `manager` / `Manager123!`; данные хранятся только в открытой вкладке).
+
 ![Архитектура](docs/images/00-architecture.png)
 
 | Дашборд (русский, светлая тема) | Дашборд (казахский, тёмная тема) |

@@ -1,6 +1,6 @@
 import { APP_INITIALIZER, ApplicationConfig, LOCALE_ID, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
-import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { registerLocaleData } from '@angular/common';
 import localeRu from '@angular/common/locales/ru';
@@ -12,6 +12,7 @@ import { AuthService } from './core/auth.service';
 import { PreferencesService } from './core/preferences';
 import { MatPaginatorIntl } from '@angular/material/paginator';
 import { BizflowPaginatorIntl } from './core/paginator-intl';
+import { demoProviders } from './demo/demo.providers';
 
 registerLocaleData(localeRu);
 
@@ -19,7 +20,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes, withComponentInputBinding()),
-    provideHttpClient(withInterceptors([authInterceptor])),
+    provideHttpClient(withXhr(), withInterceptors([authInterceptor])),
     provideAnimationsAsync(),
     provideNativeDateAdapter(),
     { provide: LOCALE_ID, useValue: 'ru' },
@@ -39,6 +40,8 @@ export const appConfig: ApplicationConfig = {
       multi: true,
       deps: [PreferencesService],
       useFactory: () => () => undefined
-    }
+    },
+    // демо-сборка для GitHub Pages подменяет HttpBackend; в обычной сборке список пуст
+    ...demoProviders
   ]
 };

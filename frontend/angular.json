@@ -65,6 +65,29 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "demo": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "1.6mb",
+                  "maximumError": "3mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "8kb",
+                  "maximumError": "16kb"
+                }
+              ],
+              "outputHashing": "all",
+              "baseHref": "/bizflow-platform/",
+              "outputPath": "dist/bizflow-demo",
+              "fileReplacements": [
+                {
+                  "replace": "src/app/demo/demo.providers.ts",
+                  "with": "src/app/demo/demo.providers.demo.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
