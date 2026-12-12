@@ -5,6 +5,8 @@
 FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /build
 COPY pom.xml .
+# повторы при HTTP 429/503 от Maven Central (параллельные сборки в CI)
+COPY .mvn .mvn
 COPY common/pom.xml common/
 COPY discovery-server/pom.xml discovery-server/
 COPY api-gateway/pom.xml api-gateway/
