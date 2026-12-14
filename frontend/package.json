@@ -30,7 +30,7 @@
     "@angular-devkit/build-angular": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.2",
-    "@playwright/test": "^1.47.0",
+    "@playwright/test": "^1.66.0",
     "typescript": "~6.0.0"
   }
 }
